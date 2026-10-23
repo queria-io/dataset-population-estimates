@@ -1,0 +1,23 @@
+name: Sync
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "*.md"
+  # 元の統計は 5 年ごとの国勢調査と経済センサスで、毎日取り直しても変わらない。
+  # e_stat の取り直しに追いつけば足りるので月 1 回にする
+  schedule:
+    - cron: "0 21 3 * *" # 毎月 4 日 06:00 JST
+  workflow_dispatch:
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
+    with:
+      dataset_name: population_estimates
+    secrets: inherit

@@ -1,0 +1,23 @@
+name: "population_estimates"
+version: "1.0.0"
+
+profile: "population_estimates"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["shared/macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  population_estimates:
+    +database: population_estimates
+    daytime:
+      raw:
+        +materialized: table
+      stg:
+        +materialized: table
+      mart:
+        +materialized: table

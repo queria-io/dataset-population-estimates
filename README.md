@@ -1,2 +1,24 @@
 # dataset-population-estimates
-Queria が公的統計から作る人口の推計（昼間人口のメッシュ・町丁目など）
+
+公的統計の公表値から Queria が推計した人口のデータセットです。公表されていない細かい単位
+（1km メッシュ・町丁目）の昼間人口などを、市区町村の公表値を按分して作ります。
+
+推計値であり、統計を作った国の機関が公表した数字ではありません。どの表も、市区町村ごとに合計すると
+公表値に一致するように作り、dbt のテストで確かめています。
+
+## 表
+
+- `daytime.mesh_1km`: 1km メッシュ別の昼間人口
+- `daytime.small_area`: 町丁・字等別の昼間人口と従業者数
+
+手法と限界は各表の `.table.yml` と SQL の冒頭に書いています。
+
+## 作り方
+
+元の数字は Queria の [e_stat](https://github.com/queria-io/dataset-e-stat) データセットから読みます
+（`pipelines/sources.py`）。取り直すのは e_stat の役目なので、ここでは公表値を取得しません。
+
+```bash
+uv sync
+scripts/build.sh   # 取り出し → dbt build → Queria へ公開
+```
