@@ -148,6 +148,12 @@ quality AS (
     GROUP BY k.key_code
 ),
 
+secret AS (
+    SELECT DISTINCT key_code
+    FROM {{ ref('raw_small_area_tenure') }}
+    WHERE cat02 = '3'
+),
+
 classes AS (
     SELECT DISTINCT income_class_code, income_class, income_lower, income_upper
     FROM {{ ref('raw_housing_survey') }}
@@ -166,6 +172,7 @@ SELECT
     ROUND(e.households, 1) AS households,
     e.households AS households_exact,
     ROUND(q.general_households, 1) AS general_households,
+    a.key_code IN (SELECT key_code FROM secret) AS is_secret,
     ROUND(e.households / NULLIF(q.general_households, 0), 4) AS households_share,
     ROUND(CASE WHEN q.general_households > 0 THEN COALESCE(q.local_share_ratio, 0) END, 3) AS local_share_ratio,
     ROUND(CASE WHEN q.general_households > 0 THEN COALESCE(q.remainder_share_ratio, 0) END, 3) AS remainder_share_ratio
