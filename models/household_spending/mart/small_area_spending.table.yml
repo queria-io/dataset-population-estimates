@@ -1,0 +1,59 @@
+schema: household_spending
+name: small_area_spending
+title: 町丁・字等別の消費支出（推計）
+description: |-
+  町丁・字等ごとの、住宅に住む一般世帯の1か月間の消費支出（円）の推計。消費支出の合計と10大費目を縦に持つ。
+  町丁・字等の年収階級別の世帯数（household_income.small_area_income）に、全国家計構造調査（2019年、総世帯、全国）の
+  年収階級別の1世帯当たり1か月間の支出を掛けて足す。
+    支出(町丁, 費目) = Σ 年収階級ごとの世帯数 × その年収階級の1世帯当たり支出
+  家計構造調査の年収階級（50万円刻み）は、世帯数分布で加重平均して住宅・土地統計調査の10階級に束ねる。
+
+  推計の限界:
+  - 年収が同じなら、地域によらず支出は同じと仮定する。物価・家賃・車の要る暮らしなどの地域差は入らない
+  - 町丁・字等の年収の分布そのものが推計（household_income.small_area_income の説明を参照）
+  - 世帯数は2020年、年収の分布は2023年、支出は2019年の調査で、年をまたいで組み合わせている
+  - 世帯人員や世帯主の年齢は考えない。単身と二人以上の世帯を分けずに、総世帯の値を使う
+  - 秘匿の町丁・字等（is_secret）は世帯数が 0 なので支出も 0 になり、その分は合算先の町丁・字等に入る
+
+  item_code が 2101 の行が消費支出の合計で、10大費目（210101〜210110）を足すとほぼ一致する。
+  費目をまたいで足すときは 2101 を除く。年額にするときは 12 を掛ける。
+keywords:
+  - 推計
+  - 消費支出
+  - 家計
+  - 町丁目
+  - 小地域
+  - 商圏分析
+published: true
+fields:
+  - name: key_code
+    title: 町丁・字等コード
+    description: e_stat の境界データ boundary.small_area の key_code と同じ体系
+    semantic: { role: entity, name: small_area }
+  - name: city_code
+    title: 市区町村コード（5桁）
+    semantic: { role: entity, name: city }
+  - name: prefecture_name
+    title: 都道府県名
+  - name: city_name
+    title: 市区町村名
+  - name: area_name
+    title: 町丁・字等名
+  - name: item_code
+    title: 費目コード
+    description: 2101 消費支出、210101 食料、210102 住居、210103 光熱・水道、210104 家具・家事用品、210105 被服及び履物、210106 保健医療、210107 交通・通信、210108 教育、210109 教養娯楽、210110 その他の消費支出
+  - name: item_name
+    title: 費目
+  - name: monthly_expenditure
+    title: 1か月間の支出（円、推計）
+    description: 町丁・字等の住宅に住む一般世帯の合計。円に丸めた値
+    semantic: { role: measure, agg: sum }
+  - name: expenditure_per_household
+    title: 1世帯当たり1か月間の支出（円、推計）
+    description: monthly_expenditure ÷ general_households。一般世帯が 0 の町丁・字等は NULL
+  - name: general_households
+    title: 一般世帯数
+    description: household_income.small_area_income の general_households と同じ値
+  - name: is_secret
+    title: 秘匿の町丁・字等
+    description: household_income.small_area_income の is_secret と同じ
