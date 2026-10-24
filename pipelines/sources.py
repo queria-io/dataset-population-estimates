@@ -10,7 +10,7 @@
 - mesh_1km.parquet: 1km メッシュのポリゴン
 - small_area.parquet: 町丁・字等のポリゴンと人口 (9 桁の字と 11 桁の丁目)
 - housing_survey.parquet: 市区町村の年収階級・住宅の所有の関係別主世帯数 (令和5年住宅・土地統計調査)
-- small_area_tenure.parquet: 町丁・字等の住宅の所有の関係別一般世帯数 (令和2年国勢調査)
+- small_area_tenure.parquet: 町丁・字等の住宅の所有の関係別一般世帯数と秘匿・合算区分 cat02 (令和2年国勢調査)
 """
 
 import logging
