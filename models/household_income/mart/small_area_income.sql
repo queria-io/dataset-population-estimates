@@ -13,8 +13,10 @@
      3. 都道府県
 
    世帯数は住宅に住む一般世帯 (国勢調査 2020年)。年収は住宅・土地統計調査 (2023年) の分布。
-   年をまたいで組み合わせている。秘匿の町丁・字等は国勢調査で 0 になっていて、その世帯は
-   合算先の町丁・字等に入る。 #}
+   年をまたいで組み合わせている。
+
+   国勢調査で秘匿になった丁目は 0 で、その世帯は合算先の 9 桁の字に入る。境界は 11 桁の丁目しか
+   持たないので、字の世帯から丁目の合計を引いた残りを、丁目の面積で配る。 #}
 {% set min_households = var('household_income_min_households') %}
 
 WITH area AS (
@@ -23,21 +25,56 @@ WITH area AS (
         ANY_VALUE(city_code) AS city_code,
         ANY_VALUE(prefecture_name) AS prefecture_name,
         ANY_VALUE(city_name) AS city_name,
-        ANY_VALUE(area_name) AS area_name
+        ANY_VALUE(area_name) AS area_name,
+        SUM(ST_Area(geometry)) AS area_size
     FROM {{ ref('raw_small_area') }}
     GROUP BY key_code
 ),
 
+census AS (
+    SELECT key_code, cat01, SUM(value) AS value
+    FROM {{ ref('raw_small_area_tenure') }}
+    GROUP BY key_code, cat01
+),
+
+-- 境界に無い 9 桁の字に残る、丁目に割り振られていない世帯
+residual AS (
+    SELECT p.key_code AS parent, p.cat01, GREATEST(p.value - COALESCE(SUM(c.value), 0), 0) AS value
+    FROM census AS p
+    LEFT JOIN census AS c
+        ON LENGTH(c.key_code) = 11 AND LEFT(c.key_code, 9) = p.key_code AND c.cat01 = p.cat01
+    WHERE LENGTH(p.key_code) = 9 AND p.key_code NOT IN (SELECT key_code FROM area)
+    GROUP BY p.key_code, p.cat01, p.value
+),
+
+weights AS (
+    SELECT
+        LEFT(key_code, 9) AS parent,
+        key_code,
+        COALESCE(
+            area_size / NULLIF(SUM(area_size) OVER (PARTITION BY LEFT(key_code, 9)), 0),
+            1.0 / COUNT(*) OVER (PARTITION BY LEFT(key_code, 9))
+        ) AS weight
+    FROM area
+    WHERE LENGTH(key_code) = 11
+),
+
 tenure AS (
     SELECT
-        t.key_code,
+        v.key_code,
         a.city_code,
-        SUM(t.value) FILTER (WHERE t.cat01 = '0010') AS total,
-        SUM(t.value) FILTER (WHERE t.cat01 = '0020') AS owned,
-        SUM(t.value) FILTER (WHERE t.cat01 = '0030') AS private_rented
-    FROM {{ ref('raw_small_area_tenure') }} AS t
-    INNER JOIN area AS a ON t.key_code = a.key_code
-    GROUP BY t.key_code, a.city_code
+        SUM(v.value) FILTER (WHERE v.cat01 = '0010') AS total,
+        SUM(v.value) FILTER (WHERE v.cat01 = '0020') AS owned,
+        SUM(v.value) FILTER (WHERE v.cat01 = '0030') AS private_rented
+    FROM (
+        SELECT key_code, cat01, value FROM census
+        UNION ALL
+        SELECT w.key_code, r.cat01, r.value * w.weight
+        FROM residual AS r
+        INNER JOIN weights AS w ON r.parent = w.parent
+    ) AS v
+    INNER JOIN area AS a ON v.key_code = a.key_code
+    GROUP BY v.key_code, a.city_code
 ),
 
 counts AS (
@@ -127,7 +164,7 @@ SELECT
     cl.income_upper,
     ROUND(e.households, 1) AS households,
     e.households AS households_exact,
-    CAST(q.general_households AS BIGINT) AS general_households,
+    ROUND(q.general_households, 1) AS general_households,
     ROUND(e.households / NULLIF(q.general_households, 0), 4) AS households_share,
     ROUND(COALESCE(q.local_share_ratio, 0), 3) AS local_share_ratio
 FROM estimated AS e
