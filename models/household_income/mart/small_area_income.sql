@@ -16,7 +16,8 @@
    年をまたいで組み合わせている。
 
    国勢調査で秘匿になった丁目は 0 で、その世帯は合算先の 9 桁の字に入る。境界は 11 桁の丁目しか
-   持たないので、字の世帯から丁目の合計を引いた残りを、丁目の面積で配る。 #}
+   持たないので、字の世帯から丁目の合計を引いた残りを、境界データの丁目の人口で配る。
+   境界データの人口は合算先の丁目に寄せてあるので、世帯は人の住む丁目に入る。 #}
 {% set min_households = var('household_income_min_households') %}
 
 WITH area AS (
@@ -26,7 +27,7 @@ WITH area AS (
         ANY_VALUE(prefecture_name) AS prefecture_name,
         ANY_VALUE(city_name) AS city_name,
         ANY_VALUE(area_name) AS area_name,
-        SUM(ST_Area(geometry)) AS area_size
+        SUM(jinko) AS jinko
     FROM {{ ref('raw_small_area') }}
     GROUP BY key_code
 ),
@@ -52,7 +53,7 @@ weights AS (
         LEFT(key_code, 9) AS parent,
         key_code,
         COALESCE(
-            area_size / NULLIF(SUM(area_size) OVER (PARTITION BY LEFT(key_code, 9)), 0),
+            jinko / NULLIF(SUM(jinko) OVER (PARTITION BY LEFT(key_code, 9)), 0),
             1.0 / COUNT(*) OVER (PARTITION BY LEFT(key_code, 9))
         ) AS weight
     FROM area
