@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: small_area_spending
+    description: 町丁・字等別の1か月間の消費支出（推計）。町丁・字等の年収階級別の世帯数に、全国の年収階級別の1世帯当たりの消費支出を掛けて作る。
+    access: public
+    columns:
+      - name: key_code
+        data_tests:
+          - not_null
+      - name: item_code
+        data_tests:
+          - not_null
+      - name: monthly_expenditure
+        data_tests:
+          - not_null

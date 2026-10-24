@@ -11,6 +11,7 @@
 - small_area.parquet: 町丁・字等のポリゴンと人口 (9 桁の字と 11 桁の丁目)
 - housing_survey.parquet: 市区町村の年収階級・住宅の所有の関係別主世帯数 (令和5年住宅・土地統計調査)
 - small_area_tenure.parquet: 町丁・字等の住宅の所有の関係別一般世帯数と秘匿・合算区分 cat02 (令和2年国勢調査)
+- household_spending.parquet: 全国の年間収入階級別 1世帯当たり1か月間の消費支出と10大費目 (2019年全国家計構造調査)
 """
 
 import logging
@@ -80,6 +81,12 @@ QUERIES = {
         FROM e_stat.census.census_small_area_housing
         WHERE cat01 IN ('0010', '0020', '0030')
           AND LENGTH(area) IN (9, 11)
+    """,
+    "household_spending": """
+        SELECT income_class_code, income_lower, income_upper, item_code, item_name, expenditure, households
+        FROM e_stat.household_structure.income_class_expenditure
+        WHERE NOT is_reclassified
+          AND income_class_code <> '00'
     """,
 }
 
