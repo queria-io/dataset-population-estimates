@@ -70,7 +70,7 @@ fields:
     semantic: { role: measure, agg: sum }
   - name: general_households
     title: 一般世帯数
-    description: 令和2年国勢調査の小地域集計の住宅に住む一般世帯数。推計ではない。年収階級の10行に同じ値が入る
+    description: 令和2年国勢調査の小地域集計の住宅に住む一般世帯数。年収階級の10行に同じ値が入る。秘匿で合算先の字に入った世帯は、字の下の丁目に面積で配ってあるので小数になる
   - name: households_share
     title: 世帯の割合
     description: households ÷ general_households。一般世帯が 0 の町丁・字等は NULL
