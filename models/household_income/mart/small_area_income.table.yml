@@ -1,0 +1,79 @@
+schema: household_income
+name: small_area_income
+title: 町丁・字等別 世帯の年間収入階級別世帯数（推計）
+description: |-
+  町丁・字等（国勢調査の小地域）別に、世帯の年間収入階級（10区分）ごとの世帯数を推計した表。
+  縦持ちで、1つの町丁・字等 = 年収階級10行。
+
+  町丁・字等の一般世帯（令和2年国勢調査の小地域集計、住宅に住む一般世帯）を、住宅の所有の関係で
+  持ち家・民営借家・その他の借家（公営・UR・公社・給与住宅）に分ける。それぞれに、令和5年住宅・土地統計調査の
+  市区町村（政令指定都市は区）の同じ所有の関係の年収分布を掛けて足す。持ち家の多い町丁・字等は高めに、
+  民営借家の多い町丁・字等は低めに出る。年収階級を足すと町丁・字等の一般世帯数に一致する。
+
+  年収分布の取り方:
+  - 住宅・土地統計調査に載る市区町村（全市・特別区・政令指定都市の区と人口の多い町村）は、その市区町村の分布
+  - 載らない町村は、都道府県から載る市区町村を引いた残りの分布
+  - 所有の関係ごとの主世帯数が少ない（1,000世帯未満）ときは都道府県の分布
+  local_share_ratio が、その町丁・字等の世帯のうち市区町村の分布で配った割合。
+
+  推計の限界:
+  - 市区町村の中で所有の関係が同じなら、町丁・字等によらず年収の分布は同じと仮定する。
+    同じ市区町村の中の高級住宅地と団地の差は、所有の関係の違いの分しか出ない
+  - 住宅・土地統計調査には年収「不詳」の区分が無いので、年収の分からない世帯も分かる世帯と同じ分布で配る
+  - 世帯数は2020年、年収の分布は2023年の調査で、年をまたいで組み合わせている
+  - 住宅・土地統計調査は標本調査で、分布の元の値も推定値
+  - 国勢調査で秘匿の町丁・字等は世帯数が 0 で、その世帯は合算先の町丁・字等に入る
+
+  key_code は e_stat の境界データ boundary.small_area の key_code と同じ体系で、地図に載せるときはそちらと結ぶ。
+  9桁（字）と11桁（丁目）の両方を持ち、1つの地点はどちらか一方にだけ入る。
+keywords:
+  - 年収
+  - 世帯の年間収入
+  - 所得
+  - 町丁目
+  - 小地域
+  - 推計
+  - 商圏分析
+published: true
+fields:
+  - name: key_code
+    title: 小地域コード
+    description: 都道府県2桁 + 市区町村3桁 + 町丁・字等。e_stat の boundary.small_area の key_code と同じ
+    semantic: { role: entity, name: small_area }
+  - name: city_code
+    title: 市区町村コード（5桁）
+    semantic: { role: entity, name: city }
+  - name: prefecture_name
+    title: 都道府県名
+  - name: city_name
+    title: 市区町村名
+  - name: area_name
+    title: 町丁・字等の名称
+  - name: income_class_code
+    title: 世帯の年間収入階級コード
+    description: 01 100万円未満 〜 11 1500万円以上の10区分（04 は欠番）。e_stat の housing_survey.municipality_income_tenure と同じコード
+  - name: income_class
+    title: 世帯の年間収入階級
+  - name: income_lower
+    title: 年収階級の下限（万円）
+    description: この金額以上
+  - name: income_upper
+    title: 年収階級の上限（万円）
+    description: この金額未満。1500万円以上の行は NULL
+  - name: households
+    title: 世帯数（推計）
+    description: 小数第1位に丸めた値
+    semantic: { role: measure, agg: sum }
+  - name: households_exact
+    title: 世帯数（推計、丸める前）
+    description: 年収階級を足すと general_households にちょうど一致する
+    semantic: { role: measure, agg: sum }
+  - name: general_households
+    title: 一般世帯数
+    description: 令和2年国勢調査の小地域集計の住宅に住む一般世帯数。推計ではない。年収階級の10行に同じ値が入る
+  - name: households_share
+    title: 世帯の割合
+    description: households ÷ general_households。一般世帯が 0 の町丁・字等は NULL
+  - name: local_share_ratio
+    title: 市区町村の分布で配った割合
+    description: 0〜1。1 ならすべての世帯をその市区町村の分布で配った。0 なら都道府県の分布か、都道府県から載る市区町村を引いた残りの分布
