@@ -15,8 +15,10 @@
    世帯数は住宅に住む一般世帯 (国勢調査 2020年)。年収は住宅・土地統計調査 (2023年) の分布。
    年をまたいで組み合わせている。
 
-   国勢調査で秘匿になった丁目は 0 で、その世帯は合算先の 9 桁の字に入る。境界は 11 桁の丁目しか
-   持たないので、字の世帯から丁目の合計を引いた残りを、丁目の面積で配る。 #}
+   国勢調査で秘匿になった町丁・字等は 0 で、その世帯は同じ市区町村の中の合算先 (同じ字の別の丁目、
+   字そのもの、字の外の町丁・字等) に入る。合算先が 9 桁の字で境界に無いときは、字の世帯から丁目の
+   合計を引いた残りを、境界データの丁目の人口 (人口が無ければ面積) で配る。境界に丁目が 1 つも無い字の世帯は配り先が無く抜ける。
+   秘匿の町丁・字等は cat02 = '3' の行で見分け、is_secret に出す。 #}
 {% set min_households = var('household_income_min_households') %}
 
 WITH area AS (
@@ -26,13 +28,14 @@ WITH area AS (
         ANY_VALUE(prefecture_name) AS prefecture_name,
         ANY_VALUE(city_name) AS city_name,
         ANY_VALUE(area_name) AS area_name,
-        SUM(ST_Area(geometry)) AS area_size
+        SUM(ST_Area(geometry)) AS area_size,
+        SUM(jinko) AS jinko
     FROM {{ ref('raw_small_area') }}
     GROUP BY key_code
 ),
 
 census AS (
-    SELECT key_code, cat01, SUM(value) AS value
+    SELECT key_code, cat01, SUM(value) AS value, BOOL_OR(cat02 = '3') AS is_secret
     FROM {{ ref('raw_small_area_tenure') }}
     GROUP BY key_code, cat01
 ),
@@ -52,6 +55,7 @@ weights AS (
         LEFT(key_code, 9) AS parent,
         key_code,
         COALESCE(
+            jinko / NULLIF(SUM(jinko) OVER (PARTITION BY LEFT(key_code, 9)), 0),
             area_size / NULLIF(SUM(area_size) OVER (PARTITION BY LEFT(key_code, 9)), 0),
             1.0 / COUNT(*) OVER (PARTITION BY LEFT(key_code, 9))
         ) AS weight
@@ -149,9 +153,7 @@ quality AS (
 ),
 
 secret AS (
-    SELECT DISTINCT key_code
-    FROM {{ ref('raw_small_area_tenure') }}
-    WHERE cat02 = '3'
+    SELECT DISTINCT key_code FROM census WHERE is_secret
 ),
 
 classes AS (
