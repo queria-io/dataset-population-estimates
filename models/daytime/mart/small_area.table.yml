@@ -28,6 +28,7 @@ keywords:
   - 商圏分析
   - GIS
 published: true
+themes: [population]
 fields:
   - name: key_code
     title: 小地域コード

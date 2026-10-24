@@ -24,6 +24,7 @@ keywords:
   - 推計
   - GIS
 published: true
+themes: [population]
 fields:
   - name: mesh_code
     title: 3次メッシュコード（8桁）
