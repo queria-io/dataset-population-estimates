@@ -141,7 +141,8 @@ quality AS (
     SELECT
         k.key_code,
         SUM(k.households) AS general_households,
-        SUM(k.households) FILTER (WHERE ch.priority = 1) / NULLIF(SUM(k.households), 0) AS local_share_ratio
+        SUM(k.households) FILTER (WHERE ch.priority = 1) / NULLIF(SUM(k.households), 0) AS local_share_ratio,
+        SUM(k.households) FILTER (WHERE ch.priority = 2) / NULLIF(SUM(k.households), 0) AS remainder_share_ratio
     FROM counts AS k
     LEFT JOIN chosen AS ch ON k.city_code = ch.city_code AND k.tenure_group = ch.tenure_group
     GROUP BY k.key_code
@@ -166,7 +167,8 @@ SELECT
     e.households AS households_exact,
     ROUND(q.general_households, 1) AS general_households,
     ROUND(e.households / NULLIF(q.general_households, 0), 4) AS households_share,
-    ROUND(COALESCE(q.local_share_ratio, 0), 3) AS local_share_ratio
+    ROUND(CASE WHEN q.general_households > 0 THEN COALESCE(q.local_share_ratio, 0) END, 3) AS local_share_ratio,
+    ROUND(CASE WHEN q.general_households > 0 THEN COALESCE(q.remainder_share_ratio, 0) END, 3) AS remainder_share_ratio
 FROM estimated AS e
 INNER JOIN area AS a ON e.key_code = a.key_code
 INNER JOIN quality AS q ON e.key_code = q.key_code
