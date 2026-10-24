@@ -1,10 +1,11 @@
 {# 国勢調査で秘匿の丁目を合算した 9 桁の字は境界に無い。その字の住宅に住む一般世帯が、
-   字の下の丁目へ配られて残っていること。配り先の丁目が境界に無いと抜ける。 #}
+   字の下の丁目へ配られて残っていること。下の丁目が境界に 1 つも無い字は配り先が無いので対象外。 #}
 WITH parent AS (
     SELECT key_code, SUM(value) AS total
     FROM {{ ref('raw_small_area_tenure') }}
     WHERE LENGTH(key_code) = 9 AND cat01 = '0010'
         AND key_code NOT IN (SELECT key_code FROM {{ ref('raw_small_area') }})
+        AND key_code IN (SELECT LEFT(key_code, 9) FROM {{ ref('raw_small_area') }} WHERE LENGTH(key_code) = 11)
     GROUP BY key_code
 ),
 
