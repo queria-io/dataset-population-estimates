@@ -73,6 +73,9 @@ fields:
   - name: general_households
     title: 一般世帯数
     description: 令和2年国勢調査の小地域集計の住宅に住む一般世帯数。年収階級の10行に同じ値が入る。秘匿で合算先の字に入った世帯は、字の下の丁目に面積で配ってあるので小数になる
+  - name: is_secret
+    title: 秘匿の町丁・字等
+    description: true なら国勢調査で世帯が少なく秘匿された町丁・字等。国勢調査では世帯数が 0 だが、誰も住んでいないのではなく、その世帯は同じ市区町村の中の合算先に入っている。合算先が境界に無い字のときは、面積で配った世帯数が入る
   - name: households_share
     title: 世帯の割合
     description: households ÷ general_households。一般世帯が 0 の町丁・字等は NULL

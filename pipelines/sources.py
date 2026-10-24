@@ -76,7 +76,7 @@ QUERIES = {
           AND income_class_code <> '00'
     """,
     "small_area_tenure": """
-        SELECT area AS key_code, cat01, value
+        SELECT area AS key_code, cat01, cat02, value
         FROM e_stat.census.census_small_area_housing
         WHERE cat01 IN ('0010', '0020', '0030')
           AND LENGTH(area) IN (9, 11)
