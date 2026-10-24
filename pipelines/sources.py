@@ -9,6 +9,8 @@
 - municipal.parquet: 市区町村の昼間人口の内訳 (社会・人口統計体系 A6101〜A6107、2020 年)
 - mesh_1km.parquet: 1km メッシュのポリゴン
 - small_area.parquet: 町丁・字等のポリゴンと人口 (9 桁の字と 11 桁の丁目)
+- housing_survey.parquet: 市区町村の年収階級・住宅の所有の関係別主世帯数 (令和5年住宅・土地統計調査)
+- small_area_tenure.parquet: 町丁・字等の住宅の所有の関係別一般世帯数 (令和2年国勢調査)
 """
 
 import logging
@@ -58,6 +60,26 @@ QUERIES = {
             geometry
         FROM e_stat.boundary.small_area
         WHERE LENGTH(key_code) IN (9, 11)
+    """,
+    "housing_survey": """
+        SELECT
+            area,
+            area_level,
+            tenure_code,
+            income_class_code,
+            income_class,
+            income_lower,
+            income_upper,
+            households
+        FROM e_stat.housing_survey.municipality_income_tenure
+        WHERE tenure_code IN ('1', '21', '22', '23', '24')
+          AND income_class_code <> '00'
+    """,
+    "small_area_tenure": """
+        SELECT area AS key_code, cat01, value
+        FROM e_stat.census.census_small_area_housing
+        WHERE cat01 IN ('0010', '0020', '0030')
+          AND LENGTH(area) IN (9, 11)
     """,
 }
 

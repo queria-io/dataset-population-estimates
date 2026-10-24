@@ -1,7 +1,7 @@
 """人口の推計データセットのパイプライン。
 
 1. sources: 推計の元になる公表値を e_stat から取り出す
-2. dbt: dbt ビルド
+2. dbt: dbt ビルド (daytime・household_income)
 """
 
 import logging
