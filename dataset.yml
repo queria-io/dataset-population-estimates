@@ -23,6 +23,7 @@ keywords:
   - GIS
 homepage: https://queria.io
 language: ja
+themes: [population, economy]
 
 sources:
   - title: e-Stat（政府統計の総合窓口）
