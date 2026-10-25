@@ -12,13 +12,13 @@
 - `daytime.small_area`: 町丁・字等別の昼間人口と従業者数
 - `household_income.small_area_income`: 町丁・字等別・世帯の年間収入階級別の世帯数
 - `household_spending.small_area_spending`: 町丁・字等別の1か月間の消費支出（合計と10大費目）
-- `future_population.small_area_future`: 町丁・字等別の将来推計人口（2025〜2070年）
+- `future_population.small_area_future`: 町丁・字等別の男女・年齢別の将来推計人口（2025〜2050年）
 
 手法と限界は各表の `.table.yml` と SQL の冒頭に書いています。
 
 ## 作り方
 
-元の数字は Queria の [e_stat](https://github.com/queria-io/dataset-e-stat) と nlftp データセットから読みます
+元の数字は Queria の [e_stat](https://github.com/queria-io/dataset-e-stat) と ipss データセットから読みます
 （`pipelines/sources.py`）。取り直すのは e_stat の役目なので、ここでは公表値を取得しません。
 
 ```bash

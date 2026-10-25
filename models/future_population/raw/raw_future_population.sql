@@ -1,7 +1,5 @@
-{# pipelines/sources.py が nlftp から取り出した data/e_stat/future_population.parquet を、年ごとの縦持ちにする。 #}
-SELECT city_code, CAST(RIGHT(name, 4) AS INTEGER) AS year, population
-FROM (
-    UNPIVOT (SELECT * FROM read_parquet('data/e_stat/future_population.parquet'))
-    ON COLUMNS('^population_\d{4}$')
-    INTO NAME name VALUE population
-)
+{# pipelines/sources.py が ipss から取り出した data/e_stat/future_population.parquet。
+   5歳階級を町丁の国勢調査に合わせて 16 に束ねる (band 0 = 0〜4歳 … 14 = 70〜74歳、15 = 75歳以上)。 #}
+SELECT city_code, year, CAST(sex_code AS VARCHAR) AS sex_code, LEAST(age_from // 5, 15) AS band, SUM(population) AS population
+FROM read_parquet('data/e_stat/future_population.parquet')
+GROUP BY ALL

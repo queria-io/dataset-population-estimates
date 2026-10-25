@@ -1,18 +1,21 @@
 {# 町丁・字等別の将来推計人口。
 
-   町丁・字等の 2020 年の人口 (国勢調査、境界データの人口) に、市区町村の将来推計人口の 2020 年に対する比を掛ける。
-     人口(町丁, 年) = 人口(町丁, 2020) × 推計人口(市区町村, 年) ÷ 推計人口(市区町村, 2020)
-   同じ市区町村の町丁は、すべて同じ率で増減する。
-   人数ではなく比を使うのは、将来推計人口の市区町村の値が 1km メッシュを集計したもので
-   (市区町村をまたぐメッシュは均等に分けている)、2020 年でも国勢調査の市区町村の人口と少しずれるため。
+   町丁・字等の 2020 年の男女・5歳階級別の人口を、市区町村の同じ生まれ年の人と同じ率で 5 年ずつ進める
+   (コーホートの比)。市区町村の率は社人研の地域別将来推計人口 (令和5年推計) から取る。
+     人口(町丁, 年, 階級 a) = 人口(町丁, 2020, 階級 a - k) × 推計(市区町村, 年, a) ÷ 推計(市区町村, 2020, a - k)
+   k は 2020 年からの 5 年の数。75 歳以上は開いた階級なので、そこへ入る階級をまとめて進める。
+   2020 年より後に生まれた人 (階級 a < k) は、市区町村の推計を町丁の 20〜39 歳の女性の人口に比例して配る。
+   高齢者の多い町丁は早く減り、子育て世代の多い町丁は子どもが増える。
 
+   町丁の 2020 年の人口は境界データの人口で、国勢調査の男女・年齢の割合で分ける (年齢「不詳」はこの割合で配る)。
+   年齢の内訳が無い町丁・字等は、市区町村の 2020 年の推計の割合を使う。
    国勢調査で秘匿の町丁・字等は人口 0 で、合算先の町丁・字等に入っているので、将来も 0 になる。
-   福島県の浜通りの13市町村は、元の将来推計人口が 1 つにまとめて (07999) 推計しているので、
-   その比を使う。市区町村の行が無いときは、都道府県コード + 999 の行を探す。 #}
+   福島県の浜通りの13市町村は、元の推計が 1 つにまとめて (07999) あるので、その率を使う。
+   市区町村の行が無いときは、都道府県コード + 999 の行を探す。 #}
 WITH area AS (
     SELECT
         key_code,
-        ANY_VALUE(city_code) AS city_code,
+        ANY_VALUE(city_code) AS area_city_code,
         ANY_VALUE(prefecture_name) AS prefecture_name,
         ANY_VALUE(city_name) AS city_name,
         ANY_VALUE(area_name) AS area_name,
@@ -21,28 +24,109 @@ WITH area AS (
     GROUP BY key_code
 ),
 
-ratios AS (
-    SELECT f.city_code, f.year, f.population / NULLIF(b.population, 0) AS ratio
-    FROM {{ ref('raw_future_population') }} AS f
-    INNER JOIN {{ ref('raw_future_population') }} AS b ON f.city_code = b.city_code AND b.year = 2020
-    WHERE f.year > 2020
+projected AS (
+    SELECT * FROM {{ ref('raw_future_population') }}
+),
+
+area_city AS (
+    SELECT
+        a.*,
+        CASE
+            WHEN a.area_city_code IN (SELECT city_code FROM projected) THEN a.area_city_code
+            ELSE LEFT(a.area_city_code, 2) || '999'
+        END AS city_code
+    FROM area AS a
+),
+
+-- 町丁の 2020 年の男女・階級の割合。内訳が無ければ市区町村の割合
+census AS (
+    SELECT key_code, sex_code, band, population / NULLIF(SUM(population) OVER (PARTITION BY key_code), 0) AS share
+    FROM {{ ref('raw_small_area_age') }}
+),
+
+structure AS (
+    SELECT a.key_code, a.city_code, s.sex_code, s.band, a.population_2020 * s.share AS population
+    FROM area_city AS a
+    INNER JOIN census AS s ON a.key_code = s.key_code
+    WHERE s.share IS NOT NULL
+    UNION ALL
+    SELECT a.key_code, a.city_code, p.sex_code, p.band,
+        a.population_2020 * p.population / SUM(p.population) OVER (PARTITION BY a.key_code)
+    FROM area_city AS a
+    INNER JOIN projected AS p ON a.city_code = p.city_code AND p.year = 2020
+    WHERE a.key_code NOT IN (SELECT key_code FROM census WHERE share IS NOT NULL)
+),
+
+steps AS (
+    SELECT DISTINCT year, (year - 2020) // 5 AS k FROM projected WHERE year > 2020
+),
+
+-- 年 (k) の階級 band に、2020 年のどの階級 (source) が進むか
+cohorts AS (
+    SELECT s.year, s.k, b.band, src.band AS source
+    FROM steps AS s
+    CROSS JOIN range(16) AS b(band)
+    CROSS JOIN range(16) AS src(band)
+    WHERE b.band >= s.k
+      AND (src.band = b.band - s.k OR (b.band = 15 AND src.band >= 15 - s.k))
+),
+
+survived AS (
+    SELECT st.key_code, c.year, st.sex_code, c.band,
+        SUM(st.population) AS population,
+        SUM(p0.population) AS city_source
+    FROM structure AS st
+    INNER JOIN cohorts AS c ON st.band = c.source
+    INNER JOIN projected AS p0 ON p0.city_code = st.city_code AND p0.year = 2020
+        AND p0.sex_code = st.sex_code AND p0.band = st.band
+    GROUP BY ALL
+),
+
+aged AS (
+    SELECT v.key_code, v.year, v.band, v.population * p.population / NULLIF(v.city_source, 0) AS population
+    FROM survived AS v
+    INNER JOIN area_city AS a ON v.key_code = a.key_code
+    INNER JOIN projected AS p ON p.city_code = a.city_code AND p.year = v.year
+        AND p.sex_code = v.sex_code AND p.band = v.band
+),
+
+-- 20〜39 歳 (band 4〜7) の女性
+mothers AS (
+    SELECT key_code, city_code, SUM(population) AS women
+    FROM structure
+    WHERE sex_code = '2' AND band BETWEEN 4 AND 7
+    GROUP BY ALL
+),
+
+born AS (
+    SELECT m.key_code, s.year, p.band,
+        p.population * m.women / NULLIF(SUM(m.women) OVER (PARTITION BY m.city_code, s.year, p.band, p.sex_code), 0) AS population
+    FROM mothers AS m
+    INNER JOIN steps AS s ON TRUE
+    INNER JOIN projected AS p ON p.city_code = m.city_code AND p.year = s.year AND p.band < s.k
+),
+
+estimated AS (
+    SELECT key_code, year, band, population FROM aged
+    UNION ALL
+    SELECT key_code, year, band, population FROM born
 )
 
 SELECT
     a.key_code,
-    a.city_code,
+    a.area_city_code AS city_code,
     a.prefecture_name,
     a.city_name,
     a.area_name,
-    r.year,
-    ROUND(a.population_2020 * r.ratio, 1) AS population,
-    a.population_2020 * r.ratio AS population_exact,
-    a.population_2020,
-    ROUND(r.ratio, 4) AS ratio_to_2020
-FROM area AS a
-INNER JOIN ratios AS r
-    ON r.city_code = CASE
-        WHEN a.city_code IN (SELECT city_code FROM ratios) THEN a.city_code
-        ELSE LEFT(a.city_code, 2) || '999'
-    END
-ORDER BY a.key_code, r.year
+    e.year,
+    ROUND(SUM(e.population), 1) AS population,
+    SUM(e.population) AS population_exact,
+    ROUND(SUM(e.population) FILTER (WHERE e.band < 3), 1) AS population_under_15,
+    ROUND(SUM(e.population) FILTER (WHERE e.band BETWEEN 3 AND 12), 1) AS population_15_64,
+    ROUND(SUM(e.population) FILTER (WHERE e.band >= 13), 1) AS population_65_over,
+    ROUND(SUM(e.population) FILTER (WHERE e.band = 15), 1) AS population_75_over,
+    a.population_2020
+FROM estimated AS e
+INNER JOIN area_city AS a ON e.key_code = a.key_code
+GROUP BY a.key_code, a.area_city_code, a.prefecture_name, a.city_name, a.area_name, a.population_2020, e.year
+ORDER BY a.key_code, e.year

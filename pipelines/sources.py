@@ -1,4 +1,4 @@
-"""推計の元になる公表値を Queria の e_stat・nlftp データセットから取り出す。
+"""推計の元になる公表値を Queria の e_stat・ipss データセットから取り出す。
 
 推計はすべて公表値から作る。元の数字を取り直すのは e_stat の仕事なので、ここでは
 公開済みの表を読むだけにする。
@@ -12,7 +12,8 @@
 - housing_survey.parquet: 市区町村の年収階級・住宅の所有の関係別主世帯数 (令和5年住宅・土地統計調査)
 - small_area_tenure.parquet: 町丁・字等の住宅の所有の関係別一般世帯数と秘匿・合算区分 cat02 (令和2年国勢調査)
 - household_spending.parquet: 全国の年間収入階級別 1世帯当たり1か月間の消費支出と10大費目 (2019年全国家計構造調査)
-- future_population.parquet: 市区町村の将来推計人口 2020〜2070年 (国土数値情報、nlftp データセット)
+- small_area_age.parquet: 町丁・字等の男女・5歳階級別人口 (0〜74歳と75歳以上、令和2年国勢調査)
+- future_population.parquet: 市区町村の男女・5歳階級別の将来推計人口 2020〜2050年 (社人研 令和5年推計、ipss データセット)
 """
 
 import logging
@@ -89,9 +90,16 @@ QUERIES = {
         WHERE NOT is_reclassified
           AND income_class_code <> '00'
     """,
+    "small_area_age": """
+        SELECT area AS key_code, cat01, value
+        FROM e_stat.census.census_small_area_age
+        WHERE LENGTH(area) IN (9, 11)
+          AND (cat01 BETWEEN '0220' AND '0360' OR cat01 BETWEEN '0420' AND '0560' OR cat01 IN ('0400', '0600'))
+    """,
     "future_population": """
-        SELECT city_code, COLUMNS('^population_\\d{4}$')
-        FROM nlftp.population.future_population_municipality
+        SELECT city_code, year, sex_code, age_from, population
+        FROM ipss.regional_projection.population
+        WHERE area_level <> 'prefecture'
     """,
 }
 
