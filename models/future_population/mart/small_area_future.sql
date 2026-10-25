@@ -7,7 +7,8 @@
    (市区町村をまたぐメッシュは均等に分けている)、2020 年でも国勢調査の市区町村の人口と少しずれるため。
 
    国勢調査で秘匿の町丁・字等は人口 0 で、合算先の町丁・字等に入っているので、将来も 0 になる。
-   将来推計人口の無い市区町村の町丁・字等は表に載らない。 #}
+   福島県の浜通りの13市町村は、元の将来推計人口が 1 つにまとめて (07999) 推計しているので、
+   その比を使う。市区町村の行が無いときは、都道府県コード + 999 の行を探す。 #}
 WITH area AS (
     SELECT
         key_code,
@@ -39,5 +40,9 @@ SELECT
     a.population_2020,
     ROUND(r.ratio, 4) AS ratio_to_2020
 FROM area AS a
-INNER JOIN ratios AS r ON a.city_code = r.city_code
+INNER JOIN ratios AS r
+    ON r.city_code = CASE
+        WHEN a.city_code IN (SELECT city_code FROM ratios) THEN a.city_code
+        ELSE LEFT(a.city_code, 2) || '999'
+    END
 ORDER BY a.key_code, r.year
