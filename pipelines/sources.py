@@ -95,7 +95,7 @@ def download_sources(storage: str = queria.DEFAULT_STORAGE) -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     # ビルドの読み出しは queria-build を名乗る (profiles.yml の custom_user_agent と同じ理由)
     con = queria.connect(storage, user_agent=os.environ.get("QUERIA_USER_AGENT") or None)
-    con.execute("LOAD spatial")
+    con.execute("INSTALL spatial; LOAD spatial")
     for name, query in QUERIES.items():
         output = OUTPUT_DIR / f"{name}.parquet"
         con.execute(f"COPY ({query}) TO '{output}' (FORMAT parquet, COMPRESSION zstd)")
