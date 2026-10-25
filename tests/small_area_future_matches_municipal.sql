@@ -1,6 +1,6 @@
-{# future_population.small_area_future を市区町村ごとに合計すると、元の将来推計人口とほぼ一致すること。
-   2020 年に生きている世代は町丁の国勢調査の人口から進めるので、国勢調査と推計の 2020 年の差の分だけずれる。
-   2020 年より後に生まれた世代は推計をそのまま配るので一致する。 #}
+{# future_population.small_area_future を市区町村ごとに合計すると、元の将来推計人口と一致すること。
+   町丁の 2020 年の男女・年齢別の人口を市区町村の推計に合わせてから進めるので、浮動小数の誤差の範囲で一致する。
+   2020 年に人口の無い男女・年齢の階級がある市区町村だけは、その階級の分だけずれうるので 1 人まで許す。 #}
 WITH estimated AS (
     SELECT
         CASE
@@ -22,4 +22,4 @@ projected AS (
 SELECT e.city_code, e.year, e.estimated, p.projected
 FROM estimated AS e
 INNER JOIN projected AS p ON e.city_code = p.city_code AND e.year = p.year
-WHERE ABS(e.estimated - p.projected) > GREATEST(0.02 * p.projected, 50)
+WHERE ABS(e.estimated - p.projected) > GREATEST(0.001 * p.projected, 1)

@@ -7,7 +7,9 @@
    2020 年より後に生まれた人 (階級 a < k) は、市区町村の推計を町丁の 20〜39 歳の女性の人口に比例して配る。
    高齢者の多い町丁は早く減り、子育て世代の多い町丁は子どもが増える。
 
-   町丁の 2020 年の人口は境界データの人口で、国勢調査の男女・年齢の割合で分ける (年齢「不詳」はこの割合で配る)。
+   町丁の 2020 年の人口は境界データの人口で、国勢調査の男女・年齢の割合で分ける。そのうえで、市区町村の合計が
+   推計の 2020 年の男女・年齢別の人口に合うように、市区町村の中で男女・年齢ごとに同じ倍率を掛ける
+   (推計は年齢「不詳」を年齢ごとに割り振っており、その分を町丁にも同じ形で配る)。
    年齢の内訳が無い町丁・字等は、市区町村の 2020 年の推計の割合を使う。
    国勢調査で秘匿の町丁・字等は人口 0 で、合算先の町丁・字等に入っているので、将来も 0 になる。
    福島県の浜通りの13市町村は、元の推計が 1 つにまとめて (07999) あるので、その率を使う。
@@ -57,6 +59,17 @@ structure AS (
     WHERE a.key_code NOT IN (SELECT key_code FROM census WHERE share IS NOT NULL)
 ),
 
+-- 市区町村の中で男女・階級ごとに同じ倍率を掛けて、合計を推計の 2020 年に合わせる。
+-- 推計は年齢「不詳」を年齢ごとに割り振っているので、町丁の割合のままでは都心の区などで構成がずれる
+fitted AS (
+    SELECT st.key_code, st.city_code, st.sex_code, st.band,
+        COALESCE(st.population * p.population / NULLIF(SUM(st.population) OVER (PARTITION BY st.city_code, st.sex_code, st.band), 0),
+            st.population) AS population
+    FROM structure AS st
+    LEFT JOIN projected AS p ON p.city_code = st.city_code AND p.year = 2020
+        AND p.sex_code = st.sex_code AND p.band = st.band
+),
+
 steps AS (
     SELECT DISTINCT year, (year - 2020) // 5 AS k FROM projected WHERE year > 2020
 ),
@@ -75,7 +88,7 @@ survived AS (
     SELECT st.key_code, c.year, st.sex_code, c.band,
         SUM(st.population) AS population,
         SUM(p0.population) AS city_source
-    FROM structure AS st
+    FROM fitted AS st
     INNER JOIN cohorts AS c ON st.band = c.source
     INNER JOIN projected AS p0 ON p0.city_code = st.city_code AND p0.year = 2020
         AND p0.sex_code = st.sex_code AND p0.band = st.band
@@ -93,7 +106,7 @@ aged AS (
 -- 20〜39 歳 (band 4〜7) の女性
 mothers AS (
     SELECT key_code, city_code, SUM(population) AS women
-    FROM structure
+    FROM fitted
     WHERE sex_code = '2' AND band BETWEEN 4 AND 7
     GROUP BY ALL
 ),
