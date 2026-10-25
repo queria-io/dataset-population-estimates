@@ -5,6 +5,7 @@
      人口(町丁, 年, 階級 a) = 人口(町丁, 2020, 階級 a - k) × 推計(市区町村, 年, a) ÷ 推計(市区町村, 2020, a - k)
    k は 2020 年からの 5 年の数。75 歳以上は開いた階級なので、そこへ入る階級をまとめて進める。
    2020 年より後に生まれた人 (階級 a < k) は、市区町村の推計を町丁の 20〜39 歳の女性の人口に比例して配る。
+   2020 年に市区町村でその世代が 0 人のとき (小さな村で転入を見込む世代など) は、町丁の人口の割合で配る。
    高齢者の多い町丁は早く減り、子育て世代の多い町丁は子どもが増える。
 
    町丁の 2020 年の人口は境界データの人口で、国勢調査の男女・年齢の割合で分ける。そのうえで、市区町村の合計が
@@ -38,6 +39,11 @@ area_city AS (
             ELSE LEFT(a.area_city_code, 2) || '999'
         END AS city_code
     FROM area AS a
+),
+
+area_share AS (
+    SELECT *, population_2020 / NULLIF(SUM(population_2020) OVER (PARTITION BY city_code), 0) AS population_share
+    FROM area_city
 ),
 
 -- 町丁の 2020 年の男女・階級の割合。内訳が無ければ市区町村の割合
@@ -85,21 +91,23 @@ cohorts AS (
 ),
 
 survived AS (
-    SELECT st.key_code, c.year, st.sex_code, c.band,
-        SUM(st.population) AS population,
-        SUM(p0.population) AS city_source
+    SELECT st.key_code, st.city_code, c.year, st.sex_code, c.band, SUM(st.population) AS population
     FROM fitted AS st
     INNER JOIN cohorts AS c ON st.band = c.source
-    INNER JOIN projected AS p0 ON p0.city_code = st.city_code AND p0.year = 2020
-        AND p0.sex_code = st.sex_code AND p0.band = st.band
     GROUP BY ALL
 ),
 
+-- 市区町村の推計を、その世代の 2020 年の人口の割合で町丁に配る。
+-- 2020 年に市区町村でその世代が 0 人のとき (小さな村で転入を見込む世代) は、町丁の人口の割合で配る
 aged AS (
-    SELECT v.key_code, v.year, v.band, v.population * p.population / NULLIF(v.city_source, 0) AS population
+    SELECT v.key_code, v.year, v.band,
+        p.population * COALESCE(
+            v.population / NULLIF(SUM(v.population) OVER (PARTITION BY v.city_code, v.year, v.sex_code, v.band), 0),
+            a.population_share
+        ) AS population
     FROM survived AS v
-    INNER JOIN area_city AS a ON v.key_code = a.key_code
-    INNER JOIN projected AS p ON p.city_code = a.city_code AND p.year = v.year
+    INNER JOIN area_share AS a ON v.key_code = a.key_code
+    INNER JOIN projected AS p ON p.city_code = v.city_code AND p.year = v.year
         AND p.sex_code = v.sex_code AND p.band = v.band
 ),
 
@@ -113,8 +121,12 @@ mothers AS (
 
 born AS (
     SELECT m.key_code, s.year, p.band,
-        p.population * m.women / NULLIF(SUM(m.women) OVER (PARTITION BY m.city_code, s.year, p.band, p.sex_code), 0) AS population
+        p.population * COALESCE(
+            m.women / NULLIF(SUM(m.women) OVER (PARTITION BY m.city_code, s.year, p.band, p.sex_code), 0),
+            a.population_share
+        ) AS population
     FROM mothers AS m
+    INNER JOIN area_share AS a ON m.key_code = a.key_code
     INNER JOIN steps AS s ON TRUE
     INNER JOIN projected AS p ON p.city_code = m.city_code AND p.year = s.year AND p.band < s.k
 ),
