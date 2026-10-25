@@ -938,16 +938,16 @@ wheels = [
 
 [[package]]
 name = "queria"
-version = "0.34.0"
+version = "0.40.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "duckdb" },
     { name = "jsonschema" },
     { name = "pyyaml" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f2/0e/4d7aa9522ee00d8ad87c8272c96eefb4af5ff217c177e8f949135cd3eddf/queria-0.34.0.tar.gz", hash = "sha256:d772eb2756106f99d19184eaef2b107a810d084db9a6a940699b26767adffcfb", size = 372895, upload-time = "2026-10-23T23:32:32.382Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/86/58/876a7f8e853fba68caf25af08bccb2b89733f31c409d5f35c3b8701a53c1/queria-0.40.0.tar.gz", hash = "sha256:61cce61b2320472eb8844e44be7a0c2a8c5fb7d5bf1a1316648f419fc887737a", size = 464586, upload-time = "2026-10-25T02:29:23.717Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ff/78/275ea0fc6202f25ac3aa402bdb8230a3f22156094465767aa404005fd379/queria-0.34.0-py3-none-any.whl", hash = "sha256:0c242fb5fe61cee684c98b764222a6b8860e9f47d84d7a311792514763d56af1", size = 153585, upload-time = "2026-10-23T23:32:30.822Z" },
+    { url = "https://files.pythonhosted.org/packages/f7/36/e750224b617905c8822bb42bc257de7c177b75419276eeb85e90f0fa926a/queria-0.40.0-py3-none-any.whl", hash = "sha256:c85d6f312cb8c7742a5103b09ca22178a07b8d488ec75b1a63ecf4664a664ab0", size = 169287, upload-time = "2026-10-25T02:29:22.216Z" },
 ]
 
 [[package]]
