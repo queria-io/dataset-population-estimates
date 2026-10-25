@@ -6,8 +6,8 @@ WITH estimated AS (
     GROUP BY city_code, year
 )
 
-SELECT e.city_code, e.year, e.ratio, f.population / b.population AS expected
+SELECT e.city_code, e.year, e.ratio, f.population / NULLIF(b.population, 0) AS expected
 FROM estimated AS e
 INNER JOIN {{ ref('raw_future_population') }} AS f ON e.city_code = f.city_code AND e.year = f.year
 INNER JOIN {{ ref('raw_future_population') }} AS b ON e.city_code = b.city_code AND b.year = 2020
-WHERE ABS(e.ratio - f.population / b.population) > 1e-9
+WHERE ABS(e.ratio - f.population / NULLIF(b.population, 0)) > 1e-9

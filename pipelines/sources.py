@@ -90,7 +90,7 @@ QUERIES = {
           AND income_class_code <> '00'
     """,
     "future_population": """
-        SELECT city_code, COLUMNS('population_\\d{4}')
+        SELECT city_code, COLUMNS('^population_\\d{4}$')
         FROM nlftp.population.future_population_municipality
     """,
 }

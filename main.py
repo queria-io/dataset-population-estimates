@@ -1,7 +1,7 @@
 """人口の推計データセットのパイプライン。
 
-1. sources: 推計の元になる公表値を e_stat から取り出す
-2. dbt: dbt ビルド (daytime・household_income)
+1. sources: 推計の元になる公表値を e_stat・nlftp から取り出す
+2. dbt: dbt ビルド (daytime・household_income・household_spending・future_population)
 """
 
 import logging
@@ -23,7 +23,7 @@ def dbt_build():
 
 
 def main():
-    logger.info("1/2: sources (e_stat の公表値)")
+    logger.info("1/2: sources (e_stat・nlftp の公表値)")
     download_sources()
 
     logger.info("2/2: dbt build")

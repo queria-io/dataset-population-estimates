@@ -42,7 +42,7 @@ fields:
     title: 年
   - name: population
     title: 人口（人、推計）
-    description: 小数第1位に丸めた値。合計するときは population_exact を使う
+    description: 小数第1位に丸めた値。合計するときは population_exact を使う。年をまたいで足さない
     semantic: { role: measure, agg: sum }
   - name: population_exact
     title: 人口（丸める前、推計）
