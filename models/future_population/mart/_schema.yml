@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: small_area_future
+    description: 町丁・字等別の将来推計人口。町丁・字等の2020年の人口に、市区町村の将来推計人口の2020年に対する比を掛けて作る。
+    access: public
+    columns:
+      - name: key_code
+        data_tests:
+          - not_null
+      - name: year
+        data_tests:
+          - not_null

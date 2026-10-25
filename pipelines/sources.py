@@ -1,4 +1,4 @@
-"""推計の元になる公表値を Queria の e_stat データセットから取り出す。
+"""推計の元になる公表値を Queria の e_stat・nlftp データセットから取り出す。
 
 推計はすべて公表値から作る。元の数字を取り直すのは e_stat の仕事なので、ここでは
 公開済みの表を読むだけにする。
@@ -12,6 +12,7 @@
 - housing_survey.parquet: 市区町村の年収階級・住宅の所有の関係別主世帯数 (令和5年住宅・土地統計調査)
 - small_area_tenure.parquet: 町丁・字等の住宅の所有の関係別一般世帯数と秘匿・合算区分 cat02 (令和2年国勢調査)
 - household_spending.parquet: 全国の年間収入階級別 1世帯当たり1か月間の消費支出と10大費目 (2019年全国家計構造調査)
+- future_population.parquet: 市区町村の将来推計人口 2020〜2070年 (国土数値情報、nlftp データセット)
 """
 
 import logging
@@ -87,6 +88,10 @@ QUERIES = {
         FROM e_stat.household_structure.income_class_expenditure
         WHERE NOT is_reclassified
           AND income_class_code <> '00'
+    """,
+    "future_population": """
+        SELECT city_code, COLUMNS('^population_\\d{4}$')
+        FROM nlftp.population.future_population_municipality
     """,
 }
 

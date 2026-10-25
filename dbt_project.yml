@@ -35,6 +35,11 @@ models:
         +materialized: table
       mart:
         +materialized: table
+    future_population:
+      raw:
+        +materialized: table
+      mart:
+        +materialized: table
 
 vars:
   # 年収の分布を市区町村の値から取るのに要る、所有の関係ごとの主世帯数の下限。
