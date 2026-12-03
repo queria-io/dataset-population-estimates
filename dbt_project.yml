@@ -15,28 +15,22 @@ models:
   population_estimates:
     +database: population_estimates
     daytime:
-      raw:
-        +materialized: table
       stg:
         +materialized: table
       mart:
         +materialized: table
     household_income:
-      raw:
-        +materialized: table
       stg:
         +materialized: table
       mart:
         +materialized: table
     household_spending:
-      raw:
-        +materialized: table
       stg:
         +materialized: table
       mart:
         +materialized: table
     future_population:
-      raw:
+      stg:
         +materialized: table
       mart:
         +materialized: table

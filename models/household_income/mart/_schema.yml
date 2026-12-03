@@ -2,7 +2,6 @@ version: 2
 
 models:
   - name: small_area_income
-    description: 町丁・字等別・世帯の年間収入階級別の世帯数（推計）。町丁・字等の住宅の所有の関係別世帯数に、市区町村の所有の関係別の年収分布を掛けて作る。
     access: public
     columns:
       - name: key_code

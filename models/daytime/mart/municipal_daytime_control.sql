@@ -18,7 +18,7 @@ WITH municipal AS (
         MAX(CASE WHEN cat01 = 'A6105' THEN value END) AS inflow_in_pref,
         MAX(CASE WHEN cat01 = 'A6106' THEN value END) AS inflow_other_pref,
         MAX(CASE WHEN cat01 = 'A6107' THEN value END) AS daytime_official
-    FROM {{ ref('raw_municipal') }}
+    FROM {{ ref('stg_municipal') }}
     GROUP BY city_code
 )
 

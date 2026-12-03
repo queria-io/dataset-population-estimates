@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 町丁・字等のポリゴンと人口 (9 桁の字と 11 桁の丁目、e_stat の境界データ)
+hidden: true

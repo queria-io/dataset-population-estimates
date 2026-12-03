@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 住宅・土地統計調査の年収10階級ごとの、1世帯当たり1か月間の消費支出 (全国)。
+hidden: true

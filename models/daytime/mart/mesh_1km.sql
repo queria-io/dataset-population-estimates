@@ -39,8 +39,8 @@ WITH mesh AS (
         COALESCE(p.nighttime_population, 0) AS nighttime_population,
         COALESCE(e.employees, 0) AS employees,
         COALESCE(e.establishments, 0) AS establishments
-    FROM {{ ref('raw_mesh_population') }} AS p
-    FULL JOIN {{ ref('raw_mesh_employees') }} AS e ON p.mesh_code = e.mesh_code
+    FROM {{ ref('stg_mesh_population') }} AS p
+    FULL JOIN {{ ref('stg_mesh_employees') }} AS e ON p.mesh_code = e.mesh_code
 ),
 
 centroid AS (
@@ -63,7 +63,7 @@ assigned AS (
     -- 9桁(字)と11桁(丁目)は排他タイルなので、同じ点が複数に載っても市区町村は同じ
     SELECT c.mesh_code, MIN(s.city_code) AS city_code
     FROM centroid AS c
-    INNER JOIN {{ ref('raw_small_area') }} AS s ON ST_Intersects(s.geometry, c.point)
+    INNER JOIN {{ ref('stg_small_area') }} AS s ON ST_Intersects(s.geometry, c.point)
     GROUP BY c.mesh_code
 ),
 
@@ -114,5 +114,5 @@ SELECT
     daytime_population AS daytime_population_exact,
     m.geometry
 FROM estimated
-LEFT JOIN {{ ref('raw_mesh_1km') }} AS m USING (mesh_code)
+LEFT JOIN {{ ref('stg_mesh_1km') }} AS m USING (mesh_code)
 ORDER BY mesh_code

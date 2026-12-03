@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 市区町村の年収階級・住宅の所有の関係別主世帯数 (令和5年住宅・土地統計調査)
+hidden: true

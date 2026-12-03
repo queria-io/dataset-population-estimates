@@ -25,14 +25,14 @@ WITH area AS (
         ANY_VALUE(area_name) AS area_name,
         SUM(jinko) AS nighttime_population,
         ST_Union_Agg(geometry) AS geometry
-    FROM {{ ref('raw_small_area') }}
+    FROM {{ ref('stg_small_area') }}
     GROUP BY key_code
 ),
 
 mesh AS (
     SELECT e.mesh_code, e.employees, b.geometry
-    FROM {{ ref('raw_mesh_employees') }} AS e
-    INNER JOIN {{ ref('raw_mesh_1km') }} AS b ON e.mesh_code = b.mesh_code
+    FROM {{ ref('stg_mesh_employees') }} AS e
+    INNER JOIN {{ ref('stg_mesh_1km') }} AS b ON e.mesh_code = b.mesh_code
     WHERE e.employees > 0
 ),
 

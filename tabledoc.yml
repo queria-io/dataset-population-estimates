@@ -1,0 +1,63 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: population_estimates
+title: 人口の推計（Queria）
+description: |-
+  公的統計の公表値から Queria が推計した人口のデータセットです。公表されていない細かい単位（1km メッシュ・町丁目）の昼間人口、年収階級別の世帯数、消費支出、将来推計人口を、市区町村の公表値を按分して作っています。
+
+  推計値であり、統計を作った国の機関が公表した数字ではありません。人口と世帯数の表は、市区町村ごとに合計すると公表値に一致するように作っています。手法と限界は各テーブルの説明に書いています。
+
+  出典：「令和2年国勢調査」（総務省統計局、地域メッシュ統計・小地域集計・境界データ）、「平成28年経済センサス‐活動調査」（総務省・経済産業省、地域メッシュ統計）、「社会・人口統計体系」（総務省統計局）、「令和5年住宅・土地統計調査」（総務省統計局）、「2019年全国家計構造調査」（総務省統計局）、「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）。Queria が加工したものです。このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
+topics:
+  - 推計
+  - 昼間人口
+  - 夜間人口
+  - 従業者数
+  - 町丁目
+  - 小地域
+  - メッシュ
+  - 年収
+  - 消費支出
+  - 将来推計人口
+  - 商圏分析
+  - GIS
+language: ja
+licenses:
+  - JP-GOV-STD-2.0
+  - JP-PDL-1.0
+
+sources:
+  - id: e-stat
+    title: 政府統計の総合窓口（e-Stat）
+    url: https://www.e-stat.go.jp/
+  - id: gis
+    title: 統計GIS 境界データ・小地域集計（総務省統計局）
+    url: https://www.e-stat.go.jp/gis
+  - id: t-page
+    title: 日本の地域別将来推計人口（令和5年推計）（国立社会保障・人口問題研究所）
+    url: https://www.ipss.go.jp/pp-shicyoson/j/shicyoson23/t-page.asp
+
+contributors:
+  - id: stat
+    title: 総務省統計局
+    url: https://www.stat.go.jp/
+    roles: [rightsHolder]
+  - id: meti
+    title: 経済産業省
+    url: https://www.meti.go.jp/
+    roles: [rightsHolder]
+  - id: ipss
+    title: 国立社会保障・人口問題研究所
+    url: https://www.ipss.go.jp/
+    roles: [rightsHolder]
+
+spatial_coverage: [JP]
+update_frequency: monthly
+schemas:
+  - name: daytime
+    title: 昼間人口
+  - name: household_income
+    title: 年収階級別世帯数
+  - name: household_spending
+    title: 消費支出
+  - name: future_population
+    title: 将来推計人口

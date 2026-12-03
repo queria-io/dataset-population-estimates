@@ -2,7 +2,6 @@ version: 2
 
 models:
   - name: mesh_1km
-    description: 1kmメッシュ別の昼間人口（推計）。市区町村の公表値を、残る人は夜間人口、働く・学ぶ人は従業者数で按分する。
     access: public
     columns:
       - name: mesh_code
@@ -16,7 +15,6 @@ models:
         data_tests:
           - not_null
   - name: small_area
-    description: 町丁・字等別の昼間人口（推計）。市区町村の公表値を、残る人は町丁・字等の夜間人口、働く・学ぶ人はメッシュから面積で配った従業者数で按分する。
     access: public
     columns:
       - name: key_code

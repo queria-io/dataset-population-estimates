@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 市区町村ごとに、昼間人口を「その場に残る人」と「そこで働く・学ぶ人」に分けた公表値。
+hidden: true
