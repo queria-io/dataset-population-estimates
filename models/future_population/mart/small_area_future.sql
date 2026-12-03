@@ -23,12 +23,12 @@ WITH area AS (
         ANY_VALUE(city_name) AS city_name,
         ANY_VALUE(area_name) AS area_name,
         SUM(jinko) AS population_2020
-    FROM {{ ref('raw_small_area') }}
+    FROM {{ ref('stg_small_area') }}
     GROUP BY key_code
 ),
 
 projected AS (
-    SELECT * FROM {{ ref('raw_future_population') }}
+    SELECT * FROM {{ ref('stg_future_population') }}
 ),
 
 area_city AS (
@@ -49,7 +49,7 @@ area_share AS (
 -- 町丁の 2020 年の男女・階級の割合。内訳が無ければ市区町村の割合
 census AS (
     SELECT key_code, sex_code, band, population / NULLIF(SUM(population) OVER (PARTITION BY key_code), 0) AS share
-    FROM {{ ref('raw_small_area_age') }}
+    FROM {{ ref('stg_small_area_age') }}
 ),
 
 structure AS (

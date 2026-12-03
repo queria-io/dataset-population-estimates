@@ -2,7 +2,6 @@ version: 2
 
 models:
   - name: small_area_future
-    description: 町丁・字等別の将来推計人口。町丁・字等の2020年の男女・年齢別の人口を、市区町村の同じ生まれ年の人と同じ率で進めて作る。
     access: public
     columns:
       - name: key_code

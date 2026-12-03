@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 全国の年間収入階級別 1世帯当たり1か月間の消費支出と10大費目 (2019年全国家計構造調査)
+hidden: true

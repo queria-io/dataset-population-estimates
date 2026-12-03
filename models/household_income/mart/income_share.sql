@@ -23,7 +23,7 @@ WITH src AS (
         END AS tenure_group,
         income_class_code,
         SUM(COALESCE(households, 0)) AS households
-    FROM {{ ref('raw_housing_survey') }}
+    FROM {{ ref('stg_housing_survey') }}
     WHERE area_level IN ('prefecture', 'municipality', 'ward')
     GROUP BY ALL
 ),

@@ -14,14 +14,15 @@
 - `household_spending.small_area_spending`: 町丁・字等別の1か月間の消費支出（合計と10大費目）
 - `future_population.small_area_future`: 町丁・字等別の男女・年齢別の将来推計人口（2025〜2050年）
 
-手法と限界は各表の `.table.yml` と SQL の冒頭に書いています。
+手法と限界は各表の `.tabledoc.yml` と SQL の冒頭に書いています。
 
 ## 作り方
 
-元の数字は Queria の [e_stat](https://github.com/queria-io/dataset-e-stat) と ipss データセットから読みます
-（`pipelines/sources.py`）。取り直すのは e_stat の役目なので、ここでは公表値を取得しません。
+元の数字は Queria の [e_stat](https://github.com/queria-io/dataset-e-stat) と [ipss](https://github.com/queria-io/dataset-ipss) データセットを
+`profiles.yml` で読み取り専用で ATTACH して、`stg` のモデルで読みます。公表値の取得は e_stat と ipss が行うので、ここでは取得しません。
 
 ```bash
 uv sync
-scripts/build.sh   # 取り出し → dbt build → Queria へ公開
+git clone https://github.com/queria-io/dataset-shared.git shared   # 初回のみ
+scripts/build.sh   # dbt build → Queria へ公開
 ```

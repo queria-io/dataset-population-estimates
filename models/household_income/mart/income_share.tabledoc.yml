@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 地域・所有の関係ごとの、年収階級別の世帯の割合。町丁・字等へ配るときの分布になる。
+hidden: true

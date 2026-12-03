@@ -6,7 +6,7 @@
    同じ市区町村の中でも、持ち家の多い町丁は高め、民営借家の多い町丁は低めに出る。
    市区町村の中で所有の関係が同じなら、年収の分布も同じだと仮定する。
 
-   分布はこの順に選ぶ (stg の income_share)。所有の関係ごとに、主世帯数が
+   分布はこの順に選ぶ (income_share)。所有の関係ごとに、主世帯数が
    household_income_min_households 以上の最初のものを使い、どれも足りなければ都道府県。
      1. その市区町村 (政令指定都市は区) の行
      2. 住宅・土地統計調査に載らない町村は、都道府県から載る市区町村を引いた残り
@@ -30,13 +30,13 @@ WITH area AS (
         ANY_VALUE(area_name) AS area_name,
         SUM(ST_Area(geometry)) AS area_size,
         SUM(jinko) AS jinko
-    FROM {{ ref('raw_small_area') }}
+    FROM {{ ref('stg_small_area') }}
     GROUP BY key_code
 ),
 
 census AS (
     SELECT key_code, cat01, SUM(value) AS value, BOOL_OR(cat02 = '3') AS is_secret
-    FROM {{ ref('raw_small_area_tenure') }}
+    FROM {{ ref('stg_small_area_tenure') }}
     GROUP BY key_code, cat01
 ),
 
@@ -158,7 +158,7 @@ secret AS (
 
 classes AS (
     SELECT DISTINCT income_class_code, income_class, income_lower, income_upper
-    FROM {{ ref('raw_housing_survey') }}
+    FROM {{ ref('stg_housing_survey') }}
 )
 
 SELECT

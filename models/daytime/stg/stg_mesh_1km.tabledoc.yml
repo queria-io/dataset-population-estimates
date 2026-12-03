@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 1km メッシュのポリゴン（e_stat の境界データ）
+hidden: true

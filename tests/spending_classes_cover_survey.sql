@@ -4,5 +4,5 @@
 SELECT item_code, COUNT(*) AS classes, SUM(survey_classes) AS survey_classes
 FROM {{ ref('spending_by_income_class') }}
 GROUP BY item_code
-HAVING COUNT(*) <> (SELECT COUNT(DISTINCT income_class_code) FROM {{ ref('raw_housing_survey') }})
-    OR SUM(survey_classes) <> (SELECT COUNT(DISTINCT income_class_code) FROM {{ ref('raw_household_spending') }})
+HAVING COUNT(*) <> (SELECT COUNT(DISTINCT income_class_code) FROM {{ ref('stg_housing_survey') }})
+    OR SUM(survey_classes) <> (SELECT COUNT(DISTINCT income_class_code) FROM {{ ref('stg_household_spending') }})

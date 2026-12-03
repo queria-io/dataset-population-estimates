@@ -4,7 +4,7 @@
 WITH estimated AS (
     SELECT
         CASE
-            WHEN city_code IN (SELECT city_code FROM {{ ref('raw_future_population') }}) THEN city_code
+            WHEN city_code IN (SELECT city_code FROM {{ ref('stg_future_population') }}) THEN city_code
             ELSE LEFT(city_code, 2) || '999'
         END AS city_code,
         year,
@@ -15,7 +15,7 @@ WITH estimated AS (
 
 projected AS (
     SELECT city_code, year, SUM(population) AS projected
-    FROM {{ ref('raw_future_population') }}
+    FROM {{ ref('stg_future_population') }}
     GROUP BY ALL
 )
 

@@ -5,11 +5,11 @@
    家計構造調査の境界とすべて重なるので、階級をまたいで割ることは無い。 #}
 WITH classes AS (
     SELECT DISTINCT income_class_code, income_class, income_lower, income_upper
-    FROM {{ ref('raw_housing_survey') }}
+    FROM {{ ref('stg_housing_survey') }}
 ),
 
 survey AS (
-    SELECT * FROM {{ ref('raw_household_spending') }}
+    SELECT * FROM {{ ref('stg_household_spending') }}
 ),
 
 mapped AS (

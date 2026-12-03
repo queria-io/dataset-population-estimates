@@ -1,5 +1,4 @@
-schema: future_population
-name: small_area_future
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 町丁・字等別の将来推計人口（推計）
 description: |-
   町丁・字等ごとの、2025〜2050年（5年ごと）の人口と年齢区分別の人口の推計。町丁・字等と年で1行。
@@ -19,51 +18,64 @@ description: |-
   - 国勢調査で秘匿の町丁・字等は2020年の人口が 0 なので、将来も 0 になる。その人口は合算先の町丁・字等に入る
   - 福島県の浜通りの13市町村（いわき市・相馬市・南相馬市・広野町・楢葉町・富岡町・川内村・大熊町・双葉町・浪江町・葛尾村・新地町・飯舘村）は、
     元の将来推計人口が13市町村をまとめて推計しているので、13市町村とも同じ率を使う
-keywords:
-  - 推計
-  - 将来推計人口
-  - 人口
-  - 町丁目
-  - 小地域
-  - 商圏分析
-published: true
-fields:
-  - name: key_code
-    title: 町丁・字等コード
-    description: e_stat の境界データ boundary.small_area の key_code と同じ体系
-    semantic: { role: entity, name: small_area }
-  - name: city_code
-    title: 市区町村コード（5桁）
-    description: 政令指定都市は区のコード
-    semantic: { role: entity, name: city }
-  - name: prefecture_name
-    title: 都道府県名
-  - name: city_name
-    title: 市区町村名
-  - name: area_name
-    title: 町丁・字等名
-  - name: year
-    title: 年
-  - name: population
-    title: 人口（人、推計）
-    description: 小数第1位に丸めた値。合計するときは population_exact を使う。年をまたいで足さない
-    semantic: { role: measure, agg: sum }
-  - name: population_exact
-    title: 人口（丸める前、推計）
-    semantic: { role: measure, agg: sum }
-  - name: population_under_15
-    title: 15歳未満の人口（人、推計）
-    semantic: { role: measure, agg: sum }
-  - name: population_15_64
-    title: 15〜64歳の人口（人、推計）
-    semantic: { role: measure, agg: sum }
-  - name: population_65_over
-    title: 65歳以上の人口（人、推計）
-    semantic: { role: measure, agg: sum }
-  - name: population_75_over
-    title: 75歳以上の人口（人、推計）
-    description: population_65_over の内数
-    semantic: { role: measure, agg: sum }
-  - name: population_2020
-    title: 2020年の人口（人）
-    description: 令和2年国勢調査。境界データの人口
+primary_key: [key_code, year]
+topics:
+- 推計
+- 将来推計人口
+- 人口
+- 町丁目
+- 小地域
+- 商圏分析
+columns:
+- name: key_code
+  title: 町丁・字等コード
+  description: e_stat の境界データ boundary.small_area の key_code と同じ体系
+  entity: small_area
+- name: city_code
+  title: 市区町村コード（5桁）
+  description: 政令指定都市は区のコード
+  entity: city
+- name: prefecture_name
+  title: 都道府県名
+- name: city_name
+  title: 市区町村名
+- name: area_name
+  title: 町丁・字等名
+- name: year
+  title: 年
+- name: population
+  title: 人口（人、推計）
+  description: 小数第1位に丸めた値。合計するときは population_exact を使う。年をまたいで足さない
+- name: population_exact
+  title: 人口（丸める前、推計）
+- name: population_under_15
+  title: 15歳未満の人口（人、推計）
+- name: population_15_64
+  title: 15〜64歳の人口（人、推計）
+- name: population_65_over
+  title: 65歳以上の人口（人、推計）
+- name: population_75_over
+  title: 75歳以上の人口（人、推計）
+  description: population_65_over の内数
+- name: population_2020
+  title: 2020年の人口（人）
+  description: 令和2年国勢調査。境界データの人口
+metrics:
+- name: population
+  agg: sum
+  expr: population
+- name: population_exact
+  agg: sum
+  expr: population_exact
+- name: population_under_15
+  agg: sum
+  expr: population_under_15
+- name: population_15_64
+  agg: sum
+  expr: population_15_64
+- name: population_65_over
+  agg: sum
+  expr: population_65_over
+- name: population_75_over
+  agg: sum
+  expr: population_75_over
