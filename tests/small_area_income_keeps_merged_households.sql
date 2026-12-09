@@ -4,7 +4,7 @@
 WITH parent AS (
     SELECT key_code, SUM(value) AS total
     FROM {{ ref('stg_small_area_tenure') }}
-    WHERE LENGTH(key_code) = 9 AND cat01 = '0010'
+    WHERE LENGTH(key_code) = 9 AND item_code = '0010'
         AND key_code NOT IN (SELECT key_code FROM {{ ref('stg_small_area') }})
         AND key_code IN (SELECT LEFT(key_code, 9) FROM {{ ref('stg_small_area') }} WHERE LENGTH(key_code) = 11)
     GROUP BY key_code

@@ -23,7 +23,7 @@ description:
     - 国勢調査で世帯が少なく秘匿された町丁・字等は世帯数が 0 で、その世帯は同じ市区町村の中の合算先（同じ字の別の丁目、字そのもの、字の外の町丁・字等）に入ります。秘匿の町丁・字等は少なく、合算先は多めに出ますが、市区町村の合計は合います。合算先が字そのもので境界に無いときは、字の下の丁目に人口で配分します。境界に丁目が 1 つも無い字の世帯は配分先が無く、集計から外れます（2020 年は小樽市の 1 字・2 世帯）
     - 2020 年以降に世帯が大きく動いた地域（避難指示が解除された福島県の町村など）は、2020 年の世帯数と 2023 年の分布が食い違いやすくなります
 
-    key_code は、e_stat の境界データ boundary.small_area の key_code と同じ体系で、地図に載せるときはそのテーブルと結合します。9 桁（字）と 11 桁（丁目）の両方を持ち、1 つの地点はどちらか一方にだけ入ります。
+    key_code は、e_stat の境界データ boundary.small_area_boundaries の key_code と同じ体系で、地図に載せるときはそのテーブルと結合します。9 桁（字）と 11 桁（丁目）の両方を持ち、1 つの地点はどちらか一方にだけ入ります。
   en: |-
     Estimated number of households in each town and block area (small area of the national census) by annual household income class (10 classes). The table is in long format: one town and block area has 10 rows, one per income class.
 
@@ -44,7 +44,7 @@ description:
     - A town and block area whose census figures are suppressed because of few households has 0 households, and those households are included in the area they were merged into within the same municipality (another chome of the same aza, the aza itself, or a town and block area outside the aza). Suppressed areas are few and the merged areas come out larger, but the municipality total matches. When the merged area is the aza itself and is not in the boundary data, the households are allocated to the chome under the aza by population. Households of an aza that has no chome in the boundary data have nowhere to be allocated and drop out (in 2020, 1 aza and 2 households in Otaru City)
     - In areas where households changed greatly after 2020 (for example, towns and villages in Fukushima Prefecture where evacuation orders were lifted), the 2020 household count and the 2023 distribution tend to differ
 
-    key_code uses the same system as key_code in the e_stat boundary data boundary.small_area; join with that table to put the data on a map. It has both 9-digit codes (aza) and 11-digit codes (chome), and each location appears under only one of them.
+    key_code uses the same system as key_code in the e_stat boundary data boundary.small_area_boundaries; join with that table to put the data on a map. It has both 9-digit codes (aza) and 11-digit codes (chome), and each location appears under only one of them.
 primary_key: [key_code, income_class_code]
 topics:
 - 年収
@@ -57,7 +57,7 @@ topics:
 columns:
 - name: key_code
   title: 小地域コード
-  description: 都道府県2桁 + 市区町村3桁 + 町丁・字等。e_stat の boundary.small_area の key_code と同じ
+  description: 都道府県2桁 + 市区町村3桁 + 町丁・字等。e_stat の boundary.small_area_boundaries の key_code と同じ
   entity: small_area
 - name: city_code
   title: 市区町村コード（5桁）
@@ -70,7 +70,7 @@ columns:
   title: 町丁・字等の名称
 - name: income_class_code
   title: 世帯の年間収入階級コード
-  description: 01 100万円未満 〜 11 1500万円以上の10区分（04 は欠番）。e_stat の housing_survey.municipality_income_tenure と同じコード
+  description: 01 100万円未満 〜 11 1500万円以上の10区分（04 は欠番）。e_stat の housing_survey.households_by_income_class_and_tenure_and_city と同じコード
 - name: income_class
   title: 世帯の年間収入階級
 - name: income_lower

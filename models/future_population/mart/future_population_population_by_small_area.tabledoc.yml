@@ -6,7 +6,7 @@ description:
   ja: |-
     町丁・字等ごとの、2025〜2050 年（5 年ごと）の人口と年齢区分別の人口の推計です。1 行が 1 つの町丁・字等と 1 つの年です。
 
-    町丁・字等の 2020 年の男女・5 歳階級別の人口（令和2年国勢調査）を、同じ市区町村の同じ生まれ年の人と同じ率で 5 年ずつ進めます。率は、国立社会保障・人口問題研究所の日本の地域別将来推計人口（令和5年推計、ipss.regional_projection.population）から取ります。
+    町丁・字等の 2020 年の男女・5 歳階級別の人口（令和2年国勢調査）を、同じ市区町村の同じ生まれ年の人と同じ率で 5 年ずつ進めます。率は、国立社会保障・人口問題研究所の日本の地域別将来推計人口（令和5年推計、ipss.regional_projection.population_by_city）から取ります。
 
       人口(町丁, 年, 階級) = 人口(町丁, 2020, 5年×k 若い階級) × 推計(市区町村, 年, 階級) ÷ 推計(市区町村, 2020, 5年×k 若い階級)
 
@@ -22,7 +22,7 @@ description:
   en: |-
     Estimates of the population and the population by age group of each town and block area, for 2025 to 2050 at 5-year intervals. Each row is one town and block area in one year.
 
-    The 2020 population of each town and block area by sex and 5-year age group (2020 Population Census) is advanced 5 years at a time at the same rate as people of the same birth cohort in the same municipality. The rates come from the Regional Population Projections for Japan (2023 projections) of the National Institute of Population and Social Security Research (ipss.regional_projection.population).
+    The 2020 population of each town and block area by sex and 5-year age group (2020 Population Census) is advanced 5 years at a time at the same rate as people of the same birth cohort in the same municipality. The rates come from the Regional Population Projections for Japan (2023 projections) of the National Institute of Population and Social Security Research (ipss.regional_projection.population_by_city).
 
       population(town, year, group) = population(town, 2020, group 5 years x k younger) x projection(municipality, year, group) / projection(municipality, 2020, group 5 years x k younger)
 
@@ -46,7 +46,7 @@ topics:
 columns:
 - name: key_code
   title: 町丁・字等コード
-  description: e_stat の境界データ boundary.small_area の key_code と同じ体系
+  description: e_stat の境界データ boundary.small_area_boundaries の key_code と同じ体系
   entity: small_area
 - name: city_code
   title: 市区町村コード（5桁）

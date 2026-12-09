@@ -10,14 +10,14 @@
 WITH municipal AS (
     SELECT
         city_code,
-        MAX(CASE WHEN cat01 = 'A1101' THEN value END) AS nighttime_official,
-        MAX(CASE WHEN cat01 = 'A6101' THEN value END) AS not_commuting,
-        MAX(CASE WHEN cat01 = 'A6102' THEN value END) AS commuting_within,
-        MAX(CASE WHEN cat01 = 'A6103' THEN value END) AS outflow_in_pref,
-        MAX(CASE WHEN cat01 = 'A6104' THEN value END) AS outflow_other_pref,
-        MAX(CASE WHEN cat01 = 'A6105' THEN value END) AS inflow_in_pref,
-        MAX(CASE WHEN cat01 = 'A6106' THEN value END) AS inflow_other_pref,
-        MAX(CASE WHEN cat01 = 'A6107' THEN value END) AS daytime_official
+        MAX(CASE WHEN item_code = 'A1101' THEN value END) AS nighttime_official,
+        MAX(CASE WHEN item_code = 'A6101' THEN value END) AS not_commuting,
+        MAX(CASE WHEN item_code = 'A6102' THEN value END) AS commuting_within,
+        MAX(CASE WHEN item_code = 'A6103' THEN value END) AS outflow_in_pref,
+        MAX(CASE WHEN item_code = 'A6104' THEN value END) AS outflow_other_pref,
+        MAX(CASE WHEN item_code = 'A6105' THEN value END) AS inflow_in_pref,
+        MAX(CASE WHEN item_code = 'A6106' THEN value END) AS inflow_other_pref,
+        MAX(CASE WHEN item_code = 'A6107' THEN value END) AS daytime_official
     FROM {{ ref('stg_municipal') }}
     GROUP BY city_code
 )
