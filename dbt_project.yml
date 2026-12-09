@@ -14,28 +14,38 @@ clean-targets:
 models:
   population_estimates:
     +database: population_estimates
+    # 他のデータセットの表を読む stg。ビューにすると利用者の手元に無いカタログを指し、
+    # テーブルにすると同じ行を 2 重に持つので、ephemeral にする。
+    # 例外は境界の形 (geometry) を読む stg_small_area と stg_mesh_1km。複数のモデルとテストが使い、
+    # そのたびに公開中の e_stat の形を HTTPS で読み直すと重いので、hidden のテーブルに残す
     daytime:
       stg:
-        +materialized: table
+        +materialized: ephemeral
+        stg_small_area:
+          +materialized: table
+        stg_mesh_1km:
+          +materialized: table
       mart:
         +materialized: table
     household_income:
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     household_spending:
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
     future_population:
       stg:
-        +materialized: table
+        +materialized: ephemeral
       mart:
         +materialized: table
 
 vars:
+  # 公開名からスキーマ名・データセット名・mart_ を外す (shared/macros/generate_alias_name.sql)
+  public_names: true
   # 年収の分布を市区町村の値から取るのに要る、所有の関係ごとの主世帯数の下限。
   # 住宅・土地統計調査は標本調査で、小さい市区町村の借家などは標本が少なく分布が荒れる。
   # これを下回るときは都道府県の分布を使う

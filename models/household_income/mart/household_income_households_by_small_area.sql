@@ -25,8 +25,8 @@ WITH area AS (
     SELECT
         key_code,
         ANY_VALUE(city_code) AS city_code,
-        ANY_VALUE(prefecture_name) AS prefecture_name,
-        ANY_VALUE(city_name) AS city_name,
+        ANY_VALUE(prefecture) AS prefecture,
+        ANY_VALUE(city_and_county) AS city_and_county,
         ANY_VALUE(area_name) AS area_name,
         SUM(ST_Area(geometry)) AS area_size,
         SUM(jinko) AS jinko
@@ -164,8 +164,8 @@ classes AS (
 SELECT
     a.key_code,
     a.city_code,
-    a.prefecture_name,
-    a.city_name,
+    a.prefecture,
+    a.city_and_county,
     a.area_name,
     e.income_class_code,
     cl.income_class,

@@ -1,4 +1,4 @@
-{# future_population.small_area_future を市区町村ごとに合計すると、元の将来推計人口と一致すること。
+{# future_population.population_by_small_area を市区町村ごとに合計すると、元の将来推計人口と一致すること。
    町丁の 2020 年の男女・年齢別の人口を市区町村の推計に合わせてから進めるので、浮動小数の誤差の範囲で一致する。
    2020 年に人口の無い男女・年齢の階級がある市区町村だけは、その階級の分だけずれうるので 1 人まで許す。 #}
 WITH estimated AS (
@@ -9,7 +9,7 @@ WITH estimated AS (
         END AS city_code,
         year,
         SUM(population_exact) AS estimated
-    FROM {{ ref('small_area_future') }}
+    FROM {{ ref('future_population_population_by_small_area') }}
     GROUP BY ALL
 ),
 

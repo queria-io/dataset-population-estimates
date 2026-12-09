@@ -1,6 +1,6 @@
 {# 町丁・字等別の昼間人口。市区町村の公表値を町丁・字等へ按分して作る。
 
-   mesh_1km と同じく、昼間人口を「その場に残る人」と「そこで働く・学ぶ人」に分けて配る。
+   population_by_mesh_1km と同じく、昼間人口を「その場に残る人」と「そこで働く・学ぶ人」に分けて配る。
    違うのはウェイトの取り方だけ。
 
      その場に残る人     → 町丁・字等の夜間人口 (国勢調査の小地域集計) で按分
@@ -20,8 +20,8 @@ WITH area AS (
     SELECT
         key_code,
         ANY_VALUE(city_code) AS city_code,
-        ANY_VALUE(prefecture_name) AS prefecture_name,
-        ANY_VALUE(city_name) AS city_name,
+        ANY_VALUE(prefecture) AS prefecture,
+        ANY_VALUE(city_and_county) AS city_and_county,
         ANY_VALUE(area_name) AS area_name,
         SUM(jinko) AS nighttime_population,
         ST_Union_Agg(geometry) AS geometry
@@ -74,8 +74,8 @@ estimated AS (
 SELECT
     key_code,
     city_code,
-    prefecture_name,
-    city_name,
+    prefecture,
+    city_and_county,
     area_name,
     CAST(nighttime_population AS BIGINT) AS nighttime_population,
     CAST(ROUND(daytime_population) AS BIGINT) AS daytime_population,
