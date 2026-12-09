@@ -1,12 +1,21 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: population_estimates
-title: 人口の推計（Queria）
-description: |-
-  公的統計の公表値から Queria が推計した人口のデータセットです。公表されていない細かい単位（1km メッシュ・町丁目）の昼間人口、年収階級別の世帯数、消費支出、将来推計人口を、市区町村の公表値を按分して作っています。
+title:
+  ja: 人口の推計（Queria）
+  en: Population Estimates (Queria)
+description:
+  ja: |-
+    公的統計の公表値から Queria が推計した人口のデータセットです。公表されていない細かい単位（1km メッシュ・町丁目）の昼間人口、年収階級別の世帯数、消費支出、将来推計人口を、市区町村の公表値を按分して作っています。
 
-  推計値であり、統計を作った国の機関が公表した数字ではありません。人口と世帯数の表は、市区町村ごとに合計すると公表値に一致するように作っています。手法と限界は各テーブルの説明に書いています。
+    推計値であり、統計を作った国の機関が公表した数字ではありません。人口と世帯数の表は、市区町村ごとに合計すると公表値に一致するように作っています。手法と限界は各テーブルの説明に書いています。
 
-  出典：「令和2年国勢調査」（総務省統計局、地域メッシュ統計・小地域集計・境界データ）、「平成28年経済センサス‐活動調査」（総務省・経済産業省、地域メッシュ統計）、「社会・人口統計体系」（総務省統計局）、「令和5年住宅・土地統計調査」（総務省統計局）、「2019年全国家計構造調査」（総務省統計局）、「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）。Queria が加工したものです。このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
+    出典：「令和2年国勢調査」（総務省統計局、地域メッシュ統計・小地域集計・境界データ）、「平成28年経済センサス‐活動調査」（総務省・経済産業省、地域メッシュ統計）、「社会・人口統計体系」（総務省統計局）、「令和5年住宅・土地統計調査」（総務省統計局）、「2019年全国家計構造調査」（総務省統計局）、「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）。Queria が加工したものです。このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
+  en: |-
+    A dataset of population estimates that Queria made from published values of official statistics. It holds daytime population in small units that are not published (1 km meshes and town and block areas), the number of households by income class, consumption expenditure, and projected population, made by apportioning the values that municipalities publish.
+
+    These are estimates, not figures published by the national agencies that produced the statistics. The population and household tables are made so that the totals for each municipality match the published values. The method and its limits are in the description of each table.
+
+    Source: "2020 Population Census" (Statistics Bureau, Ministry of Internal Affairs and Communications; regional mesh statistics, small area tabulations and boundary data), "2016 Economic Census for Business Activity" (Ministry of Internal Affairs and Communications and Ministry of Economy, Trade and Industry; regional mesh statistics), "System of Social and Demographic Statistics" (Statistics Bureau, Ministry of Internal Affairs and Communications), "2023 Housing and Land Survey" (Statistics Bureau, Ministry of Internal Affairs and Communications), "2019 National Survey of Family Income, Consumption and Wealth" (Statistics Bureau, Ministry of Internal Affairs and Communications), and "Regional Population Projections for Japan (2023 projections)" (National Institute of Population and Social Security Research). Processed by Queria. This service uses the API function of the Official Statistics of Japan (e-Stat), but the content of the service is not guaranteed by the government.
 topics:
   - 推計
   - 昼間人口
