@@ -8,11 +8,11 @@
 
 ## 表
 
-- `daytime.mesh_1km`: 1km メッシュ別の昼間人口
-- `daytime.small_area`: 町丁・字等別の昼間人口と従業者数
-- `household_income.small_area_income`: 町丁・字等別・世帯の年間収入階級別の世帯数
-- `household_spending.small_area_spending`: 町丁・字等別の1か月間の消費支出（合計と10大費目）
-- `future_population.small_area_future`: 町丁・字等別の男女・年齢別の将来推計人口（2025〜2050年）
+- `daytime.population_by_mesh_1km`: 1km メッシュ別の昼間人口
+- `daytime.population_by_small_area`: 町丁・字等別の昼間人口と従業者数
+- `household_income.households_by_small_area`: 町丁・字等別・世帯の年間収入階級別の世帯数
+- `household_spending.expenditure_by_small_area`: 町丁・字等別の1か月間の消費支出（合計と10大費目）
+- `future_population.population_by_small_area`: 町丁・字等別の男女・年齢別の将来推計人口（2025〜2050年）
 
 手法と限界は各表の `.tabledoc.yml` と SQL の冒頭に書いています。
 

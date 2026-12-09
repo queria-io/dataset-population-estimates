@@ -12,7 +12,7 @@ WITH parent AS (
 
 children AS (
     SELECT LEFT(key_code, 9) AS parent, SUM(general_households) AS total
-    FROM (SELECT DISTINCT key_code, general_households FROM {{ ref('small_area_income') }})
+    FROM (SELECT DISTINCT key_code, general_households FROM {{ ref('household_income_households_by_small_area') }})
     WHERE LENGTH(key_code) = 11
     GROUP BY 1
 )

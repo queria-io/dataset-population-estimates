@@ -35,9 +35,9 @@ columns:
 - name: city_code
   title: 市区町村コード（5桁）
   entity: city
-- name: prefecture_name
+- name: prefecture
   title: 都道府県名
-- name: city_name
+- name: city_and_county
   title: 市区町村名
 - name: area_name
   title: 町丁・字等の名称

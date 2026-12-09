@@ -1,5 +1,5 @@
 {# 市区町村ごとに、昼間人口を「その場に残る人」と「そこで働く・学ぶ人」に分けた公表値。
-   mesh_1km と small_area の両方がこの 2 つを配る。
+   population_by_mesh_1km と population_by_small_area の両方がこの 2 つを配る。
 
      staying      = A6101 + 不詳 (= A1101 − A6101 − A6102 − A6103 − A6104)
      commuting_in = A6102 + A6105 + A6106
