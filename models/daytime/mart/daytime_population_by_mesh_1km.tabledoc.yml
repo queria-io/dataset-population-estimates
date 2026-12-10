@@ -1,0 +1,86 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 1kmメッシュ別 昼間人口（推計）
+  en: Estimated daytime population by 1 km mesh
+description:
+  ja: |-
+    1km メッシュ（3 次メッシュ）別の昼間人口・夜間人口・昼夜間人口比率です。昼間人口は推計値です。
+
+    昼間人口は、市区町村より細かい単位では公表されていません。そこで、市区町村の公表値（令和2年国勢調査、社会・人口統計体系 A6101〜A6106）を「その場に残る人」と「そこで従業・通学する人」に分け、前者はメッシュの夜間人口の割合で、後者はメッシュの従業者数（平成28年経済センサス）の割合で、メッシュに配分します。配分は市区町村の中で正規化するので、市区町村ごとに合計すると公表昼間人口（A6107）に一致します。
+
+    市区町村をまたぐメッシュは、中心点がある市区町村に全体を割り当てます。
+
+    推計の限界:
+    - 従業者数は平成28年の経済センサスで、A～R の全産業（S 公務を除く）です。官公庁が集まる所は小さく出ます
+    - 通学による流入は、学校所在地別の在学者数が公的オープンデータに無いため、従業者数の分布で代用します
+    - 買い物客・観光客は含みません（公表昼間人口も同じです）
+
+    mesh_code は、e_stat の境界データ boundary.mesh_1km_boundaries と同じ体系です。
+  en: |-
+    The daytime population, nighttime population, and daytime-to-nighttime population ratio of each 1 km mesh (third-order mesh). The daytime population is an estimate.
+
+    The daytime population is not published for units smaller than a municipality. This table splits the published value of each municipality (2020 Population Census, System of Social and Demographic Statistics A6101 to A6106) into "people who stay in the place" and "people who work or attend school there", and allocates them to meshes: the former in proportion to the nighttime population of the mesh, and the latter in proportion to the number of employees of the mesh (2016 Economic Census for Business Activity). The allocation is normalized within each municipality, so the total for each municipality matches the published daytime population (A6107).
+
+    A mesh that straddles municipalities is assigned entirely to the municipality that contains its center point.
+
+    Limits of the estimate:
+    - The number of employees is from the 2016 Economic Census and covers all industries A to R (excluding S, public administration). Areas where government offices are concentrated come out small
+    - Inflow for school attendance is approximated by the distribution of employees, because public open data has no number of students by school location
+    - Shoppers and tourists are not included (the published daytime population does not include them either)
+
+    mesh_code uses the same system as mesh_1km_boundaries in the e_stat boundary data.
+primary_key: [mesh_code]
+topics:
+- 昼間人口
+- 夜間人口
+- メッシュ
+- 推計
+- GIS
+columns:
+- name: mesh_code
+  title: 3次メッシュコード（8桁）
+  entity: mesh
+- name: city_code
+  title: 按分に使った市区町村コード（5桁）
+  description: メッシュの中心点が入る市区町村。中心点がどの町丁・字等にも入らないメッシュ（離島・海上など）は NULL で、昼間人口 = 夜間人口になる
+  entity: city
+- name: nighttime_population
+  title: 夜間人口
+  description: 令和2年国勢調査の人口総数。推計ではない
+- name: daytime_population
+  title: 昼間人口（推計）
+  description: 整数に丸めた値。市区町村ごとに合計すると、丸めの分を除いて公表昼間人口に一致する
+- name: daytime_ratio
+  title: 昼夜間人口比率（％）
+  description: 昼間人口 ÷ 夜間人口 × 100。夜間人口が 0 のメッシュは NULL
+- name: daytime_night_diff
+  title: 昼夜間人口差
+  description: 昼間人口 − 夜間人口。正なら流入が多い
+- name: employees
+  title: 従業者数
+  description: 平成28年経済センサス‐活動調査の A～R 全産業。推計ではない
+- name: establishments
+  title: 事業所数
+  description: 平成28年経済センサス‐活動調査の A～R 全産業。推計ではない
+- name: daytime_population_exact
+  title: 昼間人口（推計、丸める前）
+  description: 丸める前の値。市区町村ごとに合計すると公表昼間人口にちょうど一致する
+- name: geometry
+  title: メッシュポリゴン
+  description: 'CRS: EPSG:4612'
+metrics:
+- name: nighttime_population
+  agg: sum
+  expr: nighttime_population
+- name: daytime_population
+  agg: sum
+  expr: daytime_population
+- name: employees
+  agg: sum
+  expr: employees
+- name: establishments
+  agg: sum
+  expr: establishments
+- name: daytime_population_exact
+  agg: sum
+  expr: daytime_population_exact

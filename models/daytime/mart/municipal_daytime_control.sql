@@ -1,5 +1,5 @@
 {# 市区町村ごとに、昼間人口を「その場に残る人」と「そこで働く・学ぶ人」に分けた公表値。
-   mesh_1km と small_area の両方がこの 2 つを配る。
+   population_by_mesh_1km と population_by_small_area の両方がこの 2 つを配る。
 
      staying      = A6101 + 不詳 (= A1101 − A6101 − A6102 − A6103 − A6104)
      commuting_in = A6102 + A6105 + A6106
@@ -10,14 +10,14 @@
 WITH municipal AS (
     SELECT
         city_code,
-        MAX(CASE WHEN cat01 = 'A1101' THEN value END) AS nighttime_official,
-        MAX(CASE WHEN cat01 = 'A6101' THEN value END) AS not_commuting,
-        MAX(CASE WHEN cat01 = 'A6102' THEN value END) AS commuting_within,
-        MAX(CASE WHEN cat01 = 'A6103' THEN value END) AS outflow_in_pref,
-        MAX(CASE WHEN cat01 = 'A6104' THEN value END) AS outflow_other_pref,
-        MAX(CASE WHEN cat01 = 'A6105' THEN value END) AS inflow_in_pref,
-        MAX(CASE WHEN cat01 = 'A6106' THEN value END) AS inflow_other_pref,
-        MAX(CASE WHEN cat01 = 'A6107' THEN value END) AS daytime_official
+        MAX(CASE WHEN item_code = 'A1101' THEN value END) AS nighttime_official,
+        MAX(CASE WHEN item_code = 'A6101' THEN value END) AS not_commuting,
+        MAX(CASE WHEN item_code = 'A6102' THEN value END) AS commuting_within,
+        MAX(CASE WHEN item_code = 'A6103' THEN value END) AS outflow_in_pref,
+        MAX(CASE WHEN item_code = 'A6104' THEN value END) AS outflow_other_pref,
+        MAX(CASE WHEN item_code = 'A6105' THEN value END) AS inflow_in_pref,
+        MAX(CASE WHEN item_code = 'A6106' THEN value END) AS inflow_other_pref,
+        MAX(CASE WHEN item_code = 'A6107' THEN value END) AS daytime_official
     FROM {{ ref('stg_municipal') }}
     GROUP BY city_code
 )

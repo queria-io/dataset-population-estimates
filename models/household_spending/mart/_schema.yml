@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: small_area_spending
+  - name: household_spending_expenditure_by_small_area
     access: public
     columns:
       - name: key_code
@@ -10,6 +10,6 @@ models:
       - name: item_code
         data_tests:
           - not_null
-      - name: monthly_expenditure
+      - name: monthly_expenditure_yen
         data_tests:
           - not_null

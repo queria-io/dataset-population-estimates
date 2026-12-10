@@ -1,0 +1,86 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁・字等別 昼間人口（推計）
+  en: Estimated daytime population by town and block area
+description:
+  ja: |-
+    町丁・字等（国勢調査の小地域）別の昼間人口・夜間人口・昼夜間人口比率です。昼間人口と従業者数は推計値です。
+
+    市区町村の公表昼間人口（令和2年国勢調査、社会・人口統計体系 A6101〜A6106）を「その場に残る人」と「そこで従業・通学する人」に分け、前者は町丁・字等の夜間人口の割合で、後者は町丁・字等の従業者数の割合で配分します。町丁・字等の従業者数は公表されていないので、1km メッシュの従業者数（平成28年経済センサス）を、メッシュと町丁・字等が重なる面積の割合で配分して作ります。配分は市区町村の中で正規化するので、市区町村ごとに合計すると公表昼間人口（A6107）に一致します。
+
+    推計の限界:
+    - 従業者数はメッシュの中で一様に分布していると仮定します。工場・大学・病院のように一か所に集まる所は、周りの町丁・字等に平均されます
+    - 官公庁が集まる所は小さく出ます（従業者数に S 公務が入らないためです）
+    - 通学による流入は、従業者数の分布で代用します
+    - 買い物客・観光客は含みません（公表昼間人口も同じです）
+
+    key_code は、e_stat の境界データ small_area_boundaries・国勢調査の小地域集計の key_code と同じ体系です。9 桁（字）と 11 桁（丁目）の両方を持ち、1 つの地点はどちらか一方にだけ入ります。
+  en: |-
+    The daytime population, nighttime population, and daytime-to-nighttime population ratio of each town and block area (small area of the national census). The daytime population and the number of employees are estimates.
+
+    The published daytime population of each municipality (2020 Population Census, System of Social and Demographic Statistics A6101 to A6106) is split into "people who stay in the place" and "people who work or attend school there". The former is allocated in proportion to the nighttime population of each town and block area, and the latter in proportion to its number of employees. The number of employees per town and block area is not published, so it is built by allocating the number of employees of each 1 km mesh (2016 Economic Census for Business Activity) in proportion to the area where the mesh and the town and block area overlap. The allocation is normalized within each municipality, so the total for each municipality matches the published daytime population (A6107).
+
+    Limits of the estimate:
+    - Employees are assumed to be spread uniformly within a mesh. Places where employees are concentrated in one spot, such as factories, universities, and hospitals, are averaged into the surrounding areas
+    - Areas where government offices are concentrated come out small (the number of employees does not include S, public administration)
+    - Inflow for school attendance is approximated by the distribution of employees
+    - Shoppers and tourists are not included (the published daytime population does not include them either)
+
+    key_code uses the same system as key_code in the e_stat boundary data small_area_boundaries and in the census small area tabulations. It has both 9-digit codes (aza) and 11-digit codes (chome), and each location appears under only one of them.
+primary_key: [key_code]
+topics:
+- 昼間人口
+- 夜間人口
+- 町丁目
+- 小地域
+- 推計
+- 商圏分析
+- GIS
+columns:
+- name: key_code
+  title: 小地域コード
+  description: 都道府県2桁 + 市区町村3桁 + 町丁・字等。e_stat の boundary.small_area_boundaries の key_code と同じ
+  entity: small_area
+- name: city_code
+  title: 市区町村コード（5桁）
+  entity: city
+- name: prefecture
+  title: 都道府県名
+- name: city_and_county
+  title: 市区町村名
+- name: area_name
+  title: 町丁・字等の名称
+- name: nighttime_population
+  title: 夜間人口
+  description: 令和2年国勢調査の小地域集計の人口。推計ではない。秘匿の町丁・字等は 0 で、その人数は合算先に入る
+- name: daytime_population
+  title: 昼間人口（推計）
+  description: 整数に丸めた値
+- name: daytime_ratio
+  title: 昼夜間人口比率（％）
+  description: 昼間人口 ÷ 夜間人口 × 100。夜間人口が 0 の町丁・字等は NULL
+- name: daytime_night_diff
+  title: 昼夜間人口差
+  description: 昼間人口 − 夜間人口。正なら流入が多い
+- name: employees
+  title: 従業者数（推計）
+  description: 1kmメッシュの従業者数を重なる面積の割合で配った値
+- name: daytime_population_exact
+  title: 昼間人口（推計、丸める前）
+  description: 丸める前の値。市区町村ごとに合計すると公表昼間人口にちょうど一致する
+- name: geometry
+  title: 境界ポリゴン
+  description: 'CRS: EPSG:4612 (JGD2011)'
+metrics:
+- name: nighttime_population
+  agg: sum
+  expr: nighttime_population
+- name: daytime_population
+  agg: sum
+  expr: daytime_population
+- name: employees
+  agg: sum
+  expr: employees
+- name: daytime_population_exact
+  agg: sum
+  expr: daytime_population_exact

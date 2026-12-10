@@ -2,10 +2,10 @@
 SELECT
     key_code,
     prefecture_code || city_code AS city_code,
-    prefecture_name,
-    city_name,
+    prefecture,
+    city_and_county,
     area_name,
-    jinko,
+    population,
     geometry
-FROM e_stat.boundary.small_area
+FROM e_stat.boundary.small_area_boundaries
 WHERE LENGTH(key_code) IN (9, 11)

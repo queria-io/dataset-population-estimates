@@ -1,7 +1,7 @@
 version: 2
 
 models:
-  - name: mesh_1km
+  - name: daytime_population_by_mesh_1km
     access: public
     columns:
       - name: mesh_code
@@ -14,7 +14,7 @@ models:
       - name: daytime_population
         data_tests:
           - not_null
-  - name: small_area
+  - name: daytime_population_by_small_area
     access: public
     columns:
       - name: key_code

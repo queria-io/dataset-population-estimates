@@ -19,10 +19,10 @@ WITH area AS (
     SELECT
         key_code,
         ANY_VALUE(city_code) AS area_city_code,
-        ANY_VALUE(prefecture_name) AS prefecture_name,
-        ANY_VALUE(city_name) AS city_name,
+        ANY_VALUE(prefecture) AS prefecture,
+        ANY_VALUE(city_and_county) AS city_and_county,
         ANY_VALUE(area_name) AS area_name,
-        SUM(jinko) AS population_2020
+        SUM(population) AS population_2020
     FROM {{ ref('stg_small_area') }}
     GROUP BY key_code
 ),
@@ -140,8 +140,8 @@ estimated AS (
 SELECT
     a.key_code,
     a.area_city_code AS city_code,
-    a.prefecture_name,
-    a.city_name,
+    a.prefecture,
+    a.city_and_county,
     a.area_name,
     e.year,
     ROUND(SUM(e.population), 1) AS population,
@@ -153,5 +153,5 @@ SELECT
     a.population_2020
 FROM estimated AS e
 INNER JOIN area_city AS a ON e.key_code = a.key_code
-GROUP BY a.key_code, a.area_city_code, a.prefecture_name, a.city_name, a.area_name, a.population_2020, e.year
+GROUP BY a.key_code, a.area_city_code, a.prefecture, a.city_and_county, a.area_name, a.population_2020, e.year
 ORDER BY a.key_code, e.year
