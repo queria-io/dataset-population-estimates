@@ -40,6 +40,8 @@ models:
     future_population:
       stg:
         +materialized: ephemeral
+      intermediate:
+        +materialized: ephemeral
       mart:
         +materialized: table
 
