@@ -1,0 +1,134 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁・字等別の各年1月1日の人口（推計）
+  en: Estimated population on January 1 of each year by town and block area
+description:
+  ja: |-
+    町丁・字等ごとの、2021 年から住民基本台帳の最新の年までの各年1月1日の人口と年齢区分別の人口の推計です。1 行が 1 つの町丁・字等と 1 つの年です。
+
+    令和2年国勢調査の町丁・字等の人口を起点に、住民基本台帳の市区町村の増減を配ります。
+
+    1. 町丁の中の分布: 町丁・字等の 2020 年の男女・5 歳階級別の人口を、同じ市区町村の同じ生まれ年の人と同じ率で進めます（future_population.population_by_small_area と同じ計算）。2020 年 10 月 1 日からの経過に応じて、5 年ごとの値の間を線形に内分します
+    2. 市区町村の合計: 2020 年の町丁の人口を市区町村（政令指定都市は区）ごとに足し、住民基本台帳（e_stat.resident_registry.population_by_age_and_city_annual、日本人住民と外国人住民の総計）のその年と 2021 年1月1日の比を、男女・5 歳階級ごとに掛けます
+    3. 1 の分布を 2 の合計に、市区町村・男女・階級ごとに同じ倍率で合わせます
+
+    値は国勢調査の水準です。住民基本台帳の人数ではなく、増減の割合だけを使っています。国勢調査と住民基本台帳では、住所を届けずに住む人や学生などの数え方が違うので、市区町村の合計は住民基本台帳の人口と一致しません。
+
+    精度: 同じ手法で平成27年国勢調査の町丁・字等（e_stat.census.population_by_age_and_small_area_2015）から 2020 年 10 月 1 日を推計し、令和2年国勢調査の町丁・字等と比べました。市区町村の合計には住民基本台帳の 2016 年と 2021 年の1月1日の比を使っています。生まれ年ごとに進める率も住民基本台帳から取りました。この率は市区町村の同じ男女・階級の町丁にすべて同じ値で掛かるので、3 で合計に合わせた後の分布は率の取り方によりません。両年でコードが同じで秘匿の無い 196,401 町丁・字等（1,887 市区町村）での結果です。WAPE は町丁ごとの誤差の絶対値の合計を、実際の人口の合計で割った値です。相関は 2015 年からの増減率の相関で、2015 年に 100 人以上の町丁・字等で測っています。
+
+    | 方法 | WAPE | 増減率の相関 | (b) より誤差の小さい市区町村 |
+    |---|---|---|---|
+    | この推計 | 6.51% | 0.315 | 1,355 / 1,887 |
+    | (a) 2015 年のまま | 7.76% | なし | 284 / 1,887 |
+    | (b) 市区町村の増減率を全町丁に一律に掛ける | 6.85% | 0.261 | − |
+
+    | 区分 | 町丁・字等 | この推計の WAPE | (b) の WAPE | (b) より誤差の小さい市区町村 |
+    |---|---|---|---|---|
+    | 東京都の特別区 | 3,034 | 5.64% | 5.78% | 13 / 23 |
+    | 政令指定都市の区 | 31,779 | 6.72% | 6.90% | 128 / 175 |
+    | 埼玉・千葉・東京・神奈川・愛知・京都・大阪・兵庫・奈良のその他の市区町村 | 40,723 | 6.23% | 6.55% | 296 / 382 |
+    | その他の道県の市区町村 | 120,865 | 6.74% | 7.22% | 918 / 1,307 |
+
+    自治体が公開した町丁別の住民基本台帳の人口（area_profile.profile.indicators_by_small_area の registry_population、2021 年以降の時点）とも比べました。町丁の対応づけが崩れている市区町村（町丁の合計が国勢調査の 0.8 倍未満か 1.25 倍超）を除いた 56 市区町村・3,129 町丁・字等で、WAPE はこの推計が 9.67%、(b) が 9.68%、2020 年のままが 10.02% でした。住民基本台帳と国勢調査の町丁の対応の揺れが、2020 年からの増減より大きいので、この比較では手法の差がほとんど出ません。
+
+    推計の限界:
+    - 町丁の中の人の動き（転入・転出・死亡）は、市区町村の同じ年齢の人と同じだと仮定します。新しい住宅地やマンションの開発、施設の開所・閉所は入りません
+    - 町丁の 2020 年の人口と年齢の割合、秘匿の町丁・字等、福島県の浜通りの 13 市町村の扱いは future_population.population_by_small_area と同じです
+    - 住民基本台帳にその年か 2021 年の行が無い市区町村（2024 年に区を再編した浜松市の区など）は、名前がその前に付く市の率を使い、それも無ければ都道府県の率を使います
+    - 住民基本台帳の年齢別の人口には、外国人住民の内訳が非公表の市区町村の外国人と、年齢不詳の人が入っていません
+  en: |-
+    Estimates of the population and the population by age group of each town and block area on January 1 of each year, from 2021 to the latest year of the Basic Resident Register. Each row is one town and block area in one year.
+
+    Starting from the population of each town and block area in the 2020 Population Census, the change in each municipality in the Basic Resident Register is distributed to its town and block areas.
+
+    1. Distribution within a municipality: the 2020 population of each town and block area by sex and 5-year age group is advanced at the same rate as people of the same birth cohort in the same municipality (the same calculation as future_population.population_by_small_area). Values between the 5-year steps are interpolated linearly by the time elapsed since October 1, 2020
+    2. Municipality total: the 2020 population of the town and block areas is summed for each municipality (each ward in designated cities), and multiplied, for each sex and 5-year age group, by the ratio between that year and January 1, 2021 in the Basic Resident Register (e_stat.resident_registry.population_by_age_and_city_annual, total of Japanese and foreign residents)
+    3. The distribution in step 1 is scaled to the totals in step 2 by the same factor for each municipality, sex and age group
+
+    The values are at the level of the Population Census. Only the rate of change of the Basic Resident Register is used, not its counts. The census and the register count some people differently, such as people living without registering their address and students, so the municipality totals do not match the register.
+
+    Accuracy: with the same method, the population on October 1, 2020 was estimated from the town and block areas of the 2015 Population Census (e_stat.census.population_by_age_and_small_area_2015) and compared with the town and block areas of the 2020 Population Census. The municipality totals use the ratio between January 1, 2016 and January 1, 2021 in the Basic Resident Register. The cohort rates also came from the register. The same rate applies to every area of a sex and age group in a municipality, so the distribution after scaling in step 3 does not depend on how the rates are obtained. The results cover the 196,401 town and block areas (1,887 municipalities) whose code is the same in both years and whose figures are not suppressed. WAPE is the sum of the absolute errors of the town and block areas divided by the sum of their actual population. The correlation is that of the rate of change from 2015, measured on town and block areas with 100 or more people in 2015.
+
+    | Method | WAPE | Correlation of change | Municipalities with smaller error than (b) |
+    |---|---|---|---|
+    | This estimate | 6.51% | 0.315 | 1,355 / 1,887 |
+    | (a) Keep the 2015 value | 7.76% | none | 284 / 1,887 |
+    | (b) Apply the municipality's rate of change to all its areas | 6.85% | 0.261 | − |
+
+    | Group | Areas | WAPE of this estimate | WAPE of (b) | Municipalities with smaller error than (b) |
+    |---|---|---|---|---|
+    | Special wards of Tokyo | 3,034 | 5.64% | 5.78% | 13 / 23 |
+    | Wards of designated cities | 31,779 | 6.72% | 6.90% | 128 / 175 |
+    | Other municipalities in Saitama, Chiba, Tokyo, Kanagawa, Aichi, Kyoto, Osaka, Hyogo and Nara | 40,723 | 6.23% | 6.55% | 296 / 382 |
+    | Municipalities in the other prefectures | 120,865 | 6.74% | 7.22% | 918 / 1,307 |
+
+    The estimate was also compared with the town-level Basic Resident Register population that municipalities publish (registry_population in area_profile.profile.indicators_by_small_area, dates from 2021). Excluding municipalities whose town mapping is broken (the town total is below 0.8 or above 1.25 times the census), on 3,129 areas in 56 municipalities the WAPE was 9.67% for this estimate, 9.68% for (b) and 10.02% for the 2020 value. The mismatch between the register and the census areas is larger than the change since 2020, so this comparison shows almost no difference between the methods.
+
+    Limits of the estimate:
+    - Movement of people within a town (moving in, moving out, deaths) is assumed to be the same as for people of the same age in the municipality. Development of new housing or apartment buildings and the opening or closing of facilities are not included
+    - The 2020 population and age shares of each area, suppressed areas, and the 13 municipalities of the Hamadori area of Fukushima Prefecture are handled as in future_population.population_by_small_area
+    - For a municipality with no row in the Basic Resident Register for that year or for 2021 (such as the wards of Hamamatsu, which were reorganized in 2024), the rate of the city whose name precedes it is used, and otherwise the rate of the prefecture
+    - The population by age in the Basic Resident Register leaves out foreign residents in municipalities that do not publish their breakdown, and people of unknown age
+primary_key: [key_code, year]
+topics:
+- 推計
+- 人口
+- 住民基本台帳
+- 町丁目
+- 小地域
+- 商圏分析
+columns:
+- name: key_code
+  title: 町丁・字等コード
+  description: e_stat の境界データ boundary.small_area_boundaries の key_code と同じ体系
+  entity: small_area
+- name: city_code
+  title: 市区町村コード（5桁）
+  description: 政令指定都市は区のコード
+  entity: city
+- name: prefecture
+  title: 都道府県名
+- name: city_and_county
+  title: 市区町村名
+- name: area_name
+  title: 町丁・字等名
+- name: year
+  title: 年
+- name: reference_date
+  title: 時点（各年1月1日）
+- name: population
+  title: 人口（人、推計）
+  description: 小数第1位に丸めた値。合計するときは population_exact を使う。年をまたいで足さない
+- name: population_exact
+  title: 人口（丸める前、推計）
+- name: population_under_15
+  title: 15歳未満の人口（人、推計）
+- name: population_15_64
+  title: 15〜64歳の人口（人、推計）
+- name: population_65_over
+  title: 65歳以上の人口（人、推計）
+- name: population_75_over
+  title: 75歳以上の人口（人、推計）
+  description: population_65_over の内数
+- name: population_2020
+  title: 2020年の人口（人）
+  description: 令和2年国勢調査。境界データの人口
+metrics:
+- name: population
+  agg: sum
+  expr: population
+- name: population_exact
+  agg: sum
+  expr: population_exact
+- name: population_under_15
+  agg: sum
+  expr: population_under_15
+- name: population_15_64
+  agg: sum
+  expr: population_15_64
+- name: population_65_over
+  agg: sum
+  expr: population_65_over
+- name: population_75_over
+  agg: sum
+  expr: population_75_over
