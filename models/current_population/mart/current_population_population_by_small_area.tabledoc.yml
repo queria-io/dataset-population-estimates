@@ -6,12 +6,13 @@ description:
   ja: |-
     町丁・字等ごとの、2021 年から住民基本台帳の最新の年までの各年1月1日の人口と年齢区分別の人口の推計です。1 行が 1 つの町丁・字等と 1 つの年です。
 
-    令和2年国勢調査の町丁・字等の人口を起点に、住民基本台帳の市区町村の増減を配ります。
+    令和2年国勢調査の町丁・字等の人口を起点に、住民基本台帳の市区町村の増減を配ります。町丁別の住民基本台帳がある地域（いまは東京都）は、町丁・字等の人口を町丁の住民基本台帳の増減で決めます。どちらで決めたかは estimation_method の列にあります。
 
     0. 町丁の人口を、施設等の世帯（寮・病院・社会施設など）の人と一般世帯の人に分けます。施設等の世帯の人は、国勢調査の人口から一般世帯人員（e_stat.census.households_by_size_and_small_area）を引いて求めます。施設の入居者は入れ替わるので、施設等の世帯の人は 2020 年の男女・年齢のまま、どの年も同じ人数にします。1〜3 は一般世帯の人だけに当てます
     1. 町丁の中の分布: 町丁・字等の 2020 年の男女・5 歳階級別の人口を、同じ市区町村の同じ生まれ年の人と同じ率で進めます（future_population.population_by_small_area と同じ計算）。2020 年 10 月 1 日からの経過に応じて、5 年ごとの値の間を線形に内分します
     2. 市区町村の合計: 2020 年の町丁の一般世帯の人を市区町村（政令指定都市は区）ごとに足し、住民基本台帳（e_stat.resident_registry.population_by_age_and_city_annual、日本人住民と外国人住民の総計）のその年と 2021 年1月1日の比を、男女・5 歳階級ごとに掛けます
     3. 1 の分布を 2 の合計に、市区町村・男女・階級ごとに同じ倍率で合わせます
+    4. 町丁別の住民基本台帳がある地域（東京都。pref_tokyo.stats.town_population）では、町丁・字等の人口を 2020 年の人口 × 住民基本台帳の町丁のその年 ÷ 2021 年1月1日 にします（estimation_method = 'town_registry'）。住民基本台帳の町丁には国勢調査のコードが無いので、区市町村ごとに名前を正規化して照合します。照合できなかった町丁・字等は 0〜3 の値のままにし（estimation_method = 'cohort'）、市区町村の合計が 0〜3 の合計と同じになるよう、市区町村ごとに同じ倍率で合わせます。男女・年齢の割合は 0〜3 のままです
 
     値は国勢調査の水準です。住民基本台帳の人数ではなく、増減の割合だけを使っています。国勢調査と住民基本台帳では、住所を届けずに住む人や学生などの数え方が違うので、市区町村の合計は住民基本台帳の人口と一致しません。
 
@@ -19,22 +20,27 @@ description:
 
     | 方法 | WAPE | 増減率の相関 | (b) より誤差の小さい市区町村 |
     |---|---|---|---|
-    | この推計 | 6.47% | 0.327 | 1,454 / 1,887 |
-    | この推計で施設等の世帯の人も年をとらせる | 6.51% | 0.315 | 1,355 / 1,887 |
+    | この推計 | 6.22% | 0.347 | 1,470 / 1,887 |
+    | 0〜3 だけ（東京都にも町丁別の住民基本台帳を使わない） | 6.47% | 0.327 | 1,454 / 1,887 |
+    | 0〜3 だけで、施設等の世帯の人も年をとらせる | 6.51% | 0.315 | 1,355 / 1,887 |
     | (a) 2015 年のまま | 7.76% | なし | 284 / 1,887 |
     | (b) 市区町村の増減率を全町丁に一律に掛ける | 6.85% | 0.261 | − |
 
-    | 区分 | 町丁・字等 | この推計の WAPE | (b) の WAPE | (b) より誤差の小さい市区町村 |
-    |---|---|---|---|---|
-    | 東京都の特別区 | 3,034 | 5.65% | 5.78% | 13 / 23 |
-    | 政令指定都市の区 | 31,779 | 6.70% | 6.90% | 133 / 175 |
-    | 埼玉・千葉・東京・神奈川・愛知・京都・大阪・兵庫・奈良のその他の市区町村 | 40,723 | 6.21% | 6.55% | 304 / 382 |
-    | その他の道県の市区町村 | 120,865 | 6.69% | 7.22% | 1,004 / 1,307 |
+    東京都の町丁・字等は、住民基本台帳の 2016 年と 2021 年の1月1日の町丁別の人口で 4 を当てました（両年で名前を照合できたのは都内 5,264 町丁・字等のうち 5,138）。区分ごとの結果は次のとおりです。
+
+    | 区分 | 人口の決め方 | 町丁・字等 | この推計の WAPE | 0〜3 だけの WAPE | (b) の WAPE | (b) より誤差の小さい市区町村 |
+    |---|---|---|---|---|---|---|
+    | 東京都の特別区 | 町丁別の住民基本台帳 | 3,034 | 3.44% | 5.65% | 5.78% | 23 / 23 |
+    | 東京都のその他の市町村 | 町丁別の住民基本台帳 | 2,230 | 3.47% | 5.63% | 5.94% | 35 / 39 |
+    | 政令指定都市の区 | 0〜3 | 31,779 | 6.70% | 6.70% | 6.90% | 133 / 175 |
+    | 埼玉・千葉・神奈川・愛知・京都・大阪・兵庫・奈良のその他の市区町村 | 0〜3 | 38,493 | 6.29% | 6.29% | 6.64% | 275 / 343 |
+    | その他の道県の市区町村 | 0〜3 | 120,865 | 6.69% | 6.69% | 7.22% | 1,004 / 1,307 |
 
     自治体が公開した町丁別の住民基本台帳の人口（area_profile.profile.indicators_by_small_area の registry_population、2021 年以降の時点）とも比べました。町丁の対応づけが崩れている市区町村（町丁の合計が国勢調査の 0.8 倍未満か 1.25 倍超）を除いた 56 市区町村・3,129 町丁・字等で、WAPE はこの推計が 9.67%、(b) が 9.68%、2020 年のままが 10.02% でした。住民基本台帳と国勢調査の町丁の対応の揺れが、2020 年からの増減より大きいので、この比較では手法の差がほとんど出ません。
 
     推計の限界:
-    - 町丁の中の人の動き（転入・転出・死亡）は、市区町村の同じ年齢の人と同じだと仮定します。新しい住宅地やマンションの開発、施設の開所・閉所は入りません
+    - 町丁別の住民基本台帳を使う地域では、名前を照合できない町丁・字等（町名の変更・住居表示の実施で名前が変わった町丁など）は 0〜3 の値のままです。東京都では人口の 99.3〜99.7% を照合できています。町丁の年齢別の人口は住民基本台帳に無いので、男女・年齢の割合は 0〜3 のままです
+    - 町丁別の住民基本台帳を使わない地域では、町丁の中の人の動き（転入・転出・死亡）は、市区町村の同じ年齢の人と同じだと仮定します。新しい住宅地やマンションの開発、施設の開所・閉所は入りません
     - 施設等の世帯の人の年齢の内訳は小地域集計に無いので、町丁の男女・年齢の割合と同じだと仮定します。施設の開所・閉所は入りません
     - 町丁の 2020 年の人口と年齢の割合、秘匿の町丁・字等、福島県の浜通りの 13 市町村の扱いは future_population.population_by_small_area と同じです
     - 住民基本台帳にその年か 2021 年の行が無い市区町村（2024 年に区を再編した浜松市の区など）は、名前がその前に付く市の率を使い、それも無ければ都道府県の率を使います
@@ -42,12 +48,14 @@ description:
   en: |-
     Estimates of the population and the population by age group of each town and block area on January 1 of each year, from 2021 to the latest year of the Basic Resident Register. Each row is one town and block area in one year.
 
-    Starting from the population of each town and block area in the 2020 Population Census, the change in each municipality in the Basic Resident Register is distributed to its town and block areas.
+    Starting from the population of each town and block area in the 2020 Population Census, the change in each municipality in the Basic Resident Register is distributed to its town and block areas. In areas with a town-level Basic Resident Register (currently Tokyo), the population of each area follows the change of its town in the register. The column estimation_method shows which was used.
 
     0. The population of each town and block area is split into people in institutional households (dormitories, hospitals, social welfare facilities and similar) and people in private households. People in institutional households are the census population minus the members of private households (e_stat.census.households_by_size_and_small_area). Residents of institutions are replaced over time, so people in institutional households keep their 2020 sex and age and stay the same number every year. Steps 1 to 3 apply only to people in private households
     1. Distribution within a municipality: the 2020 population of each town and block area by sex and 5-year age group is advanced at the same rate as people of the same birth cohort in the same municipality (the same calculation as future_population.population_by_small_area). Values between the 5-year steps are interpolated linearly by the time elapsed since October 1, 2020
     2. Municipality total: the 2020 people in private households of the town and block areas are summed for each municipality (each ward in designated cities), and multiplied, for each sex and 5-year age group, by the ratio between that year and January 1, 2021 in the Basic Resident Register (e_stat.resident_registry.population_by_age_and_city_annual, total of Japanese and foreign residents)
     3. The distribution in step 1 is scaled to the totals in step 2 by the same factor for each municipality, sex and age group
+
+    4. In areas with a town-level Basic Resident Register (Tokyo, pref_tokyo.stats.town_population), the population of a town and block area is its 2020 population multiplied by the ratio between that year and January 1, 2021 of the matching town in the register (estimation_method = 'town_registry'). The register's towns have no census code, so names are normalized and matched within each municipality. Areas that cannot be matched keep the values of steps 0 to 3 (estimation_method = 'cohort'), and all areas of the municipality are scaled by the same factor so that the municipality total equals that of steps 0 to 3. The shares of sex and age are those of steps 0 to 3
 
     The values are at the level of the Population Census. Only the rate of change of the Basic Resident Register is used, not its counts. The census and the register count some people differently, such as people living without registering their address and students, so the municipality totals do not match the register.
 
@@ -55,22 +63,27 @@ description:
 
     | Method | WAPE | Correlation of change | Municipalities with smaller error than (b) |
     |---|---|---|---|
-    | This estimate | 6.47% | 0.327 | 1,454 / 1,887 |
-    | This estimate with people in institutional households also aged | 6.51% | 0.315 | 1,355 / 1,887 |
+    | This estimate | 6.22% | 0.347 | 1,470 / 1,887 |
+    | Steps 0 to 3 only (no town-level register for Tokyo either) | 6.47% | 0.327 | 1,454 / 1,887 |
+    | Steps 0 to 3 only, with people in institutional households also aged | 6.51% | 0.315 | 1,355 / 1,887 |
     | (a) Keep the 2015 value | 7.76% | none | 284 / 1,887 |
     | (b) Apply the municipality's rate of change to all its areas | 6.85% | 0.261 | − |
 
-    | Group | Areas | WAPE of this estimate | WAPE of (b) | Municipalities with smaller error than (b) |
-    |---|---|---|---|---|
-    | Special wards of Tokyo | 3,034 | 5.65% | 5.78% | 13 / 23 |
-    | Wards of designated cities | 31,779 | 6.70% | 6.90% | 133 / 175 |
-    | Other municipalities in Saitama, Chiba, Tokyo, Kanagawa, Aichi, Kyoto, Osaka, Hyogo and Nara | 40,723 | 6.21% | 6.55% | 304 / 382 |
-    | Municipalities in the other prefectures | 120,865 | 6.69% | 7.22% | 1,004 / 1,307 |
+    For Tokyo, step 4 used the town-level register population on January 1, 2016 and 2021 (5,138 of the 5,264 areas in Tokyo were matched by name in both years). The results by group are:
+
+    | Group | Population from | Areas | WAPE of this estimate | WAPE of steps 0 to 3 only | WAPE of (b) | Municipalities with smaller error than (b) |
+    |---|---|---|---|---|---|---|
+    | Special wards of Tokyo | Town-level register | 3,034 | 3.44% | 5.65% | 5.78% | 23 / 23 |
+    | Other municipalities in Tokyo | Town-level register | 2,230 | 3.47% | 5.63% | 5.94% | 35 / 39 |
+    | Wards of designated cities | Steps 0 to 3 | 31,779 | 6.70% | 6.70% | 6.90% | 133 / 175 |
+    | Other municipalities in Saitama, Chiba, Kanagawa, Aichi, Kyoto, Osaka, Hyogo and Nara | Steps 0 to 3 | 38,493 | 6.29% | 6.29% | 6.64% | 275 / 343 |
+    | Municipalities in the other prefectures | Steps 0 to 3 | 120,865 | 6.69% | 6.69% | 7.22% | 1,004 / 1,307 |
 
     The estimate was also compared with the town-level Basic Resident Register population that municipalities publish (registry_population in area_profile.profile.indicators_by_small_area, dates from 2021). Excluding municipalities whose town mapping is broken (the town total is below 0.8 or above 1.25 times the census), on 3,129 areas in 56 municipalities the WAPE was 9.67% for this estimate, 9.68% for (b) and 10.02% for the 2020 value. The mismatch between the register and the census areas is larger than the change since 2020, so this comparison shows almost no difference between the methods.
 
     Limits of the estimate:
-    - Movement of people within a town (moving in, moving out, deaths) is assumed to be the same as for people of the same age in the municipality. Development of new housing or apartment buildings and the opening or closing of facilities are not included
+    - In areas with a town-level register, areas whose names cannot be matched (such as towns renamed or re-addressed) keep the values of steps 0 to 3. In Tokyo 99.3% to 99.7% of the population is matched. The register has no town-level age breakdown, so the shares of sex and age are those of steps 0 to 3
+    - In areas without a town-level register, movement of people within a town (moving in, moving out, deaths) is assumed to be the same as for people of the same age in the municipality. Development of new housing or apartment buildings and the opening or closing of facilities are not included
     - The small area tabulations have no age breakdown of people in institutional households, so they are assumed to have the same sex and age shares as the area. The opening or closing of institutions is not included
     - The 2020 population and age shares of each area, suppressed areas, and the 13 municipalities of the Hamadori area of Fukushima Prefecture are handled as in future_population.population_by_small_area
     - For a municipality with no row in the Basic Resident Register for that year or for 2021 (such as the wards of Hamamatsu, which were reorganized in 2024), the rate of the city whose name precedes it is used, and otherwise the rate of the prefecture
@@ -102,6 +115,9 @@ columns:
   title: 年
 - name: reference_date
   title: 時点（各年1月1日）
+- name: estimation_method
+  title: 人口の決め方
+  description: town_registry（町丁別の住民基本台帳の増減。いまは東京都）/ cohort（市区町村の住民基本台帳の増減をコーホートで配った値）
 - name: population
   title: 人口（人、推計）
   description: 小数第1位に丸めた値。合計するときは population_exact を使う。年をまたいで足さない
