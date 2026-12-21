@@ -13,13 +13,14 @@
 - `household_income.households_by_small_area`: 町丁・字等別・世帯の年間収入階級別の世帯数
 - `household_spending.expenditure_by_small_area`: 町丁・字等別の1か月間の消費支出（合計と10大費目）
 - `future_population.population_by_small_area`: 町丁・字等別の男女・年齢別の将来推計人口（2025〜2050年）
+- `buildings.population_by_building`: PLATEAU の建物 1 棟ごとの世帯数と人口
 
 手法と限界は各表の `.tabledoc.yml` と SQL の冒頭に書いています。
 
 ## 作り方
 
-元の数字は Queria の [e_stat](https://github.com/queria-io/dataset-e-stat) と [ipss](https://github.com/queria-io/dataset-ipss) データセットを
-`profiles.yml` で読み取り専用で ATTACH して、`stg` のモデルで読みます。公表値の取得は e_stat と ipss が行うので、ここでは取得しません。
+元の数字は Queria の [e_stat](https://github.com/queria-io/dataset-e-stat)・[ipss](https://github.com/queria-io/dataset-ipss)・[plateau](https://github.com/queria-io/dataset-plateau) データセットを
+`profiles.yml` で読み取り専用で ATTACH して、`stg` のモデルで読みます。公表値と建物の取得は e_stat・ipss・plateau が行うので、ここでは取得しません。
 
 ```bash
 uv sync
