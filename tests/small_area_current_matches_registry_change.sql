@@ -1,5 +1,5 @@
-{# current_population.population_by_small_area を市区町村 x 年で合計すると、2020 年の町丁の合計に
-   住民基本台帳のその年と 2021 年の比を男女・5歳階級ごとに掛けたものと一致すること。
+{# current_population.population_by_small_area を市区町村 x 年で合計すると、2020 年の町丁の一般世帯の人の合計に
+   住民基本台帳のその年と 2021 年の比を男女・5歳階級ごとに掛け、施設等の世帯の人 (2020 年のまま) を足したものと一致すること。
    住基にその年と 2021 年の行があり、2021 年の階級に 0 人の無い市区町村だけを見る。 #}
 WITH registry AS (
     SELECT * FROM {{ ref('stg_registry_population_by_age') }} WHERE area_level = 'municipality'
@@ -18,18 +18,28 @@ complete AS (
 ),
 
 base AS (
-    SELECT city_code, sex_code, band, SUM(population) AS population
-    FROM {{ ref('int_small_area_cohort') }}
-    WHERE year = 2020
+    SELECT c.city_code, c.sex_code, c.band, SUM(c.population * (1 - i.institution_share)) AS population
+    FROM {{ ref('int_small_area_cohort') }} AS c
+    INNER JOIN {{ ref('stg_small_area_institution') }} AS i ON i.key_code = c.key_code
+    WHERE c.year = 2020
+    GROUP BY ALL
+),
+
+fixed AS (
+    SELECT c.city_code, SUM(c.population * i.institution_share) AS population
+    FROM {{ ref('int_small_area_cohort') }} AS c
+    INNER JOIN {{ ref('stg_small_area_institution') }} AS i ON i.key_code = c.key_code
+    WHERE c.year = 2020
     GROUP BY ALL
 ),
 
 expected AS (
-    SELECT r.city_code, r.year, SUM(b.population * r.ratio) AS expected
+    SELECT r.city_code, r.year, SUM(b.population * r.ratio) + ANY_VALUE(f.population) AS expected
     FROM ratio AS r
     INNER JOIN complete AS c ON c.city_code = r.city_code AND c.year = r.year
     INNER JOIN base AS b ON b.city_code = r.city_code AND b.sex_code = r.sex_code AND b.band = r.band
-    GROUP BY ALL
+    INNER JOIN fixed AS f ON f.city_code = r.city_code
+    GROUP BY r.city_code, r.year
 ),
 
 estimated AS (

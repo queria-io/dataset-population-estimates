@@ -1,8 +1,11 @@
 {# 町丁・字等別の各年1月1日の人口 (2021 年から住民基本台帳の最新の年まで)。
 
+   0. 町丁の人口を、施設等の世帯 (寮・病院・社会施設など) の人と一般世帯の人に分ける (stg_small_area_institution)。
+      施設等の世帯の人は 2020 年の男女・階級のまま、どの年も同じ人数にする。施設の入居者は入れ替わるので年をとらない。
+      1〜3 は一般世帯の人だけに当てる。
    1. 町丁の中の分布: 町丁 x 男女 x 5歳階級の人口を、int_small_area_cohort の 2020 年 (国勢調査、10月1日) と
       2025 年・2030 年 (同じ市区町村の同じ生まれ年の人と同じ率で進めた値) の間で、10月1日からの経過で線形に内分する。
-   2. 市区町村の合計: 2020 年の町丁の値を市区町村 (政令指定都市は区) ごとに足し、住民基本台帳の
+   2. 市区町村の合計: 2020 年の町丁の一般世帯の人を市区町村 (政令指定都市は区) ごとに足し、住民基本台帳の
       その年と 2021 年1月1日の比を男女 x 階級ごとに掛ける。
         合計(市区町村, 年, 男女, 階級) = 2020年(市区町村, 男女, 階級) × 住基(市区町村, 年, 男女, 階級) ÷ 住基(市区町村, 2021, 男女, 階級)
       住基の 2021 年の階級が 0 人のときは、その年の住基の人に、市区町村全体の 2020 年 ÷ 住基 2021 年を掛ける。
@@ -24,8 +27,23 @@ WITH area AS (
     GROUP BY key_code
 ),
 
+institution AS (
+    SELECT * FROM {{ ref('stg_small_area_institution') }}
+),
+
+-- 一般世帯の人。施設等の世帯の人の割合を町丁の全階級から同じだけ除く
 cohort AS (
-    SELECT * FROM {{ ref('int_small_area_cohort') }}
+    SELECT c.key_code, c.city_code, c.year, c.sex_code, c.band, c.population * (1 - i.institution_share) AS population
+    FROM {{ ref('int_small_area_cohort') }} AS c
+    INNER JOIN institution AS i ON i.key_code = c.key_code
+),
+
+-- 施設等の世帯の人。2020 年の男女・階級のまま、どの年も同じ人数
+fixed AS (
+    SELECT c.key_code, c.sex_code, c.band, c.population * i.institution_share AS population
+    FROM {{ ref('int_small_area_cohort') }} AS c
+    INNER JOIN institution AS i ON i.key_code = c.key_code
+    WHERE c.year = 2020
 ),
 
 registry AS (
@@ -53,7 +71,7 @@ distribution AS (
         AND hi.key_code = lo.key_code AND hi.sex_code = lo.sex_code AND hi.band = lo.band
 ),
 
--- 2020 年の市区町村の合計
+-- 2020 年の市区町村の一般世帯の人の合計
 base AS (
     SELECT city_code, sex_code, band, SUM(population) AS population
     FROM cohort
@@ -135,6 +153,10 @@ estimated AS (
     FROM distribution AS d
     INNER JOIN target AS t ON t.city_code = d.city_code AND t.year = d.year
         AND t.sex_code = d.sex_code AND t.band = d.band
+    UNION ALL
+    SELECT f.key_code, y.year, f.band, f.population
+    FROM fixed AS f
+    CROSS JOIN years AS y
 )
 
 SELECT
