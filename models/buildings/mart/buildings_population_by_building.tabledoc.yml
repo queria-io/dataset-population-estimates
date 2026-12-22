@@ -12,6 +12,8 @@ description:
 
     最後に、人口を 250m メッシュの人口（国勢調査）にも近づけます。メッシュごとの人口に合わせる倍率を掛けてから町丁・字等の人口に合わせ直す、を 10 回繰り返します（1 回の倍率は 1/4〜4 倍まで）。世帯数は人口と同じ倍率で動かし、町丁・字等の世帯数の合計に合わせ直します。町丁・字等の合計は国勢調査に一致したままで、250m メッシュの合計は国勢調査とほぼ一致します（WAPE 6%）。
 
+    年齢 4 区分（15 歳未満・15〜64 歳・65 歳以上・75 歳以上）の人口は、町丁・字等の男女・5 歳階級別人口（令和2年国勢調査）を建物の区分（building_group）ごとに分けて求めます。区分は、一戸建を建築年で 3 つ（2005 年以降・1981〜2004 年と建築年不明・1980 年以前）、共同住宅を 2 つ（1〜2 階・3 階以上）、それ以外の建物を 1 つにした 6 つです。区分ごとの年齢の構成の目安（全国で 1 つ）から始め、町丁・字等ごとに、男女・年齢別の人口と区分ごとの人口の両方に合うように交互に合わせます（反復比例調整、4 回）。全国の目安を合わせた結果から作り直し、これを 3 回繰り返します。同じ町丁・字等の同じ区分の建物は、年齢の割合が同じになります。町丁・字等で足すと、国勢調査の年齢別人口（年齢不詳を除いた割合で町丁・字等の人口に合わせた値）に一致します。年齢の内訳が無い町丁・字等は市区町村の割合を使います。
+
     推計の限界:
     - 1 棟の値は期待値で、小数になります。実際にその建物に住む人数ではありません
     - 同じ町丁・字等の同じ建て方の一戸建は、どれも同じ世帯数になります。空き家や広さの違いは入りません
@@ -24,6 +26,8 @@ description:
     mesh_code は建物の代表点が入る 4 分の 1 地域メッシュ（250m）で、国勢調査の 250m メッシュの表と結合できます。
 
     精度: 250m メッシュに合わせる前の推計を、国勢調査の 250m メッシュ人口と比べると、PLATEAU が人口の 98% 以上を覆う 315 市区町村で、メッシュの誤差の合計 ÷ 人口（WAPE）の中央値は 15%、相関係数の中央値は 0.95 でした。250m メッシュに合わせる効果は、同じ方法で 500m メッシュに合わせて 250m メッシュで測って確かめました。WAPE の中央値は 15% から 14% に、人口で重みを付けた値は 19.8% から 18.5% に下がり、452 市区町村のうち 360 で良くなりました。250m メッシュより細かい分け方の誤差は、比べる公表値が無いので測れていません。地理院の建物で補うと、PLATEAU が人口の 9 割未満しか覆っていない 48 市区町村の WAPE（人口で重み付け）は 62% から 26% に下がりました。別荘の多い市町村、自衛隊の施設（PLATEAU に建物が無い）のある市町村は誤差が大きくなります。
+
+    年齢の精度: 推計の年齢別人口を 250m メッシュで足して国勢調査の 250m メッシュの年齢別人口と比べると、WAPE は 65 歳以上 18.4%、15 歳未満 20.5%、75 歳以上 25.1% でした。町丁・字等の割合をどの建物にも同じに使った場合（18.8%・20.6%・25.5%）より小さく、建築年の分かる一戸建の多い 176 市区町村では 65 歳以上が 19.8% から 19.1% に下がりました。
   en: |-
     Estimated number of households and population living in each building of PLATEAU (3D city models). Only municipalities that have PLATEAU buildings are included, and only buildings that receive households or population have rows. Buildings missing from PLATEAU (where PLATEAU covers only part of a municipality, or buildings built after the survey) are filled in from the buildings of the GSI optimized vector tiles and treated as buildings of unknown usage. They are ordinary, solid and high-rise buildings of 20 m² or more whose centroid is inside an area and that do not overlap PLATEAU buildings, with storeys assumed from their type (2 for ordinary, 4 for solid, 12 for high-rise).
 
@@ -32,6 +36,8 @@ description:
     Population is allocated by multiplying the households by a weight for persons per household of detached houses and apartments, scaled to the population of the area. The weights are calculated for each prefecture as population ÷ primary households in areas where 90% or more of primary households live in detached houses (or apartments). Summed by area, households match the census total of primary households by type of building and population matches the census population. The population of areas without households (residents of institutions and so on) is allocated to the buildings of the area in proportion to floor area.
 
     Finally, population is also fitted to the census 250 m mesh population: a factor that matches each mesh is applied (limited to 1/4 to 4 times per round) and then the population is scaled back to each area, ten times. Households move by the same factor and are scaled back to the household total of each area. Area totals still match the census, and mesh totals nearly match the census (WAPE 6%).
+
+    Population in four age groups (under 15, 15-64, 65 and over, 75 and over) is obtained by dividing the population by sex and 5-year age group of each area (2020 Population Census) among building groups (building_group). There are six groups: detached houses by year of construction (2005 or later, 1981 to 2004 or unknown, 1980 or earlier), apartments (1-2 storeys, 3 or more storeys), and other buildings. Starting from a national age profile for each group, each area is fitted alternately to its population by sex and age and to the population of each group (iterative proportional fitting, four rounds). The national profiles are then rebuilt from the fitted result, three times. Buildings of the same group in the same area have the same age shares. Summed by area, they match the census population by age (shares excluding unknown age, scaled to the area population). Areas without an age breakdown use the shares of the municipality.
 
     Limits of the estimate:
     - Each value is an expected value and has decimals. It is not the actual number of people living in the building
@@ -45,6 +51,8 @@ description:
     mesh_code is the quarter regional mesh (250 m) that contains the representative point of the building, and can be joined with the census 250 m mesh tables.
 
     Accuracy: before fitting to 250 m meshes, the estimate was compared with the census 250 m mesh population. In the 315 municipalities where PLATEAU covers 98% or more of the population, the median WAPE (sum of mesh errors ÷ population) was 15% and the median correlation 0.95. The effect of fitting to meshes was checked by fitting to 500 m meshes in the same way and measuring at 250 m: the median WAPE fell from 15% to 14%, the population-weighted WAPE from 19.8% to 18.5%, and 360 of 452 municipalities improved. Errors below 250 m cannot be measured because there are no published values to compare with. Filling in GSI buildings lowered the population-weighted WAPE of the 48 municipalities where PLATEAU covers less than 90% of the population from 62% to 26%. Errors are larger in municipalities with many holiday homes, and where defense facilities exist (their buildings are not in PLATEAU).
+
+    Accuracy by age: summing the estimated population by age to 250 m meshes and comparing with the census 250 m mesh population by age, the WAPE was 18.4% for 65 and over, 20.5% for under 15 and 25.1% for 75 and over. This is lower than using the shares of the area for every building (18.8%, 20.6%, 25.5%), and in the 176 municipalities where the year of construction of most detached houses is known, the WAPE for 65 and over fell from 19.8% to 19.1%.
 
 primary_key: [gml_id]
 topics:
@@ -94,6 +102,10 @@ columns:
 - name: floor_area_m2
   title: 延床面積（㎡）
   description: PLATEAU の延べ面積。無いときは外形の面積 × 地上階数（無ければ計測高さ ÷ 3m、どちらも無ければ 1 階）
+- name: building_group
+  title: 年齢の構成を分ける建物の区分
+  description: detached_new（2005 年以降に建った一戸建）、detached_old（1980 年以前に建った一戸建）、detached（それ以外と建築年不明の一戸建）、apartment_1_2（1〜2 階の共同住宅）、apartment_3_over（3 階以上の共同住宅）、other（それ以外の建物）
+  dimension: categorical
 - name: households
   title: 世帯数（推計）
   description: 小数第2位に丸めた値。合計を取るときは households_exact を使う
@@ -106,6 +118,16 @@ columns:
 - name: population_exact
   title: 人口（推計、丸める前）
   description: 町丁・字等で足すと国勢調査の人口に一致する
+- name: population_under_15
+  title: 15歳未満の人口（推計）
+  description: population_exact × 町丁・字等の建物の区分の 15 歳未満の割合
+- name: population_15_64
+  title: 15〜64歳の人口（推計）
+- name: population_65_over
+  title: 65歳以上の人口（推計）
+- name: population_75_over
+  title: 75歳以上の人口（推計）
+  description: population_65_over の内数
 - name: allocation
   title: 世帯の配り方
   description: building_class（同じ建て方の建物）、similar_buildings（同じ建て方と似た建物）、residential（住宅の建物）、unknown_usage（用途不明の建物）、any_building（すべての建物）。複数が重なった建物は先の順で最初のもの
@@ -117,3 +139,9 @@ metrics:
 - name: population
   agg: sum
   expr: population_exact
+- name: population_under_15
+  agg: sum
+  expr: population_under_15
+- name: population_65_over
+  agg: sum
+  expr: population_65_over

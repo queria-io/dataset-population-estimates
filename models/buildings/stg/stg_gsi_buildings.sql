@@ -64,6 +64,7 @@ SELECT
         ELSE 'apartment_11_over'
     END AS storey_class,
     footprint_m2 * storeys AS floor_area_m2,
+    CAST(NULL AS INTEGER) AS year_of_construction,
     'gsi' AS source
 FROM located AS l
 WHERE NOT EXISTS (SELECT 1 FROM plateau AS p WHERE ST_Intersects(p.geometry, l.point))

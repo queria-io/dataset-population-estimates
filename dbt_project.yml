@@ -80,3 +80,5 @@ vars:
   buildings_apartment_min_floor_area_per_household: 20
   buildings_similar_min_unknown_share: 0.2
   buildings_mesh_rake_iterations: 10
+  buildings_age_outer_iterations: 3
+  buildings_age_inner_iterations: 4

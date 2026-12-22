@@ -28,6 +28,7 @@ WITH raw AS (
         latitude,
         longitude,
         source_year,
+        year_of_construction,
         COALESCE(storeys_above_ground, GREATEST(ROUND(measured_height_m / 3), 1)::INTEGER) AS storeys,
         -- 建物の外形の面積。経緯度の面積を m² に直す (建物の大きさなら球面の近似で足りる)。
         -- 建築面積の属性は市区町村によって無いか単位が違うので使わない
@@ -65,6 +66,8 @@ SELECT
         NULLIF(total_floor_area_m2, 0),
         GREATEST(COALESCE(footprint_m2, 0), 0) * GREATEST(COALESCE(storeys, 1), 1)
     ) AS floor_area_m2,
+    -- 建築年。0 や 1800 年より前は不明として扱う
+    CASE WHEN year_of_construction >= 1800 THEN year_of_construction END AS year_of_construction,
     'plateau' AS source
 FROM raw
 QUALIFY ROW_NUMBER() OVER (PARTITION BY gml_id ORDER BY source_year DESC) = 1
