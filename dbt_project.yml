@@ -59,8 +59,6 @@ models:
           +materialized: table
         stg_gsi_located:
           +materialized: table
-        stg_gsi_buildings:
-          +materialized: table
       # 重い処理を段に分けて、1 つのクエリのメモリを減らす
       intermediate:
         +materialized: table

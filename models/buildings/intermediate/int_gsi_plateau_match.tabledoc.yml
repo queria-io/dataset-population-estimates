@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: PLATEAU の建物と重なる地理院の建物と、その PLATEAU の建物
+hidden: true

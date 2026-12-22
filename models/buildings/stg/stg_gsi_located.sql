@@ -1,6 +1,6 @@
 {# 国土地理院最適化ベクトルタイルの建物を、代表点 (外形の重心) が入る町丁・字等に置く。全国。
    無壁舎と 20 m² 未満の建物は除く。境界データの重なりで 2 つの町丁・字等に入るときは、コードの小さいほうにする。
-   PLATEAU との重なりは stg_gsi_buildings で除く。重い空間結合を段に分けるため、hidden のテーブルにする。 #}
+   PLATEAU との重なりは int_gsi_buildings で除く。重い空間結合を段に分けるため、hidden のテーブルにする。 #}
 {% set city_codes = var('buildings_city_codes', []) %}
 
 WITH small_area AS (
