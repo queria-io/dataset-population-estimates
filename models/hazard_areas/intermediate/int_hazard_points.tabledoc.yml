@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 区域と突き合わせる地点（建物の代表点と、建物の推計が無い市区町村の 250m メッシュの 16 点）と人数
+hidden: true
