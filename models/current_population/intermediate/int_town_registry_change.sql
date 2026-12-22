@@ -11,7 +11,7 @@
 
    住基の町丁には国勢調査の町丁・字等のコードが無いので、区市町村ごとに名前で照合する。
    名前は両方を同じ規則で正規化する: 全角の数字と括弧を半角に、空白を除き、括弧書き
-   (「(住居表示未実施地区)」など) と先頭の「大字」を除き、「条」と「丁」(「丁目」を含む) の前の漢数字を算用数字に、
+   (「(住居表示未実施地区)」など) と先頭の「大字」を除き、「条」と「丁目」と名前の末尾の「丁」の前の漢数字を算用数字に、
    「ケ」を「ヶ」にする。同じ区市町村で正規化した名前が同じ住基の行は足す。
    名前が一致しない国勢調査の町丁・字等は、住基の「その名前 + N丁目」の行の和を当てる (国勢調査が
    丁目をまとめて1つの町丁・字等にしている地域)。年ごとに照合するので、町名が変わった町丁は
@@ -145,19 +145,31 @@ jou AS (
     LEFT JOIN kanji AS k ON k.k = REGEXP_EXTRACT(s.s, '([一二三四五六七八九十]+)条', 1)
 ),
 
--- 「北1条西十五丁目」→「北1条西15丁目」、「中百舌鳥町六丁」→「中百舌鳥町6丁」
+-- 「北1条西十五丁目」→「北1条西15丁目」
+chome AS (
+    SELECT
+        s.name,
+        CASE
+            WHEN k.n IS NULL THEN s.s
+            ELSE REGEXP_REPLACE(s.s, '[一二三四五六七八九十]+丁目', k.n || '丁目')
+        END AS s
+    FROM jou AS s
+    LEFT JOIN kanji AS k ON k.k = REGEXP_EXTRACT(s.s, '([一二三四五六七八九十]+)丁目', 1)
+),
+
+-- 名前の末尾の「丁」: 「中百舌鳥町六丁」→「中百舌鳥町6丁」。町名の中の「八丁堀」などは変えない
 normalized AS (
     SELECT
         s.name,
         REPLACE(
             CASE
                 WHEN k.n IS NULL THEN s.s
-                ELSE REGEXP_REPLACE(s.s, '[一二三四五六七八九十]+丁', k.n || '丁')
+                ELSE REGEXP_REPLACE(s.s, '[一二三四五六七八九十]+丁$', k.n || '丁')
             END,
             'ケ', 'ヶ'
         ) AS name_norm
-    FROM jou AS s
-    LEFT JOIN kanji AS k ON k.k = REGEXP_EXTRACT(s.s, '([一二三四五六七八九十]+)丁', 1)
+    FROM chome AS s
+    LEFT JOIN kanji AS k ON k.k = REGEXP_EXTRACT(s.s, '([一二三四五六七八九十]+)丁$', 1)
 ),
 
 registry_norm AS (
