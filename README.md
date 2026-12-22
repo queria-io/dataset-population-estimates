@@ -4,7 +4,7 @@
 （1km メッシュ・町丁目）の昼間人口や年収階級別の世帯数・消費支出などを、市区町村の公表値を按分して作ります。
 
 推計値であり、統計を作った国の機関が公表した数字ではありません。人口と世帯数の表は、市区町村ごとに合計すると
-公表値に一致するように作り、dbt のテストで確かめています。
+公表値に一致するように作り、dbt のテストで確かめています。各年1月1日の人口は、市区町村ごとに合計すると、国勢調査の 2020 年の一般世帯の人に住民基本台帳の増減の割合を掛け、施設等の世帯の人を足した値に一致します。
 
 ## 表
 
@@ -14,6 +14,7 @@
 - `household_spending.expenditure_by_small_area`: 町丁・字等別の1か月間の消費支出（合計と10大費目）
 - `future_population.population_by_small_area`: 町丁・字等別の男女・年齢別の将来推計人口（2025〜2050年）
 - `buildings.population_by_building`: PLATEAU の建物 1 棟ごとの世帯数と人口
+- `current_population.population_by_small_area`: 町丁・字等別の各年1月1日の人口（2021年から住民基本台帳の最新の年まで）。東京都と札幌市・横浜市・川崎市・名古屋市・神戸市・福岡市は町丁別の住民基本台帳（pref_tokyo・sapporo・kanagawa_yokohama・kanagawa_kawasaki・nagoya・kobe・fukuoka）の増減を使う
 
 手法と限界は各表の `.tabledoc.yml` と SQL の冒頭に書いています。
 
