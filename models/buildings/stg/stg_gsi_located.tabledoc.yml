@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 町丁・字等に置いた地理院の建物 (PLATEAU と重なるものも含む)
+hidden: true

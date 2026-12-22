@@ -13,7 +13,7 @@
 - `household_income.households_by_small_area`: 町丁・字等別・世帯の年間収入階級別の世帯数
 - `household_spending.expenditure_by_small_area`: 町丁・字等別の1か月間の消費支出（合計と10大費目）
 - `future_population.population_by_small_area`: 町丁・字等別の男女・年齢別の将来推計人口（2025〜2050年）
-- `buildings.population_by_building`: PLATEAU の建物 1 棟ごとの世帯数と人口（PLATEAU に無い建物は地理院の建物で補う）。年齢 4 区分の人口、1 人世帯と 65 歳以上のいる世帯の数つき
+- `buildings.population_by_building`: 全国の建物 1 棟ごとの世帯数と人口（PLATEAU の建物と、PLATEAU に無い所は地理院の建物）。年齢 4 区分の人口、1 人世帯と 65 歳以上のいる世帯の数つき
 - `buildings.population_share_by_age`: 町丁・字等 × 建物の区分ごとの男女・年齢 5 歳階級の人口の割合
 - `buildings.household_share_by_type`: 町丁・字等 × 建物の区分ごとの世帯の型（世帯人員・家族類型・高齢者や子どものいる世帯）の割合
 - `hazard_areas.population_by_small_area`・`population_by_mesh_250m`・`population_by_city`: 洪水・津波・高潮・土砂災害などの想定区域（国土数値情報）に住む人口・世帯数・年齢 3 区分の人口。建物ごとの推計の建物の位置で数え、建物の推計が無い市区町村は 250m メッシュの人口を面積の割合で按分する
