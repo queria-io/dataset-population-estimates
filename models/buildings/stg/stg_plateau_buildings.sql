@@ -7,10 +7,28 @@
      unknown   用途が不明か無い建物
      other     住宅でない用途の建物
 
-   floor_area_m2 は延べ面積があればその値、無ければ建築面積 × 地上階数 (階数が無ければ 1 階)。
+   storeys は地上階数。無ければ計測高さ ÷ 3 m を丸めた値 (1 階以上)。
+   floor_area_m2 は延べ面積があればその値、無ければ建築面積 × storeys (階数が分からなければ 1 階)。
+   建築面積が無ければ外形の面積を使う。
 
    buildings_city_codes に市区町村コード (5 桁) を並べると、その市区町村だけを読む (試すとき用)。 #}
 {% set city_codes = var('buildings_city_codes', []) %}
+
+WITH source AS (
+    SELECT
+        *,
+        COALESCE(storeys_above_ground, GREATEST(ROUND(measured_height_m / 3), 1)::INTEGER) AS storeys,
+        COALESCE(
+            NULLIF(footprint_area_m2, 0),
+            -- 経緯度の面積を m² に直す (建物の大きさなら球面の近似で足りる)
+            ST_Area(geometry) * 111320 * 110574 * COS(RADIANS(latitude))
+        ) AS footprint_m2
+    FROM plateau.buildings.buildings
+    WHERE small_area_code IS NOT NULL
+{% if city_codes | length > 0 %}
+      AND city_code IN ({% for c in city_codes %}'{{ c }}'{% if not loop.last %}, {% endif %}{% endfor %})
+{% endif %}
+)
 
 SELECT
     gml_id,
@@ -25,9 +43,9 @@ SELECT
         WHEN usage_code IN ('411', '413', '415') THEN 'detached'
         WHEN usage_code IN ('412', '414') THEN
             CASE
-                WHEN COALESCE(storeys_above_ground, 1) <= 2 THEN 'apartment_1_2'
-                WHEN storeys_above_ground <= 5 THEN 'apartment_3_5'
-                WHEN storeys_above_ground <= 10 THEN 'apartment_6_10'
+                WHEN COALESCE(storeys, 1) <= 2 THEN 'apartment_1_2'
+                WHEN storeys <= 5 THEN 'apartment_3_5'
+                WHEN storeys <= 10 THEN 'apartment_6_10'
                 ELSE 'apartment_11_over'
             END
         WHEN usage_code IS NULL OR usage_code = '461' THEN 'unknown'
@@ -35,11 +53,7 @@ SELECT
     END AS building_class,
     COALESCE(
         NULLIF(total_floor_area_m2, 0),
-        GREATEST(footprint_area_m2, 0) * GREATEST(COALESCE(storeys_above_ground, 1), 1)
+        GREATEST(COALESCE(footprint_m2, 0), 0) * GREATEST(COALESCE(storeys, 1), 1)
     ) AS floor_area_m2
-FROM plateau.buildings.buildings
-WHERE small_area_code IS NOT NULL
-{% if city_codes | length > 0 %}
-  AND city_code IN ({% for c in city_codes %}'{{ c }}'{% if not loop.last %}, {% endif %}{% endfor %})
-{% endif %}
+FROM source
 QUALIFY ROW_NUMBER() OVER (PARTITION BY gml_id ORDER BY source_year DESC) = 1

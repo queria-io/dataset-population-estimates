@@ -59,3 +59,5 @@ vars:
   # 主世帯がこの数以上の町丁・字等だけを使い、都道府県の中にこの数の町丁・字等が無ければ全国の値を使う
   buildings_pure_area_min_households: 50
   buildings_pure_area_min_areas: 30
+  buildings_detached_min_buildings_per_household: 0.8
+  buildings_apartment_min_floor_area_per_household: 20
