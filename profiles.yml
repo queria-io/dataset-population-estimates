@@ -52,6 +52,10 @@ population_estimates:
           alias: plateau
           is_ducklake: true
           read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/gsi/metadata.db"
+          alias: gsi
+          is_ducklake: true
+          read_only: true
         - path: "ducklake:https://data.queria.io/datasets/queria/pref_tokyo/metadata.db"
           alias: pref_tokyo
           is_ducklake: true

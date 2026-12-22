@@ -13,15 +13,15 @@
 - `household_income.households_by_small_area`: 町丁・字等別・世帯の年間収入階級別の世帯数
 - `household_spending.expenditure_by_small_area`: 町丁・字等別の1か月間の消費支出（合計と10大費目）
 - `future_population.population_by_small_area`: 町丁・字等別の男女・年齢別の将来推計人口（2025〜2050年）
-- `buildings.population_by_building`: PLATEAU の建物 1 棟ごとの世帯数と人口
+- `buildings.population_by_building`: PLATEAU の建物 1 棟ごとの世帯数と人口（PLATEAU に無い建物は地理院の建物で補う）
 - `current_population.population_by_small_area`: 町丁・字等別の各年1月1日の人口（2021年から住民基本台帳の最新の年まで）。東京都と札幌市・仙台市・さいたま市・千葉市・横浜市・川崎市・名古屋市・堺市・神戸市・広島市・北九州市・福岡市は町丁別の住民基本台帳（pref_tokyo・sapporo・sendai・saitama・chiba・kanagawa_yokohama・kanagawa_kawasaki・nagoya・sakai・kobe・hiroshima・kitakyushu・fukuoka）の増減を使う
 
 手法と限界は各表の `.tabledoc.yml` と SQL の冒頭に書いています。
 
 ## 作り方
 
-元の数字は Queria の [e_stat](https://github.com/queria-io/dataset-e-stat)・[ipss](https://github.com/queria-io/dataset-ipss)・[plateau](https://github.com/queria-io/dataset-plateau) データセットを
-`profiles.yml` で読み取り専用で ATTACH して、`stg` のモデルで読みます。公表値と建物の取得は e_stat・ipss・plateau が行うので、ここでは取得しません。
+元の数字は Queria の [e_stat](https://github.com/queria-io/dataset-e-stat)・[ipss](https://github.com/queria-io/dataset-ipss)・[plateau](https://github.com/queria-io/dataset-plateau)・[gsi](https://github.com/queria-io/dataset-gsi) データセットを
+`profiles.yml` で読み取り専用で ATTACH して、`stg` のモデルで読みます。公表値と建物の取得は e_stat・ipss・plateau・gsi が行うので、ここでは取得しません。
 
 ```bash
 uv sync

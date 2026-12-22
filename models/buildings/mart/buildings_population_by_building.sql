@@ -1,4 +1,5 @@
 {# 建物 1 棟ごとの世帯数と人口の推計。PLATEAU の建物がある市区町村だけ。
+   建物は PLATEAU と、PLATEAU に無い地理院の建物 (stg_gsi_buildings、用途不明として扱う)。
 
    1. 世帯数: 町丁・字等の住宅の建て方別の主世帯数 (国勢調査) を、同じ町丁・字等の同じ建て方の建物に配る。
       一戸建 (detached) は 1 棟に同じ数ずつ、共同住宅は延床面積の比で配る。
@@ -19,6 +20,8 @@
 
 WITH building AS (
     SELECT * FROM {{ ref('stg_plateau_buildings') }}
+    UNION ALL BY NAME
+    SELECT * FROM {{ ref('stg_gsi_buildings') }}
 ),
 
 covered_city AS (
@@ -294,6 +297,7 @@ SELECT
     latitude,
     longitude,
     usage,
+    source,
     building_class,
     storeys_above_ground,
     floor_area_m2,

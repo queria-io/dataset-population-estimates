@@ -14,7 +14,7 @@
    buildings_city_codes に市区町村コード (5 桁) を並べると、その市区町村だけを読む (試すとき用)。 #}
 {% set city_codes = var('buildings_city_codes', []) %}
 
-WITH source AS (
+WITH raw AS (
     SELECT
         *,
         COALESCE(storeys_above_ground, GREATEST(ROUND(measured_height_m / 3), 1)::INTEGER) AS storeys,
@@ -53,6 +53,7 @@ SELECT
     COALESCE(
         NULLIF(total_floor_area_m2, 0),
         GREATEST(COALESCE(footprint_m2, 0), 0) * GREATEST(COALESCE(storeys, 1), 1)
-    ) AS floor_area_m2
-FROM source
+    ) AS floor_area_m2,
+    'plateau' AS source
+FROM raw
 QUALIFY ROW_NUMBER() OVER (PARTITION BY gml_id ORDER BY source_year DESC) = 1
