@@ -1,0 +1,115 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 建物別 世帯数・人口（推計）
+  en: Estimated households and population by building
+description:
+  ja: |-
+    PLATEAU（3D 都市モデル）の建物 1 棟ごとに、そこに住む世帯数と人口を推計したテーブルです。PLATEAU の建物がある市区町村だけを収録し、世帯か人口が配られた建物だけが行になります。
+
+    町丁・字等（国勢調査の小地域）の住宅の建て方別の主世帯数（令和2年国勢調査）を、同じ町丁・字等の同じ建て方の建物に配ります。一戸建（PLATEAU の用途が住宅・店舗等併用住宅・作業所併用住宅の建物）には 1 棟に同じ数ずつ、共同住宅（共同住宅・店舗等併用共同住宅）には地上階数の区分（1〜2 階・3〜5 階・6〜10 階・11 階以上）ごとに延床面積の比で配ります。同じ建て方の建物が世帯に比べて少ないとき（一戸建は棟数が世帯数の 8 割未満、共同住宅は延床面積が 1 世帯 20㎡ 未満。用途の調べが一部の建物だけの市区町村や、共同住宅が住宅として登録された市区町村で起きる）は、似た建物も加えて延床面積の比で配ります。似た建物は、共同住宅なら階数の区分が合う 3 階以上の住宅、どの建て方でも用途が不明の建物（町丁・字等の建物の 2 割以上が用途不明のときだけ）です。町丁・字等にその建て方の建物が無いときは、住宅の建物（建て方を問わない）、用途が不明の建物、すべての建物の順で、最初に見つかった建物に延床面積の比で配ります。
+
+    人口は、配った世帯数に一戸建と共同住宅の 1 世帯あたり人員の重みを掛け、町丁・字等の人口に合わせて配ります。重みは都道府県ごとに、主世帯の 9 割以上が一戸建（または共同住宅）の町丁・字等の人口 ÷ 主世帯数で求めます。町丁・字等で足すと、世帯数は国勢調査の建て方別の主世帯数の合計に、人口は国勢調査の人口に一致します。世帯の無い町丁・字等の人口（施設の入所者など）は、その町丁・字等の建物に延床面積の比で配ります。
+
+    最後に、人口を 250m メッシュの人口（国勢調査）にも近づけます。メッシュごとの人口に合わせる倍率を掛けてから町丁・字等の人口に合わせ直す、を 10 回繰り返します（1 回の倍率は 1/4〜4 倍まで）。世帯数は人口と同じ倍率で動かし、町丁・字等の世帯数の合計に合わせ直します。町丁・字等の合計は国勢調査に一致したままで、250m メッシュの合計は国勢調査とほぼ一致します（WAPE 6%）。
+
+    推計の限界:
+    - 1 棟の値は期待値で、小数になります。実際にその建物に住む人数ではありません
+    - 同じ町丁・字等の同じ建て方の一戸建は、どれも同じ世帯数になります。空き家や広さの違いは入りません
+    - 延床面積は、延べ面積が無い市区町村では外形の面積 × 地上階数で代わりにしています。地上階数が無ければ計測高さ ÷ 3m を使います
+    - PLATEAU が市区町村の一部しか覆っていないときは、覆っていない所に住む人も同じ町丁・字等の覆われた建物に入ります
+    - 世帯数と人口は 2020 年、建物は PLATEAU の各市区町村の調査年（2016〜2025 年）で、年がずれます。2020 年より後に建った建物には配られないことがあり、取り壊された建物に配られることがあります
+    - 国勢調査で秘匿された町丁・字等は値が 0 で、その世帯と人口は合算先の町丁・字等の建物に入ります
+    - 寮・社宅・病院・施設に住む人は、建物の用途によっては住宅でない建物に配られず、同じ町丁・字等の住宅に入ります
+
+    mesh_code は建物の代表点が入る 4 分の 1 地域メッシュ（250m）で、国勢調査の 250m メッシュの表と結合できます。
+
+    精度: 250m メッシュに合わせる前の推計を、国勢調査の 250m メッシュ人口と比べると、PLATEAU が人口の 98% 以上を覆う 315 市区町村で、メッシュの誤差の合計 ÷ 人口（WAPE）の中央値は 15%、相関係数の中央値は 0.95 でした。250m メッシュに合わせる効果は、同じ方法で 500m メッシュに合わせて 250m メッシュで測って確かめました。WAPE の中央値は 15% から 14% に、人口で重みを付けた値は 19.8% から 18.5% に下がり、452 市区町村のうち 360 で良くなりました。250m メッシュより細かい分け方の誤差は、比べる公表値が無いので測れていません。別荘の多い市町村、自衛隊の施設（PLATEAU に建物が無い）のある市町村は誤差が大きくなります。
+  en: |-
+    Estimated number of households and population living in each building of PLATEAU (3D city models). Only municipalities that have PLATEAU buildings are included, and only buildings that receive households or population have rows.
+
+    The number of primary households by type of building in each town and block area (small area of the 2020 Population Census) is allocated to the buildings of the same type in the same area. Detached houses (PLATEAU usage: housing, housing with shop, housing with workshop) receive an equal number per building, and apartment buildings (apartment, apartment with shop) receive households in proportion to floor area within each storey class (1-2, 3-5, 6-10, 11 or more storeys above ground). When the buildings of that type are few compared with the households (fewer detached houses than 80% of the households, or less than 20 m² of apartment floor area per household; this happens where usage was surveyed for only some buildings, or apartments are registered as houses), similar buildings are added and households are allocated in proportion to floor area. Similar buildings are houses of 3 or more storeys in the same storey class for apartments, and buildings of unknown usage for any type when 20% or more of the buildings in the area have unknown usage. When an area has no building of that type, the households go to the first of these that exists in the area, in proportion to floor area: residential buildings of any type, buildings of unknown usage, all buildings.
+
+    Population is allocated by multiplying the households by a weight for persons per household of detached houses and apartments, scaled to the population of the area. The weights are calculated for each prefecture as population ÷ primary households in areas where 90% or more of primary households live in detached houses (or apartments). Summed by area, households match the census total of primary households by type of building and population matches the census population. The population of areas without households (residents of institutions and so on) is allocated to the buildings of the area in proportion to floor area.
+
+    Finally, population is also fitted to the census 250 m mesh population: a factor that matches each mesh is applied (limited to 1/4 to 4 times per round) and then the population is scaled back to each area, ten times. Households move by the same factor and are scaled back to the household total of each area. Area totals still match the census, and mesh totals nearly match the census (WAPE 6%).
+
+    Limits of the estimate:
+    - Each value is an expected value and has decimals. It is not the actual number of people living in the building
+    - Detached houses of the same area all get the same number of households. Vacancy and size differences are not reflected
+    - Where floor area is not available, footprint area × storeys above ground is used instead, with measured height ÷ 3 m when storeys are missing
+    - Where PLATEAU covers only part of a municipality, people living outside the covered part go to the covered buildings of the same area
+    - Households and population are from 2020, and buildings are from the survey year of each municipality in PLATEAU (2016 to 2025). Buildings built after 2020 may get nothing, and demolished buildings may get people
+    - Suppressed areas in the census have 0, and their households and population go to the buildings of the area they were merged into
+    - People living in dormitories, company housing, hospitals and institutions go to residential buildings of the same area when their building is not classified as residential
+
+    mesh_code is the quarter regional mesh (250 m) that contains the representative point of the building, and can be joined with the census 250 m mesh tables.
+
+    Accuracy: before fitting to 250 m meshes, the estimate was compared with the census 250 m mesh population. In the 315 municipalities where PLATEAU covers 98% or more of the population, the median WAPE (sum of mesh errors ÷ population) was 15% and the median correlation 0.95. The effect of fitting to meshes was checked by fitting to 500 m meshes in the same way and measuring at 250 m: the median WAPE fell from 15% to 14%, the population-weighted WAPE from 19.8% to 18.5%, and 360 of 452 municipalities improved. Errors below 250 m cannot be measured because there are no published values to compare with. Errors are larger in municipalities with many holiday homes, and where defense facilities exist (their buildings are not in PLATEAU).
+
+primary_key: [gml_id]
+topics:
+- 建物
+- 人口
+- 世帯
+- PLATEAU
+- 町丁目
+- 250m メッシュ
+- 推計
+- 防災
+columns:
+- name: gml_id
+  title: 建物の gml:id
+  description: PLATEAU の gml_id。plateau の buildings.buildings と結合する
+- name: building_id
+  title: PLATEAU の建物 ID
+- name: city_code
+  title: 市区町村コード（5桁）
+  entity: city
+- name: key_code
+  title: 小地域コード
+  description: 建物の代表点が入る町丁・字等。e_stat の boundary.small_area_boundaries の key_code と同じ
+  entity: small_area
+- name: mesh_code
+  title: 250m メッシュコード
+  description: 建物の代表点が入る 4 分の 1 地域メッシュ（10 桁）
+  entity: mesh
+- name: latitude
+  title: 緯度
+  description: 建物の外形の上の代表点
+- name: longitude
+  title: 経度
+- name: usage
+  title: 用途
+  description: PLATEAU の用途
+- name: building_class
+  title: 建て方の区分
+  description: detached（一戸建）、apartment_1_2・apartment_3_5・apartment_6_10・apartment_11_over（共同住宅の地上階数）、unknown（用途不明）、other（住宅でない用途）
+  dimension: categorical
+- name: storeys_above_ground
+  title: 地上階数
+- name: floor_area_m2
+  title: 延床面積（㎡）
+  description: PLATEAU の延べ面積。無いときは外形の面積 × 地上階数（無ければ計測高さ ÷ 3m、どちらも無ければ 1 階）
+- name: households
+  title: 世帯数（推計）
+  description: 小数第2位に丸めた値。合計を取るときは households_exact を使う
+- name: population
+  title: 人口（推計）
+  description: 小数第2位に丸めた値。合計を取るときは population_exact を使う
+- name: households_exact
+  title: 世帯数（推計、丸める前）
+  description: 町丁・字等で足すと国勢調査の住宅の建て方別の主世帯数の合計に一致する
+- name: population_exact
+  title: 人口（推計、丸める前）
+  description: 町丁・字等で足すと国勢調査の人口に一致する
+- name: allocation
+  title: 世帯の配り方
+  description: building_class（同じ建て方の建物）、similar_buildings（同じ建て方と似た建物）、residential（住宅の建物）、unknown_usage（用途不明の建物）、any_building（すべての建物）。複数が重なった建物は先の順で最初のもの
+  dimension: categorical
+metrics:
+- name: households
+  agg: sum
+  expr: households_exact
+- name: population
+  agg: sum
+  expr: population_exact
