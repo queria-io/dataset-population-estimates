@@ -54,6 +54,14 @@ models:
     buildings:
       stg:
         +materialized: ephemeral
+        # PLATEAU と地理院の建物を読む重い処理は、別々のクエリで作って hidden のテーブルに残す
+        stg_plateau_buildings:
+          +materialized: table
+        stg_gsi_buildings:
+          +materialized: table
+      # 重い処理を段に分けて、1 つのクエリのメモリを減らす
+      intermediate:
+        +materialized: table
       mart:
         +materialized: table
 

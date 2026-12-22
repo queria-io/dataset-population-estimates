@@ -15,8 +15,19 @@
 {% set city_codes = var('buildings_city_codes', []) %}
 
 WITH raw AS (
+    -- 形 (geometry) は面積だけ求めて持ち回らない (メモリを減らす)
     SELECT
-        *,
+        gml_id,
+        building_id,
+        city_code,
+        small_area_code,
+        usage,
+        usage_code,
+        storeys_above_ground,
+        total_floor_area_m2,
+        latitude,
+        longitude,
+        source_year,
         COALESCE(storeys_above_ground, GREATEST(ROUND(measured_height_m / 3), 1)::INTEGER) AS storeys,
         -- 建物の外形の面積。経緯度の面積を m² に直す (建物の大きさなら球面の近似で足りる)。
         -- 建築面積の属性は市区町村によって無いか単位が違うので使わない
