@@ -58,6 +58,9 @@ sources:
   - id: fukuoka-town
     title: 月末の男女別人口及び世帯数（福岡市、BODIK）
     url: https://data.bodik.jp/dataset/401307_tourokujinkoukousyoutyou3
+  - id: fukuoka-town-age
+    title: 町丁別・5歳階級別人口（自治体標準）（福岡市、BODIK）
+    url: https://data.bodik.jp/dataset/401307_ftoshiken_jinkou
 
 contributors:
   - id: stat
