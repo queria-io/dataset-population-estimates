@@ -37,6 +37,7 @@ licenses:
   - JP-GOV-STD-2.0
   - JP-PDL-1.0
   - CC-BY-4.0
+  - JP-GSI-PDL-1.0
 
 sources:
   - id: e-stat
