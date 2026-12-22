@@ -20,7 +20,7 @@ complete AS (
 base AS (
     SELECT c.city_code, c.sex_code, c.band, SUM(c.population * (1 - i.institution_share)) AS population
     FROM {{ ref('int_small_area_cohort') }} AS c
-    INNER JOIN {{ ref('stg_small_area_institution') }} AS i ON i.key_code = c.key_code
+    INNER JOIN {{ ref('int_small_area_institution') }} AS i ON i.key_code = c.key_code
     WHERE c.year = 2020
     GROUP BY ALL
 ),
@@ -28,7 +28,7 @@ base AS (
 fixed AS (
     SELECT c.city_code, SUM(c.population * i.institution_share) AS population
     FROM {{ ref('int_small_area_cohort') }} AS c
-    INNER JOIN {{ ref('stg_small_area_institution') }} AS i ON i.key_code = c.key_code
+    INNER JOIN {{ ref('int_small_area_institution') }} AS i ON i.key_code = c.key_code
     WHERE c.year = 2020
     GROUP BY ALL
 ),
