@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 想定区域と突き合わせる建物の代表点と升目の番号
+hidden: true
