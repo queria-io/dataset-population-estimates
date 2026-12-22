@@ -13,8 +13,9 @@
 - `household_income.households_by_small_area`: 町丁・字等別・世帯の年間収入階級別の世帯数
 - `household_spending.expenditure_by_small_area`: 町丁・字等別の1か月間の消費支出（合計と10大費目）
 - `future_population.population_by_small_area`: 町丁・字等別の男女・年齢別の将来推計人口（2025〜2050年）
-- `buildings.population_by_building`: PLATEAU の建物 1 棟ごとの世帯数と人口（PLATEAU に無い建物は地理院の建物で補う）。年齢 4 区分の人口つき
+- `buildings.population_by_building`: PLATEAU の建物 1 棟ごとの世帯数と人口（PLATEAU に無い建物は地理院の建物で補う）。年齢 4 区分の人口、1 人世帯と 65 歳以上のいる世帯の数つき
 - `buildings.population_share_by_age`: 町丁・字等 × 建物の区分ごとの男女・年齢 5 歳階級の人口の割合
+- `buildings.household_share_by_type`: 町丁・字等 × 建物の区分ごとの世帯の型（世帯人員・家族類型・高齢者や子どものいる世帯）の割合
 - `current_population.population_by_small_area`: 町丁・字等別の各年1月1日の人口（2021年から住民基本台帳の最新の年まで）。東京都と札幌市・仙台市・さいたま市・千葉市・横浜市・川崎市・名古屋市・堺市・神戸市・広島市・北九州市・福岡市は町丁別の住民基本台帳（pref_tokyo・sapporo・sendai・saitama・chiba・kanagawa_yokohama・kanagawa_kawasaki・nagoya・sakai・kobe・hiroshima・kitakyushu・fukuoka）の増減を使う
 
 手法と限界は各表の `.tabledoc.yml` と SQL の冒頭に書いています。

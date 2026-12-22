@@ -23,3 +23,12 @@ models:
       - name: share
         data_tests:
           - not_null
+  - name: buildings_household_share_by_type
+    access: public
+    columns:
+      - name: key_code
+        data_tests:
+          - not_null
+      - name: share
+        data_tests:
+          - not_null
