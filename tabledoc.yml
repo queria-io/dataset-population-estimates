@@ -70,6 +70,9 @@ sources:
     title: 【さいたま市】町名別人口表（時系列結果）（埼玉県オープンデータポータルサイト）
     url: https://opendata.pref.saitama.lg.jp/datasets/978
   - id: chiba-town
+    title: 年齢別・町丁別・小学校区別人口（千葉市）
+    url: https://www.city.chiba.jp/sogoseisaku/sogoseisaku/kikaku/tokei/jinkou-jyuki.html
+  - id: chiba-town-past
     title: 過去の町丁別人口及び世帯数（千葉市）
     url: https://www.city.chiba.jp/sogoseisaku/sogoseisaku/kikaku/tokei/tyo-setai-jyuki_past.html
   - id: kobe-town
