@@ -79,7 +79,8 @@ candidate AS (
         b.gml_id,
         CASE
             WHEN t.allocation = 'building_class' AND t.building_class = 'detached' THEN 1.0
-            ELSE COALESCE(b.floor_area_m2, 0)
+            -- 地理院の建物は住宅らしさを掛ける (PLATEAU の建物は 1)
+            ELSE COALESCE(b.floor_area_m2, 0) * b.residential_weight
         END AS weight
     FROM census_tier AS t
     INNER JOIN building AS b

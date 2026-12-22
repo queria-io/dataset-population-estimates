@@ -1,3 +1,3 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 地点 × 区域の種類ごとの、地点が入る区域の最も大きい区分の順位
+description: 建物 × 区域の種類ごとの、建物の代表点が入る区域の最も大きい区分の順位
 hidden: true
