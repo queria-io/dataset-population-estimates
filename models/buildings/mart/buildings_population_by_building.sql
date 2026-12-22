@@ -3,7 +3,8 @@
    1. 世帯数: 町丁・字等の住宅の建て方別の主世帯数 (国勢調査) を、同じ町丁・字等の同じ建て方の建物に配る。
       一戸建 (detached) は 1 棟に同じ数ずつ、共同住宅は延床面積の比で配る。
       同じ建て方の建物が世帯に比べて少ないとき (一戸建は世帯数の 8 割に満たない棟数、共同住宅は 1 世帯 20 m² に
-      満たない延床面積) は、用途が不明の建物も加えて延床面積の比で配る。
+      満たない延床面積) は、似た建物も加えて延床面積の比で配る。似た建物は、共同住宅なら階数の区分が合う
+      3 階以上の住宅、どの建て方でも用途不明の建物 (町丁・字等の建物の 2 割以上が用途不明のときだけ)。
       町丁・字等にその建て方の建物が無いときは、次の順で最初に見つかった建物に延床面積の比で配る。
         住宅の建物 (建て方を問わない) → 用途が不明の建物 → すべての建物
    2. 人口: 世帯数に、一戸建と共同住宅の 1 世帯あたり人員の重みを掛け、町丁・字等の人口に合わせて配る。
@@ -11,7 +12,7 @@
       町丁・字等の合計は国勢調査の人口に一致する。
       世帯の無い町丁・字等の人口 (施設の入所者など) は、その町丁・字等の建物に延床面積の比で配る。
 
-   allocation は配り方: building_class (同じ建て方)、building_class_and_unknown (同じ建て方と用途不明)、
+   allocation は配り方: building_class (同じ建て方)、similar_buildings (同じ建て方と似た建物)、
    residential (住宅の建物)、unknown_usage (用途不明)、any_building (すべての建物)。1 棟に複数の配り方が重なったときは、先の順で最初のものを出す。 #}
 
 WITH building AS (
@@ -41,7 +42,8 @@ area_pool AS (
     SELECT
         key_code,
         BOOL_OR(building_class NOT IN ('unknown', 'other')) AS has_residential,
-        BOOL_OR(building_class = 'unknown') AS has_unknown
+        BOOL_OR(building_class = 'unknown') AS has_unknown,
+        AVG(CASE WHEN building_class = 'unknown' THEN 1.0 ELSE 0.0 END) AS unknown_share
     FROM building
     GROUP BY key_code
 ),
@@ -54,7 +56,7 @@ class_stock AS (
 ),
 
 -- 世帯を配る先の段を、町丁・字等 × 建て方ごとに決める。
--- 同じ建て方の建物が世帯に比べて少ないとき (用途の調べが一部だけの市区町村) は、用途不明の建物も加える
+-- 同じ建て方の建物が世帯に比べて少ないとき (用途の調べが一部だけ・用途の付け違い) は、似た建物も加える (similar_buildings)
 census_tier AS (
     SELECT
         c.key_code,
@@ -67,14 +69,14 @@ census_tier AS (
                     WHEN p.has_unknown THEN 'unknown_usage'
                     ELSE 'any_building'
                 END
-            WHEN NOT p.has_unknown
-                OR (c.building_class = 'detached'
+            WHEN (c.building_class = 'detached'
                     AND k.buildings >= {{ var('buildings_detached_min_buildings_per_household') }} * c.households)
                 OR (c.building_class <> 'detached'
                     AND k.floor_area_m2 >= {{ var('buildings_apartment_min_floor_area_per_household') }} * c.households)
                 THEN 'building_class'
-            ELSE 'building_class_and_unknown'
-        END AS allocation
+            ELSE 'similar_buildings'
+        END AS allocation,
+        p.unknown_share
     FROM census AS c
     INNER JOIN area_pool AS p ON c.key_code = p.key_code
     LEFT JOIN class_stock AS k ON c.key_code = k.key_code AND c.building_class = k.building_class
@@ -96,7 +98,15 @@ candidate AS (
         ON b.key_code = t.key_code
        AND (
             (t.allocation = 'building_class' AND b.building_class = t.building_class)
-            OR (t.allocation = 'building_class_and_unknown' AND b.building_class IN (t.building_class, 'unknown'))
+            OR (t.allocation = 'similar_buildings' AND (
+                b.building_class = t.building_class
+                -- 階数が共同住宅の区分に合う住宅 (3 階以上)
+                OR (t.building_class IN ('apartment_3_5', 'apartment_6_10', 'apartment_11_over')
+                    AND b.building_class = 'detached' AND b.storey_class = t.building_class)
+                -- 用途不明の建物が多い町丁・字等の用途不明の建物
+                OR (b.building_class = 'unknown'
+                    AND t.unknown_share >= {{ var('buildings_similar_min_unknown_share') }})
+            ))
             OR (t.allocation = 'residential' AND b.building_class NOT IN ('unknown', 'other'))
             OR (t.allocation = 'unknown_usage' AND b.building_class = 'unknown')
             OR t.allocation = 'any_building'
@@ -198,7 +208,7 @@ per_building AS (
         SUM(households) AS households,
         SUM(population) AS population,
         ARG_MIN(allocation, CASE allocation
-            WHEN 'building_class' THEN 1 WHEN 'building_class_and_unknown' THEN 2
+            WHEN 'building_class' THEN 1 WHEN 'similar_buildings' THEN 2
             WHEN 'residential' THEN 3 WHEN 'unknown_usage' THEN 4 ELSE 5 END
         ) AS allocation
     FROM (
