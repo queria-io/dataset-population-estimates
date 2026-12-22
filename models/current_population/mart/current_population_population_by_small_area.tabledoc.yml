@@ -6,7 +6,7 @@ description:
   ja: |-
     町丁・字等ごとの、2021 年から住民基本台帳の最新の年までの各年1月1日の人口と年齢区分別の人口の推計です。1 行が 1 つの町丁・字等と 1 つの年です。
 
-    令和2年国勢調査の町丁・字等の人口を起点に、住民基本台帳の市区町村の増減を配ります。町丁別の住民基本台帳がある地域（東京都と札幌市・横浜市・川崎市・名古屋市・神戸市・福岡市）は、町丁・字等の人口を町丁の住民基本台帳の増減で決めます。どちらで決めたかは estimation_method の列にあります。
+    令和2年国勢調査の町丁・字等の人口を起点に、住民基本台帳の市区町村の増減を配ります。町丁別の住民基本台帳がある地域（東京都と札幌市・仙台市・さいたま市・千葉市・横浜市・川崎市・名古屋市・堺市・神戸市・広島市・北九州市・福岡市）は、町丁・字等の人口を町丁の住民基本台帳の増減で決めます。どちらで決めたかは estimation_method の列にあります。
 
     0. 町丁の人口を、施設等の世帯（寮・病院・社会施設など）の人と一般世帯の人に分けます。施設等の世帯の人は、国勢調査の人口から一般世帯人員（e_stat.census.households_by_size_and_small_area）を引いて求めます。施設の入居者は入れ替わるので、施設等の世帯の人は 2020 年の男女・年齢のまま、どの年も同じ人数にします。1〜3 は一般世帯の人だけに当てます
     1. 町丁の中の分布: 町丁・字等の 2020 年の男女・5 歳階級別の人口を、同じ市区町村の同じ生まれ年の人と同じ率で進めます（future_population.population_by_small_area と同じ計算）。2020 年 10 月 1 日からの経過に応じて、5 年ごとの値の間を線形に内分します
@@ -20,32 +20,38 @@ description:
 
     | 方法 | WAPE | 増減率の相関 | (b) より誤差の小さい市区町村 |
     |---|---|---|---|
-    | この推計 | 5.94% | 0.414 | 1,482 / 1,887 |
+    | この推計 | 5.78% | 0.459 | 1,492 / 1,887 |
     | この推計で、町丁別の住民基本台帳を使わない（0〜3 だけ） | 6.47% | 0.327 | 1,454 / 1,887 |
     | 0〜3 だけで、施設等の世帯の人も年をとらせる | 6.51% | 0.315 | 1,355 / 1,887 |
     | (a) 2015 年のまま | 7.76% | なし | 284 / 1,887 |
     | (b) 市区町村の増減率を全町丁に一律に掛ける | 6.85% | 0.261 | − |
 
-    4 は、町丁別の住民基本台帳の 2016 年と 2021 年の1月1日（横浜市・川崎市・神戸市・福岡市は前年の 12 月末）の人口で当てました。両年で名前を照合できた町丁・字等は、東京都で 5,264 のうち 5,138、札幌市で 5,205 のうち 5,198、横浜市で 1,593 のうち 1,571、川崎市で 624 のうち 619、名古屋市で 3,768 のうち 3,749、神戸市で 2,562 のうち 2,499、福岡市で 1,050 のうち 658 です。区分ごとの結果は次のとおりです。
+    4 は、町丁別の住民基本台帳の 2016 年と 2021 年の1月1日（千葉市・横浜市・川崎市・堺市・神戸市・広島市・福岡市は前年の 12 月末、北九州市は 3 月末）の人口で当てました。千葉市の 2015 年 12 月末は花見川区の町丁の名前の書き方が 2018 年以降と違うので、そろえてから照合しました。両年で名前を照合できた町丁・字等は、東京都で 5,264 のうち 5,138、札幌市で 5,205 のうち 5,198、仙台市で 895 のうち 883、さいたま市で 635 のうち 634、千葉市で 495 のうち 495、横浜市で 1,593 のうち 1,571、川崎市で 624 のうち 619、名古屋市で 3,768 のうち 3,749、堺市で 886 のうち 884、神戸市で 2,562 のうち 2,499、広島市で 1,003 のうち 994、北九州市で 1,411 のうち 1,411、福岡市で 1,050 のうち 658 です。区分ごとの結果は次のとおりです。
 
     | 区分 | 人口の決め方 | 町丁・字等 | この推計の WAPE | 0〜3 だけの WAPE | (b) の WAPE | (b) より誤差の小さい市区町村 |
     |---|---|---|---|---|---|---|
     | 東京都の特別区 | 町丁別の住民基本台帳 | 3,034 | 3.44% | 5.65% | 5.78% | 23 / 23 |
     | 東京都のその他の市町村 | 町丁別の住民基本台帳 | 2,230 | 3.47% | 5.63% | 5.94% | 35 / 39 |
     | 札幌市の区 | 町丁別の住民基本台帳 | 5,205 | 3.82% | 8.16% | 8.26% | 10 / 10 |
+    | 仙台市の区 | 町丁別の住民基本台帳 | 895 | 5.33% | 8.72% | 8.59% | 5 / 5 |
+    | さいたま市の区 | 町丁別の住民基本台帳 | 635 | 3.70% | 5.66% | 5.94% | 10 / 10 |
+    | 千葉市の区 | 町丁別の住民基本台帳 | 495 | 3.34% | 6.52% | 6.90% | 6 / 6 |
     | 横浜市の区 | 町丁別の住民基本台帳 | 1,593 | 2.62% | 4.42% | 4.65% | 17 / 18 |
     | 川崎市の区 | 町丁別の住民基本台帳 | 624 | 4.79% | 7.43% | 7.47% | 7 / 7 |
     | 名古屋市の区 | 町丁別の住民基本台帳 | 3,768 | 5.88% | 9.26% | 9.39% | 16 / 16 |
+    | 堺市の区 | 町丁別の住民基本台帳 | 886 | 2.52% | 5.40% | 5.72% | 7 / 7 |
     | 神戸市の区 | 町丁別の住民基本台帳 | 2,562 | 3.86% | 7.38% | 7.53% | 9 / 9 |
+    | 広島市の区 | 町丁別の住民基本台帳 | 1,003 | 2.88% | 6.12% | 6.42% | 8 / 8 |
+    | 北九州市の区 | 町丁別の住民基本台帳 | 1,411 | 4.06% | 8.03% | 8.25% | 7 / 7 |
     | 福岡市の区 | 町丁別の住民基本台帳 | 1,050 | 5.04% | 7.28% | 7.57% | 6 / 7 |
-    | その他の政令指定都市の区 | 0〜3 | 16,977 | 6.48% | 6.48% | 6.71% | 80 / 108 |
+    | その他の政令指定都市の区 | 0〜3 | 11,652 | 6.32% | 6.32% | 6.55% | 47 / 65 |
     | 埼玉・千葉・神奈川・愛知・京都・大阪・兵庫・奈良のその他の市区町村 | 0〜3 | 38,493 | 6.29% | 6.29% | 6.64% | 275 / 343 |
     | その他の道県の市区町村 | 0〜3 | 120,865 | 6.69% | 6.69% | 7.22% | 1,004 / 1,307 |
 
     自治体が公開した町丁別の住民基本台帳の人口（area_profile.profile.indicators_by_small_area の registry_population、2021 年以降の時点）とも比べました。町丁の対応づけが崩れている市区町村（町丁の合計が国勢調査の 0.8 倍未満か 1.25 倍超）を除いた 56 市区町村・3,129 町丁・字等で、WAPE はこの推計が 9.67%、(b) が 9.68%、2020 年のままが 10.02% でした。住民基本台帳と国勢調査の町丁の対応の揺れが、2020 年からの増減より大きいので、この比較では手法の差がほとんど出ません。
 
     推計の限界:
-    - 町丁別の住民基本台帳を使う地域では、名前を照合できない町丁・字等（町名の変更・住居表示の実施で名前が変わった町丁など）は 0〜3 の値のままです。2021〜2026 年に照合できた人口は、東京都で 99.4〜99.7%、札幌市で 99.9%、横浜市で 99.8%、川崎市で 98.5〜99.2%、名古屋市で 99.2〜99.7%、神戸市で 98.8%、福岡市で 97.9〜99.4% です。福岡市の住民基本台帳は日本人だけの人口ですが、使うのは増減の比だけです。町丁の年齢別の人口は住民基本台帳に無いので、男女・年齢の割合は 0〜3 のままです
+    - 町丁別の住民基本台帳を使う地域では、名前を照合できない町丁・字等（町名の変更・住居表示の実施で名前が変わった町丁など）は 0〜3 の値のままです。2021〜2026 年に照合できた人口は、東京都で 99.4〜99.7%、札幌市で 99.9%、仙台市で 98.5%、さいたま市で 99.9% 超、千葉市で 100%、横浜市で 99.8%、川崎市で 98.5〜99.2%、名古屋市で 99.2〜99.7%、堺市で 99.8%、神戸市で 98.8%、広島市で 99.8〜99.9%、北九州市で 99.9〜100%、福岡市で 97.9〜99.4% です。福岡市の住民基本台帳は日本人だけの人口ですが、使うのは増減の比だけです。町丁の年齢別の人口は住民基本台帳に無いので、男女・年齢の割合は 0〜3 のままです
     - 町丁別の住民基本台帳を使わない地域では、町丁の中の人の動き（転入・転出・死亡）は、市区町村の同じ年齢の人と同じだと仮定します。新しい住宅地やマンションの開発、施設の開所・閉所は入りません
     - 施設等の世帯の人の年齢の内訳は小地域集計に無いので、町丁の男女・年齢の割合と同じだと仮定します。施設の開所・閉所は入りません
     - 町丁の 2020 年の人口と年齢の割合、秘匿の町丁・字等、福島県の浜通りの 13 市町村の扱いは future_population.population_by_small_area と同じです
@@ -54,7 +60,7 @@ description:
   en: |-
     Estimates of the population and the population by age group of each town and block area on January 1 of each year, from 2021 to the latest year of the Basic Resident Register. Each row is one town and block area in one year.
 
-    Starting from the population of each town and block area in the 2020 Population Census, the change in each municipality in the Basic Resident Register is distributed to its town and block areas. In areas with a town-level Basic Resident Register (Tokyo, and the cities of Sapporo, Yokohama, Kawasaki, Nagoya, Kobe and Fukuoka), the population of each area follows the change of its town in the register. The column estimation_method shows which was used.
+    Starting from the population of each town and block area in the 2020 Population Census, the change in each municipality in the Basic Resident Register is distributed to its town and block areas. In areas with a town-level Basic Resident Register (Tokyo, and the cities of Sapporo, Sendai, Saitama, Chiba, Yokohama, Kawasaki, Nagoya, Sakai, Kobe, Hiroshima, Kitakyushu and Fukuoka), the population of each area follows the change of its town in the register. The column estimation_method shows which was used.
 
     0. The population of each town and block area is split into people in institutional households (dormitories, hospitals, social welfare facilities and similar) and people in private households. People in institutional households are the census population minus the members of private households (e_stat.census.households_by_size_and_small_area). Residents of institutions are replaced over time, so people in institutional households keep their 2020 sex and age and stay the same number every year. Steps 1 to 3 apply only to people in private households
     1. Distribution within a municipality: the 2020 population of each town and block area by sex and 5-year age group is advanced at the same rate as people of the same birth cohort in the same municipality (the same calculation as future_population.population_by_small_area). Values between the 5-year steps are interpolated linearly by the time elapsed since October 1, 2020
@@ -69,32 +75,38 @@ description:
 
     | Method | WAPE | Correlation of change | Municipalities with smaller error than (b) |
     |---|---|---|---|
-    | This estimate | 5.94% | 0.414 | 1,482 / 1,887 |
+    | This estimate | 5.78% | 0.459 | 1,492 / 1,887 |
     | This estimate without the town-level register (steps 0 to 3 only) | 6.47% | 0.327 | 1,454 / 1,887 |
     | Steps 0 to 3 only, with people in institutional households also aged | 6.51% | 0.315 | 1,355 / 1,887 |
     | (a) Keep the 2015 value | 7.76% | none | 284 / 1,887 |
     | (b) Apply the municipality's rate of change to all its areas | 6.85% | 0.261 | − |
 
-    Step 4 used the town-level register population on January 1, 2016 and 2021 (end of the previous December for Yokohama, Kawasaki, Kobe and Fukuoka). The areas matched by name in both years were 5,138 of 5,264 in Tokyo, 5,198 of 5,205 in Sapporo, 1,571 of 1,593 in Yokohama, 619 of 624 in Kawasaki, 3,749 of 3,768 in Nagoya, 2,499 of 2,562 in Kobe and 658 of 1,050 in Fukuoka. The results by group are:
+    Step 4 used the town-level register population on January 1, 2016 and 2021 (end of the previous December for Chiba, Yokohama, Kawasaki, Sakai, Kobe, Hiroshima and Fukuoka, and end of March for Kitakyushu). At the end of December 2015 the town names of Hanamigawa Ward in Chiba are written differently from 2018 onward, so they were aligned before matching. The areas matched by name in both years were 5,138 of 5,264 in Tokyo, 5,198 of 5,205 in Sapporo, 883 of 895 in Sendai, 634 of 635 in Saitama, 495 of 495 in Chiba, 1,571 of 1,593 in Yokohama, 619 of 624 in Kawasaki, 3,749 of 3,768 in Nagoya, 884 of 886 in Sakai, 2,499 of 2,562 in Kobe, 994 of 1,003 in Hiroshima, 1,411 of 1,411 in Kitakyushu and 658 of 1,050 in Fukuoka. The results by group are:
 
     | Group | Population from | Areas | WAPE of this estimate | WAPE of steps 0 to 3 only | WAPE of (b) | Municipalities with smaller error than (b) |
     |---|---|---|---|---|---|---|
     | Special wards of Tokyo | Town-level register | 3,034 | 3.44% | 5.65% | 5.78% | 23 / 23 |
     | Other municipalities in Tokyo | Town-level register | 2,230 | 3.47% | 5.63% | 5.94% | 35 / 39 |
     | Wards of Sapporo | Town-level register | 5,205 | 3.82% | 8.16% | 8.26% | 10 / 10 |
+    | Wards of Sendai | Town-level register | 895 | 5.33% | 8.72% | 8.59% | 5 / 5 |
+    | Wards of Saitama | Town-level register | 635 | 3.70% | 5.66% | 5.94% | 10 / 10 |
+    | Wards of Chiba | Town-level register | 495 | 3.34% | 6.52% | 6.90% | 6 / 6 |
     | Wards of Yokohama | Town-level register | 1,593 | 2.62% | 4.42% | 4.65% | 17 / 18 |
     | Wards of Kawasaki | Town-level register | 624 | 4.79% | 7.43% | 7.47% | 7 / 7 |
     | Wards of Nagoya | Town-level register | 3,768 | 5.88% | 9.26% | 9.39% | 16 / 16 |
+    | Wards of Sakai | Town-level register | 886 | 2.52% | 5.40% | 5.72% | 7 / 7 |
     | Wards of Kobe | Town-level register | 2,562 | 3.86% | 7.38% | 7.53% | 9 / 9 |
+    | Wards of Hiroshima | Town-level register | 1,003 | 2.88% | 6.12% | 6.42% | 8 / 8 |
+    | Wards of Kitakyushu | Town-level register | 1,411 | 4.06% | 8.03% | 8.25% | 7 / 7 |
     | Wards of Fukuoka | Town-level register | 1,050 | 5.04% | 7.28% | 7.57% | 6 / 7 |
-    | Wards of the other designated cities | Steps 0 to 3 | 16,977 | 6.48% | 6.48% | 6.71% | 80 / 108 |
+    | Wards of the other designated cities | Steps 0 to 3 | 11,652 | 6.32% | 6.32% | 6.55% | 47 / 65 |
     | Other municipalities in Saitama, Chiba, Kanagawa, Aichi, Kyoto, Osaka, Hyogo and Nara | Steps 0 to 3 | 38,493 | 6.29% | 6.29% | 6.64% | 275 / 343 |
     | Municipalities in the other prefectures | Steps 0 to 3 | 120,865 | 6.69% | 6.69% | 7.22% | 1,004 / 1,307 |
 
     The estimate was also compared with the town-level Basic Resident Register population that municipalities publish (registry_population in area_profile.profile.indicators_by_small_area, dates from 2021). Excluding municipalities whose town mapping is broken (the town total is below 0.8 or above 1.25 times the census), on 3,129 areas in 56 municipalities the WAPE was 9.67% for this estimate, 9.68% for (b) and 10.02% for the 2020 value. The mismatch between the register and the census areas is larger than the change since 2020, so this comparison shows almost no difference between the methods.
 
     Limits of the estimate:
-    - In areas with a town-level register, areas whose names cannot be matched (such as towns renamed or re-addressed) keep the values of steps 0 to 3. From 2021 to 2026 the matched share of the population is 99.4% to 99.7% in Tokyo, 99.9% in Sapporo, 99.8% in Yokohama, 98.5% to 99.2% in Kawasaki, 99.2% to 99.7% in Nagoya, 98.8% in Kobe and 97.9% to 99.4% in Fukuoka. The register of Fukuoka counts Japanese residents only, but only its ratio of change is used. The register has no town-level age breakdown, so the shares of sex and age are those of steps 0 to 3
+    - In areas with a town-level register, areas whose names cannot be matched (such as towns renamed or re-addressed) keep the values of steps 0 to 3. From 2021 to 2026 the matched share of the population is 99.4% to 99.7% in Tokyo, 99.9% in Sapporo, 98.5% in Sendai, over 99.9% in Saitama, 100% in Chiba, 99.8% in Yokohama, 98.5% to 99.2% in Kawasaki, 99.2% to 99.7% in Nagoya, 99.8% in Sakai, 98.8% in Kobe, 99.8% to 99.9% in Hiroshima, 99.9% to 100% in Kitakyushu and 97.9% to 99.4% in Fukuoka. The register of Fukuoka counts Japanese residents only, but only its ratio of change is used. The register has no town-level age breakdown, so the shares of sex and age are those of steps 0 to 3
     - In areas without a town-level register, movement of people within a town (moving in, moving out, deaths) is assumed to be the same as for people of the same age in the municipality. Development of new housing or apartment buildings and the opening or closing of facilities are not included
     - The small area tabulations have no age breakdown of people in institutional households, so they are assumed to have the same sex and age shares as the area. The opening or closing of institutions is not included
     - The 2020 population and age shares of each area, suppressed areas, and the 13 municipalities of the Hamadori area of Fukushima Prefecture are handled as in future_population.population_by_small_area
