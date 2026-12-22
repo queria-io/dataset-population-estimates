@@ -43,8 +43,8 @@ SELECT
     p.population * a.share_15_64 AS population_15_64,
     p.population * a.share_65_over AS population_65_over,
     p.population * a.share_75_over AS population_75_over,
-    p.households * h.share_one_person AS households_one_person,
-    p.households * h.share_with_65_over AS households_with_65_over,
+    COALESCE(p.households * h.share_one_person, 0) AS households_one_person,
+    COALESCE(p.households * h.share_with_65_over, 0) AS households_with_65_over,
     allocation
 FROM {{ ref('int_building_population') }} AS p
 INNER JOIN {{ ref('int_buildings') }} USING (gml_id, key_code)
