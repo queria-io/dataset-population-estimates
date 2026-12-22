@@ -141,7 +141,7 @@ columns:
   title: 時点（各年1月1日）
 - name: estimation_method
   title: 人口の決め方
-  description: town_registry（町丁別の住民基本台帳の増減。東京都・札幌市・横浜市・川崎市・名古屋市・神戸市・福岡市）/ cohort（市区町村の住民基本台帳の増減をコーホートで配った値）
+  description: town_registry（町丁別の住民基本台帳の増減。東京都・札幌市・仙台市・さいたま市・千葉市・横浜市・川崎市・名古屋市・堺市・神戸市・広島市・北九州市・福岡市）/ cohort（市区町村の住民基本台帳の増減をコーホートで配った値）
 - name: population
   title: 人口（人、推計）
   description: 小数第1位に丸めた値。合計するときは population_exact を使う。年をまたいで足さない
