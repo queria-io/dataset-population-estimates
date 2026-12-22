@@ -44,67 +44,118 @@ population_estimates:
           alias: e_stat
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/e_stat/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/ipss/metadata.db"
           alias: ipss
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/ipss/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/plateau/metadata.db"
           alias: plateau
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/plateau/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/gsi/metadata.db"
           alias: gsi
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/gsi/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/pref_tokyo/metadata.db"
           alias: pref_tokyo
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/pref_tokyo/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/sapporo/metadata.db"
           alias: sapporo
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/sapporo/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/nagoya/metadata.db"
           alias: nagoya
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/nagoya/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/fukuoka/metadata.db"
           alias: fukuoka
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/fukuoka/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/kanagawa_yokohama/metadata.db"
           alias: kanagawa_yokohama
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/kanagawa_yokohama/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/kanagawa_kawasaki/metadata.db"
           alias: kanagawa_kawasaki
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/kanagawa_kawasaki/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/kobe/metadata.db"
           alias: kobe
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/kobe/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/sendai/metadata.db"
           alias: sendai
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/sendai/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/saitama/metadata.db"
           alias: saitama
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/saitama/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/chiba/metadata.db"
           alias: chiba
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/chiba/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/hiroshima/metadata.db"
           alias: hiroshima
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/hiroshima/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/kitakyushu/metadata.db"
           alias: kitakyushu
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/kitakyushu/tables/"
+            OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/sakai/metadata.db"
           alias: sakai
           is_ducklake: true
           read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/sakai/tables/"
+            OVERRIDE_DATA_PATH: true
