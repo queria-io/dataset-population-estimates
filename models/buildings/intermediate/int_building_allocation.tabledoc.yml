@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 建物ごとに町丁・字等の世帯と人口を配った値 (250m メッシュに合わせる前)
+hidden: true
