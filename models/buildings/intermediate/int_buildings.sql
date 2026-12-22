@@ -18,5 +18,5 @@ SELECT
 FROM (
     SELECT * FROM {{ ref('stg_plateau_buildings') }}
     UNION ALL BY NAME
-    SELECT * FROM {{ ref('stg_gsi_buildings') }}
+    SELECT * FROM {{ ref('int_gsi_buildings') }}
 )
