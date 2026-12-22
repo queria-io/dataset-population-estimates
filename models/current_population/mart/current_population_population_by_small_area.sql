@@ -1,6 +1,6 @@
 {# 町丁・字等別の各年1月1日の人口 (2021 年から住民基本台帳の最新の年まで)。
 
-   0. 町丁の人口を、施設等の世帯 (寮・病院・社会施設など) の人と一般世帯の人に分ける (stg_small_area_institution)。
+   0. 町丁の人口を、施設等の世帯 (寮・病院・社会施設など) の人と一般世帯の人に分ける (int_small_area_institution)。
       施設等の世帯の人は 2020 年の男女・階級のまま、どの年も同じ人数にする。施設の入居者は入れ替わるので年をとらない。
       1〜3 は一般世帯の人だけに当てる。
    1. 町丁の中の分布: 町丁 x 男女 x 5歳階級の人口を、int_small_area_cohort の 2020 年 (国勢調査、10月1日) と
@@ -14,7 +14,7 @@
    4. 住民基本台帳にその年か 2021 年の行が無い市区町村 (2024 年に区を再編した浜松市の区など) は、
       名前がその前に付く市 (政令指定都市) の率を使い、それも無ければ都道府県の率を使う。
    5. 町丁別の住民基本台帳がある地域 (東京都・札幌市・名古屋市・福岡市) は、町丁・字等の合計を町丁の住基の増減で置き換える。
-      名前で照合できた町丁・字等は 2020 年の人口 × 住基の町丁の その年 ÷ 2021 年 (stg_town_registry_change)、
+      名前で照合できた町丁・字等は 2020 年の人口 × 住基の町丁の その年 ÷ 2021 年 (int_town_registry_change)、
       照合できなかった町丁・字等は 0〜4 の値のままにし、市区町村ごとに 0〜4 の合計と同じになるよう同じ倍率で合わせる。
       男女・年齢の割合は 0〜4 のまま。施設等の世帯の人も町丁・字等と同じ倍率で動く。どちらで決めたかを estimation_method に入れる。
 
@@ -32,7 +32,7 @@ WITH area AS (
 ),
 
 institution AS (
-    SELECT * FROM {{ ref('stg_small_area_institution') }}
+    SELECT * FROM {{ ref('int_small_area_institution') }}
 ),
 
 -- 一般世帯の人。施設等の世帯の人の割合を町丁の全階級から同じだけ除く
@@ -178,7 +178,7 @@ town_raw AS (
         CASE WHEN t.change IS NULL THEN c.population ELSE a.population_2020 * t.change END AS population
     FROM cohort_total AS c
     INNER JOIN area AS a ON a.key_code = c.key_code
-    LEFT JOIN {{ ref('stg_town_registry_change') }} AS t ON t.key_code = c.key_code AND t.year = c.year
+    LEFT JOIN {{ ref('int_town_registry_change') }} AS t ON t.key_code = c.key_code AND t.year = c.year
 ),
 
 town_total AS (
