@@ -75,6 +75,9 @@ sources:
   - id: chiba-town-past
     title: 過去の町丁別人口及び世帯数（千葉市）
     url: https://www.city.chiba.jp/sogoseisaku/sogoseisaku/kikaku/tokei/tyo-setai-jyuki_past.html
+  - id: sakai-town
+    title: 町丁別世帯数・人口（堺市）
+    url: https://www.city.sakai.lg.jp/shisei/tokei/chouchoujinnkou.html
   - id: kobe-town
     title: 住民基本台帳に基づく人口（町丁目別・年齢別）（神戸市）
     url: https://www.city.kobe.lg.jp/a47946/shise/toke/toukei/jinkou/juukijinkou.html
@@ -138,6 +141,10 @@ contributors:
   - id: kawasaki
     title: 川崎市
     url: https://www.city.kawasaki.jp/
+    roles: [rightsHolder]
+  - id: sakai
+    title: 堺市
+    url: https://www.city.sakai.lg.jp/
     roles: [rightsHolder]
   - id: kobe
     title: 神戸市
