@@ -1,17 +1,17 @@
 {# 町丁別の住民基本台帳がある地域の、国勢調査の町丁・字等ごとの住基の増減 (その年の1月1日 ÷ 2021 年1月1日)。
    東京都 (pref_tokyo)、札幌市 (sapporo)、仙台市 (sendai)、さいたま市 (saitama)、千葉市 (chiba)、
-   横浜市 (kanagawa_yokohama)、川崎市 (kanagawa_kawasaki)、名古屋市 (nagoya)、神戸市 (kobe)、
+   横浜市 (kanagawa_yokohama)、川崎市 (kanagawa_kawasaki)、名古屋市 (nagoya)、堺市 (sakai)、神戸市 (kobe)、
    広島市 (hiroshima)、北九州市 (kitakyushu)、福岡市 (fukuoka) の stats.town_population を使う。
 
    時点: 各年の1月1日に最も近い時点 (前後 183 日以内) を使う。東京都・札幌市・仙台市・さいたま市・
-   名古屋市は1月1日、千葉市・横浜市・川崎市・神戸市・広島市は 12 月末、北九州市は3月末、福岡市は
+   名古屋市は1月1日、千葉市・横浜市・川崎市・堺市・神戸市・広島市は 12 月末、北九州市は3月末、福岡市は
    12 月末 (2023 年まで) と9月末 (2024 年から)。1月1日とのずれは、
    mart で区市町村ごとに市区町村の住基の1月1日の合計に合わせるときに、区市町村の伸びの分は消える。
    残るのは区市町村の中の町丁・字等の比の時点のずれだけ。
 
    住基の町丁には国勢調査の町丁・字等のコードが無いので、区市町村ごとに名前で照合する。
    名前は両方を同じ規則で正規化する: 全角の数字と括弧を半角に、空白を除き、括弧書き
-   (「(住居表示未実施地区)」など) と先頭の「大字」を除き、「条」と「丁目」の前の漢数字を算用数字に、
+   (「(住居表示未実施地区)」など) と先頭の「大字」を除き、「条」と「丁」(「丁目」を含む) の前の漢数字を算用数字に、
    「ケ」を「ヶ」にする。同じ区市町村で正規化した名前が同じ住基の行は足す。
    名前が一致しない国勢調査の町丁・字等は、住基の「その名前 + N丁目」の行の和を当てる (国勢調査が
    丁目をまとめて1つの町丁・字等にしている地域)。年ごとに照合するので、町名が変わった町丁は
@@ -67,6 +67,12 @@ WITH registry_raw AS (
     SELECT as_of_date, city_code, street_address, population_total
     FROM kitakyushu.stats.town_population
     WHERE row_type = '町丁'
+    UNION ALL
+    -- 堺市は町丁目の行と、その下の丁目の行の両方を持つ。丁目に入らない人口の行
+    -- (「日置荘北町(丁目なし)」) は、括弧書きを除くと親の町丁目と同じ名前になって二重になるので使わない
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM sakai.stats.town_population
+    WHERE row_type = '町丁目' OR (row_type = '丁目' AND street_address NOT LIKE '%(丁目なし)')
 ),
 
 -- 区市町村ごとに、各年の1月1日に最も近い時点
@@ -139,19 +145,19 @@ jou AS (
     LEFT JOIN kanji AS k ON k.k = REGEXP_EXTRACT(s.s, '([一二三四五六七八九十]+)条', 1)
 ),
 
--- 「北1条西十五丁目」→「北1条西15丁目」
+-- 「北1条西十五丁目」→「北1条西15丁目」、「中百舌鳥町六丁」→「中百舌鳥町6丁」
 normalized AS (
     SELECT
         s.name,
         REPLACE(
             CASE
                 WHEN k.n IS NULL THEN s.s
-                ELSE REGEXP_REPLACE(s.s, '[一二三四五六七八九十]+丁目', k.n || '丁目')
+                ELSE REGEXP_REPLACE(s.s, '[一二三四五六七八九十]+丁', k.n || '丁')
             END,
             'ケ', 'ヶ'
         ) AS name_norm
     FROM jou AS s
-    LEFT JOIN kanji AS k ON k.k = REGEXP_EXTRACT(s.s, '([一二三四五六七八九十]+)丁目', 1)
+    LEFT JOIN kanji AS k ON k.k = REGEXP_EXTRACT(s.s, '([一二三四五六七八九十]+)丁', 1)
 ),
 
 registry_norm AS (
