@@ -1,46 +1,35 @@
 {# 建物 × 区域の種類ごとに、建物の代表点が入る区域の最も大きい区分の順位。どの区域にも入らない建物は行が無い。
-   建物は、建物ごとの推計で人が配られた建物 (int_buildings と int_building_population)。
 
-   hazard_areas_city_codes に市区町村コード (5 桁) を並べると、その市区町村の建物だけにする (試すとき用)。
+   全国の区域 (int_hazard_zones の小片) と建物 (int_hazard_points) を直接重ねると重いので、
+   緯度 7.5 秒 × 経度 11.25 秒 (3 次メッシュの 1/4) の升目の番号で先に結び、外接矩形に入る組だけ ST_Intersects で確かめる。
+   区域は外接矩形が掛かるすべての升目に入れる。
 
-   全国の区域 (洪水だけで 2,500 万ポリゴン) と建物を直接重ねると重いので、緯度 30 秒 × 経度 45 秒 (3 次メッシュの大きさ) の
-   升目の番号で先に結び、同じ升目の組だけ ST_Intersects で確かめる。区域は外接矩形が掛かるすべての升目に入れる。 #}
+   結合の表 (ハッシュ表) は建物の側にする。区域の側にするとポリゴンを全部メモリに載せて 12GB を超える。
+   DuckDB は件数の見積もりで表の側を入れ替えるので、このモデルの間だけ build_side_probe_side の最適化を止め、
+   書いた順 (右が建物) のままにする。 #}
 
-{% set city_codes = var('hazard_areas_city_codes', []) %}
+{{ config(
+    pre_hook="SET disabled_optimizers = 'build_side_probe_side'",
+    post_hook="RESET disabled_optimizers",
+) }}
 
-WITH points AS (
-    SELECT
-        b.gml_id,
-        b.longitude,
-        b.latitude,
-        FLOOR(b.latitude * 120)::INT AS cell_y,
-        FLOOR(b.longitude * 80)::INT AS cell_x
-    FROM {{ ref('int_buildings') }} AS b
-    INNER JOIN {{ ref('int_building_population') }} AS p USING (gml_id, key_code)
-    WHERE p.population > 0
-{% if city_codes | length > 0 %}
-      AND b.city_code IN ({% for c in city_codes %}'{{ c }}'{% if not loop.last %}, {% endif %}{% endfor %})
-{% endif %}
-),
-
-zone_rows AS (
+WITH zone_rows AS (
     SELECT
         hazard_type,
         class_rank,
         geometry,
         xmin,
+        ymin,
         xmax,
-        UNNEST(range(FLOOR(ymin * 120)::INT, FLOOR(ymax * 120)::INT + 1)) AS cell_y
-    FROM {{ ref('stg_hazard_zones') }}
+        ymax,
+        UNNEST(range(FLOOR(ymin * 480)::INT, FLOOR(ymax * 480)::INT + 1)) AS cell_y
+    FROM {{ ref('int_hazard_zones') }}
 ),
 
 zone_cells AS (
     SELECT
-        hazard_type,
-        class_rank,
-        geometry,
-        cell_y,
-        UNNEST(range(FLOOR(xmin * 80)::INT, FLOOR(xmax * 80)::INT + 1)) AS cell_x
+        *,
+        UNNEST(range(FLOOR(xmin * 320)::INT, FLOOR(xmax * 320)::INT + 1)) AS cell_x
     FROM zone_rows
 )
 
@@ -48,7 +37,13 @@ SELECT
     p.gml_id,
     z.hazard_type,
     MAX(z.class_rank) AS class_rank
-FROM points AS p
-INNER JOIN zone_cells AS z USING (cell_y, cell_x)
-WHERE ST_Intersects(z.geometry, ST_Point(p.longitude, p.latitude))
+FROM zone_cells AS z
+INNER JOIN {{ ref('int_hazard_points') }} AS p ON z.cell_y = p.cell_y AND z.cell_x = p.cell_x
+-- 外接矩形で先に落とす。CASE にしないと、DuckDB が ST_Intersects を先に評価して遅い
+WHERE
+    CASE
+        WHEN p.longitude BETWEEN z.xmin AND z.xmax AND p.latitude BETWEEN z.ymin AND z.ymax
+            THEN ST_Intersects(z.geometry, ST_Point(p.longitude, p.latitude))
+        ELSE FALSE
+    END
 GROUP BY p.gml_id, z.hazard_type
