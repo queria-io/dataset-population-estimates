@@ -13,6 +13,10 @@
       町丁のその年の人口の割合で配る。
    4. 住民基本台帳にその年か 2021 年の行が無い市区町村 (2024 年に区を再編した浜松市の区など) は、
       名前がその前に付く市 (政令指定都市) の率を使い、それも無ければ都道府県の率を使う。
+   5. 町丁別の住民基本台帳がある地域 (東京都・札幌市・名古屋市・福岡市) は、町丁・字等の合計を町丁の住基の増減で置き換える。
+      名前で照合できた町丁・字等は 2020 年の人口 × 住基の町丁の その年 ÷ 2021 年 (stg_town_registry_change)、
+      照合できなかった町丁・字等は 0〜4 の値のままにし、市区町村ごとに 0〜4 の合計と同じになるよう同じ倍率で合わせる。
+      男女・年齢の割合は 0〜4 のまま。施設等の世帯の人も町丁・字等と同じ倍率で動く。どちらで決めたかを estimation_method に入れる。
 
    値は国勢調査の水準で、住民基本台帳の人数ではない (住基の増減の割合だけを使う)。 #}
 WITH area AS (
@@ -157,6 +161,40 @@ estimated AS (
     SELECT f.key_code, y.year, f.band, f.population
     FROM fixed AS f
     CROSS JOIN years AS y
+),
+
+-- 5. 町丁別の住基がある地域は、町丁・字等の合計を住基の増減で置き換える
+cohort_total AS (
+    SELECT e.key_code, a.city_code, e.year, SUM(e.population) AS population
+    FROM estimated AS e
+    INNER JOIN area AS a ON a.key_code = e.key_code
+    GROUP BY ALL
+),
+
+town_raw AS (
+    SELECT
+        c.key_code, c.city_code, c.year, c.population AS cohort_population,
+        CASE WHEN t.change IS NULL THEN 'cohort' ELSE 'town_registry' END AS estimation_method,
+        CASE WHEN t.change IS NULL THEN c.population ELSE a.population_2020 * t.change END AS population
+    FROM cohort_total AS c
+    INNER JOIN area AS a ON a.key_code = c.key_code
+    LEFT JOIN {{ ref('stg_town_registry_change') }} AS t ON t.key_code = c.key_code AND t.year = c.year
+),
+
+town_total AS (
+    SELECT
+        *,
+        population * SUM(cohort_population) OVER w / NULLIF(SUM(population) OVER w, 0) AS total
+    FROM town_raw
+    WINDOW w AS (PARTITION BY city_code, year)
+),
+
+adjusted AS (
+    SELECT
+        e.key_code, e.year, e.band, t.estimation_method,
+        e.population * COALESCE(t.total / NULLIF(t.cohort_population, 0), 0) AS population
+    FROM estimated AS e
+    INNER JOIN town_total AS t ON t.key_code = e.key_code AND t.year = e.year
 )
 
 SELECT
@@ -167,6 +205,7 @@ SELECT
     a.area_name,
     e.year,
     y.reference_date,
+    ANY_VALUE(e.estimation_method) AS estimation_method,
     ROUND(SUM(e.population), 1) AS population,
     SUM(e.population) AS population_exact,
     ROUND(SUM(e.population) FILTER (WHERE e.band < 3), 1) AS population_under_15,
@@ -174,7 +213,7 @@ SELECT
     ROUND(SUM(e.population) FILTER (WHERE e.band >= 13), 1) AS population_65_over,
     ROUND(SUM(e.population) FILTER (WHERE e.band = 15), 1) AS population_75_over,
     a.population_2020
-FROM estimated AS e
+FROM adjusted AS e
 INNER JOIN area AS a ON e.key_code = a.key_code
 INNER JOIN years AS y ON y.year = e.year
 GROUP BY a.key_code, a.city_code, a.prefecture, a.city_and_county, a.area_name, a.population_2020, e.year, y.reference_date
