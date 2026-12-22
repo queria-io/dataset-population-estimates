@@ -17,7 +17,7 @@
 - `buildings.population_share_by_age`: 町丁・字等 × 建物の区分ごとの男女・年齢 5 歳階級の人口の割合
 - `buildings.household_share_by_type`: 町丁・字等 × 建物の区分ごとの世帯の型（世帯人員・家族類型・高齢者や子どものいる世帯）の割合
 - `hazard_areas.population_by_small_area`・`population_by_mesh_250m`・`population_by_city`: 洪水・津波・高潮・土砂災害などの想定区域（国土数値情報）に住む人口・世帯数・年齢 3 区分の人口。建物ごとの推計の建物の位置で数え、建物の推計が無い市区町村は 250m メッシュの人口を面積の割合で按分する
-- `current_population.population_by_small_area`: 町丁・字等別の各年1月1日の人口（2021年から住民基本台帳の最新の年まで）。東京都と札幌市・仙台市・さいたま市・千葉市・横浜市・川崎市・名古屋市・堺市・神戸市・広島市・北九州市・福岡市は町丁別の住民基本台帳（pref_tokyo・sapporo・sendai・saitama・chiba・kanagawa_yokohama・kanagawa_kawasaki・nagoya・sakai・kobe・hiroshima・kitakyushu・fukuoka）の増減を使う
+- `current_population.population_by_small_area`: 町丁・字等別の各年1月1日の人口（2021年から住民基本台帳の最新の年まで）。東京都と札幌市・仙台市・さいたま市・千葉市・横浜市・川崎市・名古屋市・堺市・神戸市・広島市・北九州市・福岡市・富山市・豊田市・吹田市・尼崎市は町丁別の住民基本台帳（pref_tokyo・sapporo・sendai・saitama・chiba・kanagawa_yokohama・kanagawa_kawasaki・nagoya・sakai・kobe・hiroshima・kitakyushu・fukuoka・toyama・toyota・suita・amagasaki）の増減を使う
 
 手法と限界は各表の `.tabledoc.yml` と SQL の冒頭に書いています。
 

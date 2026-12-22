@@ -1,17 +1,19 @@
 {# 町丁別の住民基本台帳がある地域の、国勢調査の町丁・字等ごとの住基の増減 (その年の1月1日 ÷ 2021 年1月1日)。
    東京都 (pref_tokyo)、札幌市 (sapporo)、仙台市 (sendai)、さいたま市 (saitama)、千葉市 (chiba)、
    横浜市 (kanagawa_yokohama)、川崎市 (kanagawa_kawasaki)、名古屋市 (nagoya)、堺市 (sakai)、神戸市 (kobe)、
-   広島市 (hiroshima)、北九州市 (kitakyushu)、福岡市 (fukuoka) の stats.town_population を使う。
+   広島市 (hiroshima)、北九州市 (kitakyushu)、福岡市 (fukuoka)、富山市 (toyama)、豊田市 (toyota)、
+   吹田市 (suita)、尼崎市 (amagasaki) の stats.town_population を使う。
 
    時点: 各年の1月1日に最も近い時点 (前後 183 日以内) を使う。東京都・札幌市・仙台市・さいたま市・
-   名古屋市は1月1日、千葉市・横浜市・川崎市・堺市・神戸市・広島市は 12 月末、北九州市は3月末、福岡市は
-   12 月末 (2023 年まで) と9月末 (2024 年から)。1月1日とのずれは、
+   名古屋市・豊田市は1月1日、千葉市・横浜市・川崎市・堺市・神戸市・広島市・富山市・吹田市は 12 月末、
+   北九州市・尼崎市は3月末、福岡市は 12 月末 (2023 年まで) と9月末 (2024 年から)。1月1日とのずれは、
    mart で区市町村ごとに市区町村の住基の1月1日の合計に合わせるときに、区市町村の伸びの分は消える。
    残るのは区市町村の中の町丁・字等の比の時点のずれだけ。
 
    住基の町丁には国勢調査の町丁・字等のコードが無いので、区市町村ごとに名前で照合する。
    名前は両方を同じ規則で正規化する: 全角の数字と括弧を半角に、空白を除き、括弧書き
-   (「(住居表示未実施地区)」など) と先頭の「大字」を除き、「条」と「丁目」と名前の末尾の「丁」の前の漢数字を算用数字に、
+   (「(住居表示未実施地区)」など) と先頭の「大字」を除き、「条」「丁目」「区」と名前の末尾の「丁」の前の漢数字と、
+   名前の末尾の「第」の後の漢数字を算用数字に (「十」を使う書き方と「一〇」のような位取りの書き方の両方)、
    「ケ」を「ヶ」にする。同じ区市町村で正規化した名前が同じ住基の行は足す。
    名前が一致しない国勢調査の町丁・字等は、住基の「その名前 + N丁目」の行の和を当てる (国勢調査が
    丁目をまとめて1つの町丁・字等にしている地域)。年ごとに照合するので、町名が変わった町丁は
@@ -73,6 +75,26 @@ WITH registry_raw AS (
     SELECT as_of_date, city_code, street_address, population_total
     FROM sakai.stats.town_population
     WHERE row_type = '町丁目' OR (row_type = '丁目' AND street_address NOT LIKE '%(丁目なし)')
+    UNION ALL
+    -- 豊田市は町の行の下に、丁目・字・町名のみの行を持つ。町・丁目・字の行を使う (名前が違うので二重にはならない)。
+    -- 町名のみの行 (「大成町(町名のみ)」) は、括弧書きを除くと町と同じ名前になって二重になるので使わない
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM toyota.stats.town_population
+    WHERE row_type IN ('町', '丁目', '字')
+    UNION ALL
+    -- 富山市・吹田市・尼崎市は町丁の行だけを使う。富山市は同じ名前の町丁が別の地区にもあり、
+    -- 尼崎市は複数の地区に分かれた町丁に「(立花地区)」のような括弧書きを付けている。どちらも名前ごとに足す
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM toyama.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM suita.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM amagasaki.stats.town_population
+    WHERE row_type = '町丁'
 ),
 
 -- 区市町村ごとに、各年の1月1日に最も近い時点
@@ -118,6 +140,10 @@ kanji AS (
             || CASE WHEN n >= 10 THEN '十' ELSE '' END
             || CASE WHEN n % 10 > 0 THEN SUBSTR('一二三四五六七八九', n % 10, 1) ELSE '' END AS k
     FROM range(1, 100) AS t(n)
+    UNION ALL
+    -- 位取りの書き方 (「一〇」「一三」)
+    SELECT n, SUBSTR('〇一二三四五六七八九', n // 10 + 1, 1) || SUBSTR('〇一二三四五六七八九', n % 10 + 1, 1)
+    FROM range(10, 100) AS t(n)
 ),
 
 stripped AS (
@@ -158,18 +184,42 @@ chome AS (
 ),
 
 -- 名前の末尾の「丁」: 「中百舌鳥町六丁」→「中百舌鳥町6丁」。町名の中の「八丁堀」などは変えない
+tyou AS (
+    SELECT
+        s.name,
+        CASE
+            WHEN k.n IS NULL THEN s.s
+            ELSE REGEXP_REPLACE(s.s, '[一二三四五六七八九十]+丁$', k.n || '丁')
+        END AS s
+    FROM chome AS s
+    LEFT JOIN kanji AS k ON k.k = REGEXP_EXTRACT(s.s, '([一二三四五六七八九十]+)丁$', 1)
+),
+
+-- 「高屋敷二区」「五福一〇区」→「高屋敷2区」「五福10区」
+ku AS (
+    SELECT
+        s.name,
+        CASE
+            WHEN k.n IS NULL THEN s.s
+            ELSE REGEXP_REPLACE(s.s, '[一二三四五六七八九十〇]+区', k.n || '区')
+        END AS s
+    FROM tyou AS s
+    LEFT JOIN kanji AS k ON k.k = REGEXP_EXTRACT(s.s, '([一二三四五六七八九十〇]+)区', 1)
+),
+
+-- 名前の末尾の「第」の後: 「新庄町第四」→「新庄町第4」
 normalized AS (
     SELECT
         s.name,
         REPLACE(
             CASE
                 WHEN k.n IS NULL THEN s.s
-                ELSE REGEXP_REPLACE(s.s, '[一二三四五六七八九十]+丁$', k.n || '丁')
+                ELSE REGEXP_REPLACE(s.s, '第[一二三四五六七八九十〇]+$', '第' || k.n)
             END,
             'ケ', 'ヶ'
         ) AS name_norm
-    FROM chome AS s
-    LEFT JOIN kanji AS k ON k.k = REGEXP_EXTRACT(s.s, '([一二三四五六七八九十]+)丁$', 1)
+    FROM ku AS s
+    LEFT JOIN kanji AS k ON k.k = REGEXP_EXTRACT(s.s, '第([一二三四五六七八九十〇]+)$', 1)
 ),
 
 registry_norm AS (
