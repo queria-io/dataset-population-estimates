@@ -71,3 +71,4 @@ vars:
   buildings_detached_min_buildings_per_household: 0.8
   buildings_apartment_min_floor_area_per_household: 20
   buildings_similar_min_unknown_share: 0.2
+  buildings_mesh_rake_iterations: 10

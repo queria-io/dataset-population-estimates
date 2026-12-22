@@ -11,6 +11,8 @@
       重みは都道府県ごとに、主世帯の 9 割以上が一戸建 (共同住宅) の町丁・字等の人口 ÷ 主世帯数。
       町丁・字等の合計は国勢調査の人口に一致する。
       世帯の無い町丁・字等の人口 (施設の入所者など) は、その町丁・字等の建物に延床面積の比で配る。
+   3. 250m メッシュ: 人口を 250m メッシュの人口 (国勢調査) と町丁・字等の人口の両方に近づくよう繰り返し合わせる。
+      世帯数は人口と同じ倍率で動かし、町丁・字等の合計に合わせ直す。
 
    allocation は配り方: building_class (同じ建て方)、similar_buildings (同じ建て方と似た建物)、
    residential (住宅の建物)、unknown_usage (用途不明)、any_building (すべての建物)。1 棟に複数の配り方が重なったときは、先の順で最初のものを出す。 #}
@@ -219,14 +221,68 @@ per_building AS (
     GROUP BY gml_id
 ),
 
-located AS (
+-- 建物の代表点の 250m メッシュ
+meshed AS (
     SELECT
         b.*,
+        {{ mesh_250m_code('b.latitude', 'b.longitude') }} AS mesh_code,
         p.households,
         p.population,
         p.allocation
     FROM per_building AS p
     INNER JOIN building AS b ON p.gml_id = b.gml_id
+),
+
+-- 3. 250m メッシュの人口にも合わせる。メッシュの人口に合わせる倍率 (1 回に 1/4〜4 倍まで) を掛け、
+--    町丁・字等の人口に合わせ直す、を繰り返す。最後は町丁・字等に合わせるので、町丁・字等の合計は一致したまま
+rake_0 AS (
+    SELECT * REPLACE (population::DOUBLE AS population) FROM meshed
+),
+{% for i in range(var('buildings_mesh_rake_iterations')) %}
+rake_{{ i }}_mesh AS (
+    SELECT
+        r.* REPLACE (
+            r.population * COALESCE(LEAST(GREATEST(
+                m.population / NULLIF(SUM(r.population) OVER (PARTITION BY r.mesh_code), 0),
+            0.25), 4.0), 1.0) AS population
+        )
+    FROM rake_{{ i }} AS r
+    LEFT JOIN {{ ref('stg_mesh_250m_population') }} AS m ON r.mesh_code = m.mesh_code
+),
+
+rake_{{ i + 1 }} AS (
+    SELECT
+        r.* REPLACE (
+            COALESCE(
+                r.population * s.population / NULLIF(SUM(r.population) OVER (PARTITION BY r.key_code), 0),
+                s.population / COUNT(*) OVER (PARTITION BY r.key_code)
+            ) AS population
+        )
+    FROM rake_{{ i }}_mesh AS r
+    LEFT JOIN small_area AS s ON r.key_code = s.key_code
+),
+{% endfor %}
+
+-- 世帯数は人口と同じ倍率で動かし、町丁・字等の世帯数の合計に合わせ直す
+scaled_households AS (
+    SELECT
+        r.*,
+        m.households AS households_before,
+        m.households * COALESCE(r.population / NULLIF(m.population, 0), 1.0) AS households_scaled
+    FROM rake_{{ var('buildings_mesh_rake_iterations') }} AS r
+    INNER JOIN meshed AS m ON r.gml_id = m.gml_id
+),
+
+located AS (
+    SELECT
+        * REPLACE (
+            COALESCE(
+                households_scaled * SUM(households_before) OVER (PARTITION BY key_code)
+                    / NULLIF(SUM(households_scaled) OVER (PARTITION BY key_code), 0),
+                households_before
+            ) AS households
+        )
+    FROM scaled_households
 )
 
 SELECT
@@ -234,7 +290,7 @@ SELECT
     building_id,
     city_code,
     key_code,
-    {{ mesh_250m_code('latitude', 'longitude') }} AS mesh_code,
+    mesh_code,
     latitude,
     longitude,
     usage,
