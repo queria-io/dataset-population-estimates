@@ -16,6 +16,7 @@
       世帯数は人口と同じ倍率で動かし、町丁・字等の合計に合わせ直す。
 
    4. 年齢: 町丁・字等の男女・5 歳階級別人口 (国勢調査) を、建物の区分 (building_group) ごとに分ける (int_building_age_share)。
+   5. 世帯の型: 町丁・字等の世帯人員別・家族類型別の一般世帯数を、同じく建物の区分ごとに分ける (int_building_household_share)。
 
    allocation は配り方: building_class (同じ建て方)、similar_buildings (同じ建て方と似た建物)、
    residential (住宅の建物)、unknown_usage (用途不明)、any_building (すべての建物)。1 棟に複数の配り方が重なったときは、先の順で最初のものを出す。 #}
@@ -42,8 +43,29 @@ SELECT
     p.population * a.share_15_64 AS population_15_64,
     p.population * a.share_65_over AS population_65_over,
     p.population * a.share_75_over AS population_75_over,
+    COALESCE(p.households * h.share_one_person, 0) AS households_one_person,
+    COALESCE(p.households * h.share_with_65_over, 0) AS households_with_65_over,
     allocation
 FROM {{ ref('int_building_population') }} AS p
 INNER JOIN {{ ref('int_buildings') }} USING (gml_id, key_code)
-LEFT JOIN {{ ref('int_building_age_share') }} AS a USING (key_code, building_group)
+LEFT JOIN (
+    SELECT
+        key_code,
+        building_group,
+        SUM(share) FILTER (WHERE band <= 2) AS share_under_15,
+        SUM(share) FILTER (WHERE band BETWEEN 3 AND 12) AS share_15_64,
+        SUM(share) FILTER (WHERE band >= 13) AS share_65_over,
+        SUM(share) FILTER (WHERE band = 15) AS share_75_over
+    FROM {{ ref('int_building_age_share') }}
+    GROUP BY key_code, building_group
+) AS a USING (key_code, building_group)
+LEFT JOIN (
+    SELECT
+        key_code,
+        building_group,
+        SUM(share) FILTER (WHERE variable = 'household_size' AND category = '1') AS share_one_person,
+        SUM(share) FILTER (WHERE variable = 'with_65_over' AND category = 'yes') AS share_with_65_over
+    FROM {{ ref('int_building_household_share') }}
+    GROUP BY key_code, building_group
+) AS h USING (key_code, building_group)
 ORDER BY city_code, key_code, gml_id
