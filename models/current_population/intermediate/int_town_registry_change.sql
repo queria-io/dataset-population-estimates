@@ -78,6 +78,7 @@ WITH registry_raw AS (
     UNION ALL
     -- 豊田市は町の行の下に、丁目・字・町名のみの行を持つ。町・丁目・字の行を使う (名前が違うので二重にはならない)。
     -- 町名のみの行 (「大成町(町名のみ)」) は、括弧書きを除くと町と同じ名前になって二重になるので使わない
+    -- このため、国勢調査が丁目と並べて町名だけの町丁・字等を置く町 (丁目に入らない残りの区域) には、町全体の増減が当たる
     SELECT as_of_date, city_code, street_address, population_total
     FROM toyota.stats.town_population
     WHERE row_type IN ('町', '丁目', '字')
