@@ -14,7 +14,7 @@
 - `household_spending.expenditure_by_small_area`: 町丁・字等別の1か月間の消費支出（合計と10大費目）
 - `future_population.population_by_small_area`: 町丁・字等別の男女・年齢別の将来推計人口（2025〜2050年）
 - `buildings.population_by_building`: PLATEAU の建物 1 棟ごとの世帯数と人口
-- `current_population.population_by_small_area`: 町丁・字等別の各年1月1日の人口（2021年から住民基本台帳の最新の年まで）。東京都と札幌市・横浜市・川崎市・名古屋市・神戸市・福岡市は町丁別の住民基本台帳（pref_tokyo・sapporo・kanagawa_yokohama・kanagawa_kawasaki・nagoya・kobe・fukuoka）の増減を使う
+- `current_population.population_by_small_area`: 町丁・字等別の各年1月1日の人口（2021年から住民基本台帳の最新の年まで）。東京都と札幌市・仙台市・さいたま市・千葉市・横浜市・川崎市・名古屋市・神戸市・広島市・北九州市・福岡市は町丁別の住民基本台帳（pref_tokyo・sapporo・sendai・saitama・chiba・kanagawa_yokohama・kanagawa_kawasaki・nagoya・kobe・hiroshima・kitakyushu・fukuoka）の増減を使う
 
 手法と限界は各表の `.tabledoc.yml` と SQL の冒頭に書いています。
 

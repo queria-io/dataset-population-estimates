@@ -1,10 +1,11 @@
 {# 町丁別の住民基本台帳がある地域の、国勢調査の町丁・字等ごとの住基の増減 (その年の1月1日 ÷ 2021 年1月1日)。
-   東京都 (pref_tokyo)、札幌市 (sapporo)、横浜市 (kanagawa_yokohama)、川崎市 (kanagawa_kawasaki)、
-   名古屋市 (nagoya)、神戸市 (kobe)、福岡市 (fukuoka) の stats.town_population を使う。
+   東京都 (pref_tokyo)、札幌市 (sapporo)、仙台市 (sendai)、さいたま市 (saitama)、千葉市 (chiba)、
+   横浜市 (kanagawa_yokohama)、川崎市 (kanagawa_kawasaki)、名古屋市 (nagoya)、神戸市 (kobe)、
+   広島市 (hiroshima)、北九州市 (kitakyushu)、福岡市 (fukuoka) の stats.town_population を使う。
 
-   時点: 各年の1月1日に最も近い時点 (前後 183 日以内) を使う。東京都と名古屋市は1月1日、札幌市は
-   1月1日 (2004 年から)、横浜市・川崎市・神戸市は 12 月末、福岡市は 12 月末 (2023 年まで) と
-   9 月末 (2024 年から)。1月1日とのずれは、
+   時点: 各年の1月1日に最も近い時点 (前後 183 日以内) を使う。東京都・札幌市・仙台市・さいたま市・
+   名古屋市は1月1日、千葉市・横浜市・川崎市・神戸市・広島市は 12 月末、北九州市は3月末、福岡市は
+   12 月末 (2023 年まで) と9月末 (2024 年から)。1月1日とのずれは、
    mart で区市町村ごとに市区町村の住基の1月1日の合計に合わせるときに、区市町村の伸びの分は消える。
    残るのは区市町村の中の町丁・字等の比の時点のずれだけ。
 
@@ -45,6 +46,27 @@ WITH registry_raw AS (
     SELECT as_of_date, city_code, street_address, population_total
     FROM kobe.stats.town_population
     WHERE row_type = '町丁目'
+    UNION ALL
+    -- 仙台市は 2010 年から字の行を町丁目 (大字計) の下に持つ。町丁目の行だけを使う
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM sendai.stats.town_population
+    WHERE row_type = '町丁目'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM saitama.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM chiba.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM hiroshima.stats.town_population
+    WHERE row_type = '町丁目'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM kitakyushu.stats.town_population
+    WHERE row_type = '町丁'
 ),
 
 -- 区市町村ごとに、各年の1月1日に最も近い時点

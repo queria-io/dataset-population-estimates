@@ -80,3 +80,23 @@ population_estimates:
           alias: kobe
           is_ducklake: true
           read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/sendai/metadata.db"
+          alias: sendai
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/saitama/metadata.db"
+          alias: saitama
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/chiba/metadata.db"
+          alias: chiba
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/hiroshima/metadata.db"
+          alias: hiroshima
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/kitakyushu/metadata.db"
+          alias: kitakyushu
+          is_ducklake: true
+          read_only: true
