@@ -6,9 +6,7 @@ description:
   ja: |-
     洪水・浸水継続時間・家屋倒壊等氾濫・津波・高潮・土砂災害の想定区域（国土数値情報）に住む人口・世帯数・年齢 3 区分の人口を、市区町村（政令指定都市は区）ごとに推計したテーブルです。1 行が 1 つの市区町村 × 区域の種類（hazard_type）× 区分（class）です。区分 all は、その種類のどれかの区分に入る人の合計です。
 
-    数え方は、建物ごとの人口の推計（buildings.population_by_building）の建物の代表点が区域のポリゴンの中にあれば、その建物の人口・世帯数・年齢別人口を区域内に数えます（method = building）。同じ建物が複数の河川の区域に入るときや、警戒区域と特別警戒区域が重なるときは、最も深い（長い、危ない）区分 1 つに数えます。
-
-    建物ごとの推計が無い市区町村（PLATEAU の建物が無い市区町村）は、250m メッシュの人口・世帯総数・年齢別人口（令和2年国勢調査）を使います（method = mesh_250m）。メッシュを 4 × 4 の 16 区画に分け、区画の中心の点に人数を等分し、点が区域の中にあるかで数えます。メッシュの中で人が一様に住むとみなして、区域が占める面積の割合で按分するのと同じです。
+    数え方は、建物ごとの人口の推計（buildings.population_by_building）の建物の代表点が区域のポリゴンの中にあれば、その建物の人口・世帯数・年齢別人口を区域内に数えます。同じ建物が複数の河川の区域に入るときや、警戒区域と特別警戒区域が重なるときは、最も深い（長い、危ない）区分 1 つに数えます。
 
     区域の種類と区分:
     - flood（洪水浸水想定区域、想定最大規模）・tsunami（津波浸水想定）・storm_surge（高潮浸水想定区域）: depth_0m（浸水深 0.5m 未満）、depth_0_5m（0.5m 以上 3m 未満）、depth_3m（3m 以上 5m 未満）、depth_5m（5m 以上）。津波と高潮は都道府県ごとに区分の境が違うので、区分の下限の深さで振り分けます（「0.3m 以上 1m 未満」は depth_0m）
@@ -18,20 +16,17 @@ description:
 
     推計の限界:
     - 人口は 2020 年、区域は 2021〜2025 年度の版で、年がずれます
-    - 建物が区域の境をまたぐときは、代表点のある側だけに数えます。建物ごとの推計の誤差（250m メッシュで WAPE 約 15%）を引き継ぎます
-    - mesh_250m の市区町村では、メッシュの中の人の偏り（川沿いの低地に家が多いなど）が入りません。町丁・字等で足しても国勢調査の町丁・字等の人口には一致しません
+    - 建物が区域の境をまたぐときは、代表点のある側だけに数えます。建物ごとの推計の誤差を引き継ぎます。250m メッシュで比べた誤差（WAPE、人口で重み付け）は、PLATEAU のある市区町村で約 16%、地理院の建物だけで推計した市区町村で約 27% です
     - 区域は国土数値情報に収録された分だけです。洪水は国と都道府県が指定した河川の区域で、市区町村が独自に作った区域や、内水氾濫は含みません。土砂災害は京都府、津波は香川県が未収録で、高潮は区域を設定していない都道府県があります。行が無い所には「区域が無い」場所と「収録していない」場所があります
     - 区域は概略の位置で法定図書ではありません。重要事項説明などの根拠には使えません
 
-    精度: 市区町村が公表している区域内の人口と比べました。日野市の洪水（多摩川・浅川、想定最大規模）の公表値は 58,396 人（令和7年10月1日現在）で、同じ 2 河川の区域だけで数えると 61,937 人（+6%）でした。この表の日野市の flood は、ほかの河川（大栗川・三沢川）も含めて 65,330 人です。日立市（method = mesh_250m）は、洪水の浸水深 3m 以上が公表値 3,545 人に対し 3,378 人、土砂災害警戒区域等が 3,743 人に対し 3,639 人、津波が 9,231 人に対し 8,003 人でした。日立市の洪水の浸水深 3m 未満（公表値 10,333 人、この表 4,854 人）と浸水継続時間 12 時間以上（6,857 人、2,745 人）は大きく下回りました。日立市の計画は、茨城県が令和7年3月28日に指定した二級河川 8 本（宮田川・鮎川・桜川など）の区域を含みますが、国土数値情報の 2025 年度版にはこれらの河川がありません。都道府県が新しく指定した区域は、国土数値情報に入るまでこの表に入りません。公表値も推計で、作り方と基準の年は市ごとに違います。
+    精度: 市区町村が公表している区域内の人口と比べました。日野市の洪水（多摩川・浅川、想定最大規模）の公表値は 58,396 人（令和7年10月1日現在）で、同じ 2 河川の区域だけで数えると 61,937 人（+6%）でした。この表の日野市の flood は、ほかの河川（大栗川・三沢川）も含めて 65,330 人です。日立市（PLATEAU が無く、地理院の建物だけで推計した市）は、洪水の浸水深 3m 以上が公表値 3,545 人に対し 3,352 人、土砂災害警戒区域等が 3,743 人に対し 3,611 人、津波が 9,231 人に対し 7,964 人でした。日立市の洪水の浸水深 3m 未満（公表値 10,333 人、この表 5,059 人）と浸水継続時間 12 時間以上（6,857 人、2,720 人）は大きく下回りました。日立市の計画は、茨城県が令和7年3月28日に指定した二級河川 8 本（宮田川・鮎川・桜川など）の区域を含みますが、国土数値情報の 2025 年度版にはこれらの河川がありません。都道府県が新しく指定した区域は、国土数値情報に入るまでこの表に入りません。公表値も推計で、作り方と基準の年は市ごとに違います。
 
     出典: 国土交通省「国土数値情報（洪水浸水想定区域・津波浸水想定・高潮浸水想定区域・土砂災害警戒区域）」、総務省統計局「令和2年国勢調査」を Queria が加工して作成。
   en: |-
     Estimated population, households and population in three age groups living in flood, flood duration, house collapse, tsunami, storm surge and landslide hazard areas (National Land Numerical Information), by municipality (wards for designated cities). Each row is one municipality × type of hazard area (hazard_type) × class (class). Class all is the total of people in any class of that type.
 
-    A building of the building estimates (buildings.population_by_building) is counted in a hazard area when its representative point is inside the area polygon, with its population, households and population by age (method = building). When a building is in the areas of several rivers, or in both a warning and a special warning zone, it is counted once in the deepest (longest, most dangerous) class.
-
-    Municipalities without building estimates (no PLATEAU buildings) use the population, households and population by age of 250 m meshes (2020 Population Census) (method = mesh_250m). Each mesh is split into 4 × 4 cells, its people are divided equally among the cell centres, and each point is checked against the hazard areas. This assumes people live evenly within the mesh and is the same as apportioning by the share of the mesh area covered by the hazard area.
+    A building of the building estimates (buildings.population_by_building) is counted in a hazard area when its representative point is inside the area polygon, with its population, households and population by age When a building is in the areas of several rivers, or in both a warning and a special warning zone, it is counted once in the deepest (longest, most dangerous) class.
 
     Types and classes:
     - flood (flood inundation areas, maximum assumed rainfall), tsunami and storm_surge: depth_0m (under 0.5 m), depth_0_5m (0.5 to 3 m), depth_3m (3 to 5 m), depth_5m (5 m or more). Tsunami and storm surge classes differ by prefecture, so they are assigned by the lower bound of the class ("0.3 to 1 m" is depth_0m)
@@ -41,16 +36,15 @@ description:
 
     Limits of the estimate:
     - Population is from 2020 and hazard areas from the 2021 to 2025 editions
-    - A building that crosses the edge of an area is counted only on the side of its representative point. The errors of the building estimates (WAPE about 15% at 250 m meshes) carry over
-    - In mesh_250m municipalities, uneven settlement within a mesh is not reflected, and sums by area do not match the census population of the area
+    - A building that crosses the edge of an area is counted only on the side of its representative point. The errors of the building estimates carry over: the population-weighted WAPE at 250 m meshes is about 16% in municipalities with PLATEAU and about 27% in municipalities estimated from GSI buildings only
     - Only the hazard areas in National Land Numerical Information are included. Flood areas are those of rivers designated by the national and prefectural governments; areas made by municipalities and pluvial flooding are not included. Landslide zones of Kyoto and tsunami areas of Kagawa are not included, and some prefectures have not set storm surge areas. A missing row can mean no hazard area or an area that is not included
     - Areas are approximate and not legal documents. They cannot be used as grounds for explanations of important matters in real estate transactions
 
-    Accuracy: compared with the population in hazard areas published by municipalities. For flooding of the Tama and Asa rivers (maximum assumed rainfall) in Hino City, the published value is 58,396 (as of October 1, 2025); counting only the areas of these two rivers gives 61,937 (+6%). The flood rows of Hino in this table also include other rivers (Oguri and Misawa) and total 65,330. In Hitachi City (method = mesh_250m), flood depth of 3 m or more was 3,378 against a published 3,545, landslide warning zones 3,639 against 3,743, and tsunami 8,003 against 9,231. Flood depth under 3 m (published 10,333, this table 4,854) and flood duration of 12 hours or more (6,857 and 2,745) in Hitachi are much lower. The city's plan includes the areas of eight second-class rivers (such as the Miyata, Ayu and Sakura) designated by Ibaraki Prefecture on March 28, 2025, which are not in the 2025 edition of National Land Numerical Information. Areas newly designated by prefectures are not in this table until they are added to National Land Numerical Information. Published values are also estimates, and their methods and base years differ by municipality.
+    Accuracy: compared with the population in hazard areas published by municipalities. For flooding of the Tama and Asa rivers (maximum assumed rainfall) in Hino City, the published value is 58,396 (as of October 1, 2025); counting only the areas of these two rivers gives 61,937 (+6%). The flood rows of Hino in this table also include other rivers (Oguri and Misawa) and total 65,330. In Hitachi City (no PLATEAU, estimated from GSI buildings only), flood depth of 3 m or more was 3,352 against a published 3,545, landslide warning zones 3,611 against 3,743, and tsunami 7,964 against 9,231. Flood depth under 3 m (published 10,333, this table 5,059) and flood duration of 12 hours or more (6,857 and 2,720) in Hitachi are much lower. The city's plan includes the areas of eight second-class rivers (such as the Miyata, Ayu and Sakura) designated by Ibaraki Prefecture on March 28, 2025, which are not in the 2025 edition of National Land Numerical Information. Areas newly designated by prefectures are not in this table until they are added to National Land Numerical Information. Published values are also estimates, and their methods and base years differ by municipality.
 
     Source: Processed by Queria from "National Land Numerical Information (flood inundation areas, tsunami inundation, storm surge inundation areas, sediment disaster warning zones)" (Ministry of Land, Infrastructure, Transport and Tourism) and "2020 Population Census" (Statistics Bureau).
 
-primary_key: [city_code, hazard_type, class, method]
+primary_key: [city_code, hazard_type, class]
 topics:
 - 防災
 - 災害
@@ -62,7 +56,7 @@ topics:
 columns:
 - name: city_code
   title: 市区町村コード（5桁）
-  description: 地点が入る町丁・字等の市区町村
+  description: 建物が入る町丁・字等の市区町村
   entity: city
 - name: hazard_type
   title: 区域の種類
@@ -72,15 +66,11 @@ columns:
   title: 区分
   description: 浸水深・浸水継続時間・警戒区域の別。all はその種類のすべての区分の合計（重なりは 1 回だけ数える）。区分の意味はテーブルの説明にある
   dimension: categorical
-- name: method
-  title: 数え方
-  description: building（建物ごとの推計の建物の代表点で数えた）、mesh_250m（建物ごとの推計が無い市区町村で、250m メッシュの人口を面積の割合で按分した）
-  dimension: categorical
 - name: population
   title: 区域内の人口（推計）
 - name: households
   title: 区域内の世帯数（推計）
-  description: building は主世帯数（住宅に住む一般世帯）、mesh_250m は世帯総数
+  description: 主世帯数（住宅に住む一般世帯）
 - name: population_under_15
   title: 区域内の 15 歳未満の人口（推計）
 - name: population_65_over
@@ -90,10 +80,10 @@ columns:
   description: population_65_over の内数
 - name: buildings
   title: 区域内の建物数
-  description: 人口が配られた建物のうち区域に入る棟数。mesh_250m は 0
+  description: 人口が配られた建物のうち区域に入る棟数
 - name: population_share
   title: 区域内の人口の割合
-  description: population ÷ 同じ単位・同じ数え方の人口の合計
+  description: population ÷ 同じ単位の建物ごとの推計の人口の合計
 metrics:
 - name: population
   agg: sum
