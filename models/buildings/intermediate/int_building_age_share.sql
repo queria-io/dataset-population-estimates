@@ -1,11 +1,11 @@
-{# 町丁・字等 × 建物の区分 (building_group) ごとの、年齢 4 区分の人口の割合。
+{# 町丁・字等 × 建物の区分 (building_group) ごとの、男女・5 歳階級 (band 0 = 0〜4 歳 … 15 = 75 歳以上) の人口の割合。
 
    町丁・字等の男女・5 歳階級別人口 (令和2年国勢調査) を、町丁・字等の建物の区分ごとの人口 (int_building_population)
    に分ける。区分ごとの年齢の構成の目安 (全国で 1 つ) から始め、町丁・字等の男女・年齢の人口と、区分ごとの人口の
    両方に合うように交互に合わせる (反復比例調整)。全国の目安は合わせた結果から作り直し、これを繰り返す。
    町丁・字等に年齢の内訳が無いときは、市区町村の割合を使う。
 
-   share_* は区分の人口に対する割合。町丁・字等の区分の人口に掛けて足すと、町丁・字等の年齢別人口になる。 #}
+   share は区分の人口に対する割合 (区分ごとに足すと 1)。町丁・字等の区分の人口に掛けて足すと、町丁・字等の男女・年齢別人口になる。 #}
 {% set outer = var('buildings_age_outer_iterations') %}
 {% set inner = var('buildings_age_inner_iterations') %}
 
@@ -115,9 +115,7 @@ fitted AS MATERIALIZED (
 SELECT
     key_code,
     building_group,
-    SUM(value) FILTER (WHERE band <= 2) / ANY_VALUE(group_population) AS share_under_15,
-    SUM(value) FILTER (WHERE band BETWEEN 3 AND 12) / ANY_VALUE(group_population) AS share_15_64,
-    SUM(value) FILTER (WHERE band >= 13) / ANY_VALUE(group_population) AS share_65_over,
-    SUM(value) FILTER (WHERE band = 15) / ANY_VALUE(group_population) AS share_75_over
+    SPLIT_PART(cell, '_', 1) AS sex_code,
+    band,
+    value / group_population AS share
 FROM fitted
-GROUP BY key_code, building_group

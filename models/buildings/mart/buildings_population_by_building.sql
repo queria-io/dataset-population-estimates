@@ -45,5 +45,15 @@ SELECT
     allocation
 FROM {{ ref('int_building_population') }} AS p
 INNER JOIN {{ ref('int_buildings') }} USING (gml_id, key_code)
-LEFT JOIN {{ ref('int_building_age_share') }} AS a USING (key_code, building_group)
+LEFT JOIN (
+    SELECT
+        key_code,
+        building_group,
+        SUM(share) FILTER (WHERE band <= 2) AS share_under_15,
+        SUM(share) FILTER (WHERE band BETWEEN 3 AND 12) AS share_15_64,
+        SUM(share) FILTER (WHERE band >= 13) AS share_65_over,
+        SUM(share) FILTER (WHERE band = 15) AS share_75_over
+    FROM {{ ref('int_building_age_share') }}
+    GROUP BY key_code, building_group
+) AS a USING (key_code, building_group)
 ORDER BY city_code, key_code, gml_id
