@@ -1,4 +1,4 @@
-{# 町丁別の住民基本台帳がある地域 (東京都と6つの政令指定都市) で、どの年も人口の 95% 以上の
+{# 町丁別の住民基本台帳がある地域 (東京都と11の政令指定都市) で、どの年も人口の 95% 以上の
    町丁・字等を住基の町丁と照合できていること。
    名前の正規化 (int_town_registry_change) が壊れたり、住基の表の形が変わったりすると落ちる。 #}
 
@@ -7,10 +7,15 @@ WITH areas AS (
         CASE
             WHEN city_code LIKE '13%' THEN '東京都'
             WHEN city_code BETWEEN '01101' AND '01110' THEN '札幌市'
+            WHEN city_code BETWEEN '04101' AND '04105' THEN '仙台市'
+            WHEN city_code BETWEEN '11101' AND '11110' THEN 'さいたま市'
+            WHEN city_code BETWEEN '12101' AND '12106' THEN '千葉市'
             WHEN city_code BETWEEN '14101' AND '14118' THEN '横浜市'
             WHEN city_code BETWEEN '14131' AND '14137' THEN '川崎市'
             WHEN city_code BETWEEN '23101' AND '23116' THEN '名古屋市'
             WHEN city_code BETWEEN '28101' AND '28111' THEN '神戸市'
+            WHEN city_code BETWEEN '34101' AND '34108' THEN '広島市'
+            WHEN city_code BETWEEN '40101' AND '40109' THEN '北九州市'
             WHEN city_code BETWEEN '40131' AND '40137' THEN '福岡市'
         END AS area,
         year,

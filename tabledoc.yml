@@ -63,9 +63,27 @@ sources:
   - id: kawasaki-town
     title: 町丁別世帯数・人口（川崎市）
     url: https://www.city.kawasaki.jp/shisei/category/51-4-3-5-0-0-0-0-0-0.html
+  - id: sendai-town
+    title: 町名別年齢（各歳）別住民基本台帳人口（仙台市）
+    url: https://www.city.sendai.jp/chosatoke/shise/toke/jinko/chomebetsu.html
+  - id: saitama-town
+    title: 【さいたま市】町名別人口表（時系列結果）（埼玉県オープンデータポータルサイト）
+    url: https://opendata.pref.saitama.lg.jp/datasets/978
+  - id: chiba-town
+    title: 年齢別・町丁別・小学校区別人口（千葉市）
+    url: https://www.city.chiba.jp/sogoseisaku/sogoseisaku/kikaku/tokei/jinkou-jyuki.html
+  - id: chiba-town-past
+    title: 過去の町丁別人口及び世帯数（千葉市）
+    url: https://www.city.chiba.jp/sogoseisaku/sogoseisaku/kikaku/tokei/tyo-setai-jyuki_past.html
   - id: kobe-town
     title: 住民基本台帳に基づく人口（町丁目別・年齢別）（神戸市）
     url: https://www.city.kobe.lg.jp/a47946/shise/toke/toukei/jinkou/juukijinkou.html
+  - id: hiroshima-town
+    title: 人口・世帯数（町丁目別）（広島市）
+    url: https://www.city.hiroshima.lg.jp/shisei/toukei/1027844/1027845/1027846/1038151/index.html
+  - id: kitakyushu-town
+    title: 北九州市 各月町・世帯・男女・年齢別（区ごとのデータセット）（北九州市オープンデータ）
+    url: https://data.bodik.jp/organization/401005
   - id: nagoya-town
     title: 学区別、町丁目(字)別、世帯数、公簿人口(区別)（名古屋市）
     url: https://www.city.nagoya.jp/shisei/toukei/1003703/1003706/1003721/index.html
@@ -101,6 +119,18 @@ contributors:
     title: 札幌市
     url: https://www.city.sapporo.jp/
     roles: [rightsHolder]
+  - id: sendai
+    title: 仙台市
+    url: https://www.city.sendai.jp/
+    roles: [rightsHolder]
+  - id: saitama
+    title: さいたま市
+    url: https://www.city.saitama.lg.jp/
+    roles: [rightsHolder]
+  - id: chiba
+    title: 千葉市
+    url: https://www.city.chiba.jp/
+    roles: [rightsHolder]
   - id: yokohama
     title: 横浜市
     url: https://www.city.yokohama.lg.jp/
@@ -112,6 +142,14 @@ contributors:
   - id: kobe
     title: 神戸市
     url: https://www.city.kobe.lg.jp/
+    roles: [rightsHolder]
+  - id: hiroshima
+    title: 広島市
+    url: https://www.city.hiroshima.lg.jp/
+    roles: [rightsHolder]
+  - id: kitakyushu
+    title: 北九州市
+    url: https://www.city.kitakyushu.lg.jp/
     roles: [rightsHolder]
   - id: nagoya
     title: 名古屋市
