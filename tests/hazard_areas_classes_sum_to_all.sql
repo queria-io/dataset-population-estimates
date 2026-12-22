@@ -3,7 +3,6 @@ WITH t AS (
     SELECT
         key_code,
         hazard_type,
-        method,
         SUM(population) FILTER (WHERE class <> 'all') AS classes,
         SUM(population) FILTER (WHERE class = 'all') AS total,
         MAX(population_share) FILTER (WHERE class = 'all') AS share

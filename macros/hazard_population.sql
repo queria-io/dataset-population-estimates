@@ -1,41 +1,40 @@
-{#- 地点 (int_hazard_points) を units の列で束ね、区域の種類 × 区分ごとの人数と、束ねた単位の全体の人数を返す SELECT。
-    区分 all は、その種類のどの区分かに入る地点の合計 (重なりは 1 回だけ数える)。 -#}
+{#- 建物ごとの推計 (buildings_population_by_building) を units の列で束ね、区域の種類 × 区分ごとの人数と、
+    束ねた単位の全体の人口に対する割合を返す SELECT。
+    区分 all は、その種類のどれかの区分に入る建物の合計 (重なりは 1 回だけ数える)。 -#}
 {% macro hazard_population(units) %}
-WITH points AS (
-    SELECT * FROM {{ ref('int_hazard_points') }}
+WITH buildings AS (
+    SELECT * FROM {{ ref('buildings_population_by_building') }}
 ),
 
 totals AS (
-    SELECT {{ units }}, method, SUM(population) AS total_population
-    FROM points
+    SELECT {{ units }}, SUM(population_exact) AS total_population
+    FROM buildings
     GROUP BY ALL
 ),
 
-classified AS (
-    SELECT p.*, z.hazard_type, c.class
-    FROM points AS p
-    INNER JOIN {{ ref('int_hazard_point_zones') }} AS z USING (point_id)
+zones AS (
+    SELECT z.gml_id, z.hazard_type, c.class
+    FROM {{ ref('int_hazard_point_zones') }} AS z
     INNER JOIN {{ ref('stg_hazard_classes') }} AS c USING (hazard_type, class_rank)
     UNION ALL
-    SELECT p.*, z.hazard_type, 'all' AS class
-    FROM points AS p
-    INNER JOIN {{ ref('int_hazard_point_zones') }} AS z USING (point_id)
+    SELECT gml_id, hazard_type, 'all' AS class
+    FROM {{ ref('int_hazard_point_zones') }}
 )
 
 SELECT
     {{ units }},
-    hazard_type,
-    class,
-    method,
-    ROUND(SUM(population), 2) AS population,
-    ROUND(SUM(households), 2) AS households,
-    ROUND(SUM(population_under_15), 2) AS population_under_15,
-    ROUND(SUM(population_65_over), 2) AS population_65_over,
-    ROUND(SUM(population_75_over), 2) AS population_75_over,
-    COUNT(*) FILTER (WHERE method = 'building') AS buildings,
-    ROUND(SUM(population) / NULLIF(ANY_VALUE(t.total_population), 0), 4) AS population_share
-FROM classified
-INNER JOIN totals AS t USING ({{ units }}, method)
+    z.hazard_type,
+    z.class,
+    ROUND(SUM(b.population_exact), 2) AS population,
+    ROUND(SUM(b.households_exact), 2) AS households,
+    ROUND(SUM(b.population_under_15), 2) AS population_under_15,
+    ROUND(SUM(b.population_65_over), 2) AS population_65_over,
+    ROUND(SUM(b.population_75_over), 2) AS population_75_over,
+    COUNT(*) AS buildings,
+    ROUND(SUM(b.population_exact) / NULLIF(ANY_VALUE(t.total_population), 0), 4) AS population_share
+FROM zones AS z
+INNER JOIN buildings AS b USING (gml_id)
+INNER JOIN totals AS t USING ({{ units }})
 GROUP BY ALL
 ORDER BY ALL
 {% endmacro %}
