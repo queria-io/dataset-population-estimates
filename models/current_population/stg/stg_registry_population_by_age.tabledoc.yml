@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 住民基本台帳の市区町村・都道府県別、男女・5歳階級別の各年1月1日の人口 (2021 年から)
+hidden: true
