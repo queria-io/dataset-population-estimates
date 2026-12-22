@@ -1,17 +1,58 @@
 {# 町丁別の住民基本台帳がある地域の、国勢調査の町丁・字等ごとの住基の増減 (その年の1月1日 ÷ 2021 年1月1日)。
-   いまは東京都 (pref_tokyo.stats.town_population) だけ。
+   東京都 (pref_tokyo)、札幌市 (sapporo)、名古屋市 (nagoya)、福岡市 (fukuoka) の stats.town_population を使う。
+
+   時点: 各年の1月1日に最も近い時点 (前後 183 日以内) を使う。東京都と名古屋市は1月1日、札幌市は
+   1月1日 (2004 年から)、福岡市は 12 月末 (2023 年まで) と 9 月末 (2024 年から)。1月1日とのずれは、
+   mart で区市町村ごとに市区町村の住基の1月1日の合計に合わせるときに、区市町村の伸びの分は消える。
+   残るのは区市町村の中の町丁・字等の比の時点のずれだけ。
 
    住基の町丁には国勢調査の町丁・字等のコードが無いので、区市町村ごとに名前で照合する。
    名前は両方を同じ規則で正規化する: 全角の数字と括弧を半角に、空白を除き、括弧書き
-   (「(住居表示未実施地区)」など) と先頭の「大字」を除き、丁目の漢数字を算用数字に、「ケ」を「ヶ」にする。
-   同じ区市町村で正規化した名前が同じ住基の行は足す。年ごとに照合するので、町名が変わった町丁は
+   (「(住居表示未実施地区)」など) と先頭の「大字」を除き、「条」と「丁目」の前の漢数字を算用数字に、
+   「ケ」を「ヶ」にする。同じ区市町村で正規化した名前が同じ住基の行は足す。
+   名前が一致しない国勢調査の町丁・字等は、住基の「その名前 + N丁目」の行の和を当てる (国勢調査が
+   丁目をまとめて1つの町丁・字等にしている地域)。年ごとに照合するので、町名が変わった町丁は
    変わった年から照合できなくなる。 #}
 
-WITH registry AS (
-    SELECT year, city_code, street_address AS name, population_total AS population
+WITH registry_raw AS (
+    SELECT make_date(year, 1, 1) AS as_of_date, city_code, street_address AS name, population_total AS population
     FROM pref_tokyo.stats.town_population
     WHERE row_type = '町丁'
-      AND year >= 2021
+    UNION ALL
+    -- 名古屋市は町丁目の行と、その下の丁目・字の行の両方を持つ (名前が違うので二重にはならない)
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM nagoya.stats.town_population
+    WHERE row_type IN ('町丁目', '丁目・字')
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM sapporo.stats.town_population
+    WHERE row_type = '町丁目'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM fukuoka.stats.town_population
+    WHERE row_type = '町丁'
+),
+
+-- 区市町村ごとに、各年の1月1日に最も近い時点
+dates AS (
+    SELECT DISTINCT city_code, as_of_date FROM registry_raw
+),
+
+target_years AS (
+    SELECT d.city_code, y.year, d.as_of_date
+    FROM dates AS d
+    CROSS JOIN range(2021, (SELECT YEAR(MAX(as_of_date)) + 2 FROM dates)) AS y(year)
+    WHERE ABS(DATE_DIFF('day', d.as_of_date, make_date(y.year::INTEGER, 1, 1))) <= 183
+    QUALIFY ROW_NUMBER() OVER (
+        PARTITION BY d.city_code, y.year
+        ORDER BY ABS(DATE_DIFF('day', d.as_of_date, make_date(y.year::INTEGER, 1, 1))), d.as_of_date
+    ) = 1
+),
+
+registry AS (
+    SELECT t.year, r.city_code, r.name, r.population
+    FROM registry_raw AS r
+    INNER JOIN target_years AS t ON t.city_code = r.city_code AND t.as_of_date = r.as_of_date
 ),
 
 census AS (
@@ -27,14 +68,14 @@ names AS (
     SELECT DISTINCT name FROM census
 ),
 
--- 1〜49 の漢数字 (「一」「十」「二十三」…)
+-- 1〜99 の漢数字 (「一」「十」「二十三」…)
 kanji AS (
     SELECT
         n,
         CASE WHEN n >= 20 THEN SUBSTR('一二三四五六七八九', n // 10, 1) ELSE '' END
             || CASE WHEN n >= 10 THEN '十' ELSE '' END
             || CASE WHEN n % 10 > 0 THEN SUBSTR('一二三四五六七八九', n % 10, 1) ELSE '' END AS k
-    FROM range(1, 50) AS t(n)
+    FROM range(1, 100) AS t(n)
 ),
 
 stripped AS (
@@ -50,6 +91,19 @@ stripped AS (
     FROM names
 ),
 
+-- 「北一条西十五丁目」→「北1条西十五丁目」
+jou AS (
+    SELECT
+        s.name,
+        CASE
+            WHEN k.n IS NULL THEN s.s
+            ELSE REGEXP_REPLACE(s.s, '[一二三四五六七八九十]+条', k.n || '条')
+        END AS s
+    FROM stripped AS s
+    LEFT JOIN kanji AS k ON k.k = REGEXP_EXTRACT(s.s, '([一二三四五六七八九十]+)条', 1)
+),
+
+-- 「北1条西十五丁目」→「北1条西15丁目」
 normalized AS (
     SELECT
         s.name,
@@ -60,7 +114,7 @@ normalized AS (
             END,
             'ケ', 'ヶ'
         ) AS name_norm
-    FROM stripped AS s
+    FROM jou AS s
     LEFT JOIN kanji AS k ON k.k = REGEXP_EXTRACT(s.s, '([一二三四五六七八九十]+)丁目', 1)
 ),
 
@@ -69,14 +123,36 @@ registry_norm AS (
     FROM registry AS r
     INNER JOIN normalized AS n ON n.name = r.name
     GROUP BY ALL
+),
+
+census_norm AS (
+    SELECT c.key_code, c.city_code, n.name_norm
+    FROM census AS c
+    INNER JOIN normalized AS n ON n.name = c.name
+),
+
+-- 名前が一致すればその行、しなければ「その名前 + N丁目」の行の和
+matched AS (
+    SELECT c.key_code, r.year, r.population
+    FROM census_norm AS c
+    INNER JOIN registry_norm AS r ON r.city_code = c.city_code AND r.name_norm = c.name_norm
+    UNION ALL
+    SELECT c.key_code, r.year, SUM(r.population)
+    FROM census_norm AS c
+    INNER JOIN registry_norm AS r
+        ON r.city_code = c.city_code
+        AND REGEXP_FULL_MATCH(r.name_norm, '^' || REGEXP_ESCAPE(c.name_norm) || '[0-9]+丁目$')
+    WHERE NOT EXISTS (
+        SELECT 1 FROM registry_norm AS e
+        WHERE e.city_code = c.city_code AND e.name_norm = c.name_norm AND e.year = r.year
+    )
+    GROUP BY c.key_code, r.year
 )
 
 SELECT
-    c.key_code,
-    r.year,
-    r.population / f.population AS change
-FROM census AS c
-INNER JOIN normalized AS n ON n.name = c.name
-INNER JOIN registry_norm AS r ON r.city_code = c.city_code AND r.name_norm = n.name_norm
-INNER JOIN registry_norm AS f ON f.year = 2021 AND f.city_code = c.city_code AND f.name_norm = n.name_norm
+    m.key_code,
+    m.year,
+    m.population / f.population AS change
+FROM matched AS m
+INNER JOIN matched AS f ON f.key_code = m.key_code AND f.year = 2021
 WHERE f.population > 0

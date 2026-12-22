@@ -52,3 +52,15 @@ population_estimates:
           alias: pref_tokyo
           is_ducklake: true
           read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/sapporo/metadata.db"
+          alias: sapporo
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/nagoya/metadata.db"
+          alias: nagoya
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/fukuoka/metadata.db"
+          alias: fukuoka
+          is_ducklake: true
+          read_only: true
