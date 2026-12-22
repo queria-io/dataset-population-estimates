@@ -1,7 +1,7 @@
 """人口の推計データセットのビルド。
 
 元は Queria の公開データセット（e_stat・ipss）で、取得はしない。dbt だけを回す
-(daytime・household_income・household_spending・future_population)。
+(daytime・household_income・household_spending・future_population・current_population)。
 """
 
 import logging
