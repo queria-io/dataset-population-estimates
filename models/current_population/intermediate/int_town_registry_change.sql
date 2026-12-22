@@ -1,8 +1,10 @@
 {# 町丁別の住民基本台帳がある地域の、国勢調査の町丁・字等ごとの住基の増減 (その年の1月1日 ÷ 2021 年1月1日)。
-   東京都 (pref_tokyo)、札幌市 (sapporo)、名古屋市 (nagoya)、福岡市 (fukuoka) の stats.town_population を使う。
+   東京都 (pref_tokyo)、札幌市 (sapporo)、横浜市 (kanagawa_yokohama)、川崎市 (kanagawa_kawasaki)、
+   名古屋市 (nagoya)、神戸市 (kobe)、福岡市 (fukuoka) の stats.town_population を使う。
 
    時点: 各年の1月1日に最も近い時点 (前後 183 日以内) を使う。東京都と名古屋市は1月1日、札幌市は
-   1月1日 (2004 年から)、福岡市は 12 月末 (2023 年まで) と 9 月末 (2024 年から)。1月1日とのずれは、
+   1月1日 (2004 年から)、横浜市・川崎市・神戸市は 12 月末、福岡市は 12 月末 (2023 年まで) と
+   9 月末 (2024 年から)。1月1日とのずれは、
    mart で区市町村ごとに市区町村の住基の1月1日の合計に合わせるときに、区市町村の伸びの分は消える。
    残るのは区市町村の中の町丁・字等の比の時点のずれだけ。
 
@@ -19,7 +21,7 @@ WITH registry_raw AS (
     FROM pref_tokyo.stats.town_population
     WHERE row_type = '町丁'
     UNION ALL
-    -- 名古屋市は町丁目の行と、その下の丁目・字の行の両方を持つ (名前が違うので二重にはならない)
+    -- 名古屋市と横浜市は町丁目の行と、その下の丁目の行の両方を持つ (名前が違うので二重にはならない)
     SELECT as_of_date, city_code, street_address, population_total
     FROM nagoya.stats.town_population
     WHERE row_type IN ('町丁目', '丁目・字')
@@ -31,6 +33,18 @@ WITH registry_raw AS (
     SELECT as_of_date, city_code, street_address, population_total
     FROM fukuoka.stats.town_population
     WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM kanagawa_yokohama.stats.town_population
+    WHERE row_type IN ('町丁目', '丁目')
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM kanagawa_kawasaki.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM kobe.stats.town_population
+    WHERE row_type = '町丁目'
 ),
 
 -- 区市町村ごとに、各年の1月1日に最も近い時点

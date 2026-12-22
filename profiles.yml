@@ -64,3 +64,15 @@ population_estimates:
           alias: fukuoka
           is_ducklake: true
           read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/kanagawa_yokohama/metadata.db"
+          alias: kanagawa_yokohama
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/kanagawa_kawasaki/metadata.db"
+          alias: kanagawa_kawasaki
+          is_ducklake: true
+          read_only: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/kobe/metadata.db"
+          alias: kobe
+          is_ducklake: true
+          read_only: true
