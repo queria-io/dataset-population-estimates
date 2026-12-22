@@ -42,13 +42,21 @@ models:
         +materialized: ephemeral
       intermediate:
         +materialized: ephemeral
+        # future_population と current_population の mart が読み、current_population は 2 回使う。
+        # ephemeral だと使うたびに町丁 x 男女 x 階級 x 年を計算し直すので、hidden のテーブルに残す
+        int_small_area_cohort:
+          +materialized: table
       mart:
         +materialized: table
     current_population:
       stg:
         +materialized: ephemeral
+        # 公開中の e_stat の住基 (約 885 万行) を読む。複数のモデルが使うので hidden のテーブルに残す
+        stg_registry_population_by_age:
+          +materialized: table
+      # 1 つのクエリで推計を通して計算すると一時ファイルがディスクを使い切るので、段に分けて hidden のテーブルに残す
       intermediate:
-        +materialized: ephemeral
+        +materialized: table
       mart:
         +materialized: table
     buildings:
