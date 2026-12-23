@@ -2,11 +2,14 @@
    東京都 (pref_tokyo)、札幌市 (sapporo)、仙台市 (sendai)、さいたま市 (saitama)、千葉市 (chiba)、
    横浜市 (kanagawa_yokohama)、川崎市 (kanagawa_kawasaki)、名古屋市 (nagoya)、堺市 (sakai)、神戸市 (kobe)、
    広島市 (hiroshima)、北九州市 (kitakyushu)、福岡市 (fukuoka)、富山市 (toyama)、豊田市 (toyota)、
-   吹田市 (suita)、尼崎市 (amagasaki) の stats.town_population を使う。
+   吹田市 (suita)、尼崎市 (amagasaki)、函館市 (hakodate)、水戸市 (mito)、宇都宮市 (utsunomiya)、川越市 (saitama_kawagoe)、
+   柏市 (kashiwa)、福井市 (fukui)、岐阜市 (gifu) の stats.town_population を使う。
 
    時点: 各年の1月1日に最も近い時点 (前後 183 日以内) を使う。東京都・札幌市・仙台市・さいたま市・
-   名古屋市・豊田市は1月1日、千葉市・横浜市・川崎市・堺市・神戸市・広島市・富山市・吹田市は 12 月末、
-   北九州市・尼崎市は3月末、福岡市は 12 月末 (2023 年まで) と9月末 (2024 年から)。1月1日とのずれは、
+   名古屋市・豊田市・水戸市・川越市・福井市は1月1日、千葉市・横浜市・川崎市・堺市・神戸市・広島市・富山市・吹田市・
+   函館市は 12 月末、北九州市・尼崎市は3月末、福岡市は 12 月末 (2023 年まで) と9月末 (2024 年から)、宇都宮市は
+   3月末 (2022 年まで) と 12 月末 (2023 年から)、柏市は3月末 (2021 年) と 12 月末 (2022 年から)、岐阜市は前年の
+   10 月1日。1月1日とのずれは、
    mart で区市町村ごとに市区町村の住基の1月1日の合計に合わせるときに、区市町村の伸びの分は消える。
    残るのは区市町村の中の町丁・字等の比の時点のずれだけ。
 
@@ -95,6 +98,38 @@ WITH registry_raw AS (
     UNION ALL
     SELECT as_of_date, city_code, street_address, population_total
     FROM amagasaki.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    -- 函館市・水戸市・宇都宮市・川越市・柏市・福井市・岐阜市は町丁の行だけを使う。川越市・岐阜市は同じ名前の
+    -- 町丁の行が別の地区にもある (川越市は1つの町が複数の地区に分かれて載る)。名前ごとに足すので二重には
+    -- ならない。函館市は「東山町」と「東山1丁目」のように「〜町」と丁目の行が両方あるが、別の区域で名前が違うので
+    -- 二重にはならない
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM hakodate.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM mito.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM utsunomiya.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM saitama_kawagoe.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM kashiwa.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM fukui.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM gifu.stats.town_population
     WHERE row_type = '町丁'
 ),
 

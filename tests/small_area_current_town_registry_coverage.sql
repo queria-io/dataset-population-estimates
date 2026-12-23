@@ -1,4 +1,5 @@
-{# 町丁別の住民基本台帳がある地域 (東京都と12の政令指定都市、富山市・豊田市・吹田市・尼崎市) で、どの年も人口の 95% 以上の
+{# 町丁別の住民基本台帳がある地域 (東京都と12の政令指定都市、富山市・豊田市・吹田市・尼崎市・
+   函館市・水戸市・宇都宮市・川越市・柏市・福井市・岐阜市) で、どの年も人口の 95% 以上の
    町丁・字等を住基の町丁と照合できていること。
    名前の正規化 (int_town_registry_change) が壊れたり、住基の表の形が変わったりすると落ちる。 #}
 
@@ -22,6 +23,13 @@ WITH areas AS (
             WHEN city_code = '23211' THEN '豊田市'
             WHEN city_code = '27205' THEN '吹田市'
             WHEN city_code = '28202' THEN '尼崎市'
+            WHEN city_code = '01202' THEN '函館市'
+            WHEN city_code = '08201' THEN '水戸市'
+            WHEN city_code = '09201' THEN '宇都宮市'
+            WHEN city_code = '11201' THEN '川越市'
+            WHEN city_code = '12217' THEN '柏市'
+            WHEN city_code = '18201' THEN '福井市'
+            WHEN city_code = '21201' THEN '岐阜市'
         END AS area,
         year,
         estimation_method,
