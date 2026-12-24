@@ -3,13 +3,14 @@
    横浜市 (kanagawa_yokohama)、川崎市 (kanagawa_kawasaki)、名古屋市 (nagoya)、堺市 (sakai)、神戸市 (kobe)、
    広島市 (hiroshima)、北九州市 (kitakyushu)、福岡市 (fukuoka)、富山市 (toyama)、豊田市 (toyota)、
    吹田市 (suita)、尼崎市 (amagasaki)、函館市 (hakodate)、水戸市 (mito)、宇都宮市 (utsunomiya)、川越市 (saitama_kawagoe)、
-   柏市 (kashiwa)、福井市 (fukui)、岐阜市 (gifu) の stats.town_population を使う。
+   柏市 (kashiwa)、福井市 (fukui)、岐阜市 (gifu)、豊中市 (toyonaka)、久留米市 (kurume)、大津市 (otsu) の
+   stats.town_population を使う。
 
    時点: 各年の1月1日に最も近い時点 (前後 183 日以内) を使う。東京都・札幌市・仙台市・さいたま市・
-   名古屋市・豊田市・水戸市・川越市・福井市は1月1日、千葉市・横浜市・川崎市・堺市・神戸市・広島市・富山市・吹田市・
+   名古屋市・豊田市・水戸市・川越市・福井市・豊中市・久留米市は1月1日、千葉市・横浜市・川崎市・堺市・神戸市・広島市・富山市・吹田市・
    函館市は 12 月末、北九州市・尼崎市は3月末、福岡市は 12 月末 (2023 年まで) と9月末 (2024 年から)、宇都宮市は
    3月末 (2022 年まで) と 12 月末 (2023 年から)、柏市は3月末 (2021 年) と 12 月末 (2022 年から)、岐阜市は前年の
-   10 月1日。1月1日とのずれは、
+   10 月1日、大津市は3月末 (2024 年まで) と前年の9月末 (2025 年から)。1月1日とのずれは、
    mart で区市町村ごとに市区町村の住基の1月1日の合計に合わせるときに、区市町村の伸びの分は消える。
    残るのは区市町村の中の町丁・字等の比の時点のずれだけ。
 
@@ -130,6 +131,22 @@ WITH registry_raw AS (
     UNION ALL
     SELECT as_of_date, city_code, street_address, population_total
     FROM gifu.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    -- 豊中市・久留米市・大津市は町丁の行だけを使う。大津市は2つの学区に分かれる町丁に「(堅田)」のように学区を
+    -- 括弧書きで付けている。名前ごとに足すので二重にはならない。大津市の 2021 年までの小さい町丁が近隣と
+    -- 合算された行 (「A・B」) は国勢調査の町丁・字等の名前と一致せず、その町丁は照合できない。
+    -- 久留米市は全市の行が無く、町丁の行だけがある
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM toyonaka.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM kurume.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM otsu.stats.town_population
     WHERE row_type = '町丁'
 ),
 
