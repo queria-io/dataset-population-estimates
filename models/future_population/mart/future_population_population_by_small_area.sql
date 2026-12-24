@@ -6,7 +6,7 @@ WITH area AS (
         ANY_VALUE(prefecture) AS prefecture,
         ANY_VALUE(city_and_county) AS city_and_county,
         ANY_VALUE(area_name) AS area_name,
-        SUM(population) AS population_2020
+        SUM(population)::BIGINT AS population_2020
     FROM {{ ref('stg_small_area') }}
     GROUP BY key_code
 )

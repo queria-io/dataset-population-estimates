@@ -11,7 +11,7 @@ SELECT
     city_and_county,
     CASE sex WHEN 'male' THEN '1' ELSE '2' END AS sex_code,
     LEAST(age_from // 5, 15) AS band,
-    SUM(population) AS population
+    SUM(population)::BIGINT AS population
 FROM e_stat.resident_registry.population_by_age_and_city_annual
 WHERE resident_kind = 'total'
   AND sex <> 'total'
