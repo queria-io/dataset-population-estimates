@@ -152,6 +152,39 @@ sources:
   - id: otsu-town
     title: 地域・年齢別人口【町丁別】（大津市オープンデータ、BODIK）
     url: https://data.bodik.jp/organization/252018
+  - id: asahikawa-town
+    title: 旭川市の世帯数及び人口（オープンデータ）（旭川市）
+    url: https://www.city.asahikawa.hokkaido.jp/700/jouhouseisaku/jouhouseisaku004/d056285.html
+  - id: aomori-town
+    title: 住所(小字)別人口集計表（青森市オープンデータ）
+    url: https://www.city.aomori.aomori.jp/shisei/jouhokoukai/opendata/1006195/1006205.html
+  - id: koshigaya-town
+    title: 住民基本台帳人口（越谷市、埼玉県オープンデータポータル）
+    url: https://opendata.pref.saitama.lg.jp/datasets?organization_id=43
+  - id: kanazawa-town
+    title: 町丁別・５歳ごと人口・世帯数（金沢市オープンデータポータル）
+    url: https://catalog-data.city.kanazawa.ishikawa.jp/dataset/172014-machi-betu-5sai
+  - id: kofu-town
+    title: 住民基本台帳人口・世帯数（甲府市）
+    url: https://www.city.kofu.lg.jp/k027/p005772.html
+  - id: nara-town
+    title: 町別世帯数、人口（奈良市統計書「統計なら」）
+    url: https://www.city.nara.lg.jp/soshiki/7/9175.html
+  - id: tottori-town
+    title: 町別世帯数・人口（鳥取市）
+    url: https://www.city.tottori.lg.jp/page/1012.html
+  - id: matsue-town
+    title: 松江市統計情報データベース（松江市）
+    url: https://ntoukei2.city.matsue.shimane.jp/data
+  - id: kurashiki-town
+    title: 町名別5歳区切り人口（倉敷市）
+    url: https://www.city.kurashiki.okayama.jp/cityinfo/statistics/1002688/1012466/index.html
+  - id: fukuyama-town
+    title: 町別人口（福山市オープンデータ）
+    url: https://data.city.fukuyama.hiroshima.jp/dataset/population_town
+  - id: shimonoseki-town
+    title: 人口と世帯数（町名別）（下関市）
+    url: https://www.city.shimonoseki.lg.jp/soshiki/134/1189.html
 
 contributors:
   - id: stat
@@ -277,6 +310,50 @@ contributors:
   - id: otsu
     title: 大津市
     url: https://www.city.otsu.lg.jp/
+    roles: [rightsHolder]
+  - id: asahikawa
+    title: 旭川市
+    url: https://www.city.asahikawa.hokkaido.jp/
+    roles: [rightsHolder]
+  - id: aomori
+    title: 青森市
+    url: https://www.city.aomori.aomori.jp/
+    roles: [rightsHolder]
+  - id: koshigaya
+    title: 越谷市
+    url: https://www.city.koshigaya.saitama.jp/
+    roles: [rightsHolder]
+  - id: kanazawa
+    title: 金沢市
+    url: https://www4.city.kanazawa.lg.jp/
+    roles: [rightsHolder]
+  - id: kofu
+    title: 甲府市
+    url: https://www.city.kofu.lg.jp/
+    roles: [rightsHolder]
+  - id: nara
+    title: 奈良市
+    url: https://www.city.nara.lg.jp/
+    roles: [rightsHolder]
+  - id: tottori
+    title: 鳥取市
+    url: https://www.city.tottori.lg.jp/
+    roles: [rightsHolder]
+  - id: matsue
+    title: 松江市
+    url: https://www.city.matsue.lg.jp/
+    roles: [rightsHolder]
+  - id: kurashiki
+    title: 倉敷市
+    url: https://www.city.kurashiki.okayama.jp/
+    roles: [rightsHolder]
+  - id: fukuyama
+    title: 福山市
+    url: https://www.city.fukuyama.hiroshima.jp/
+    roles: [rightsHolder]
+  - id: shimonoseki
+    title: 下関市
+    url: https://www.city.shimonoseki.lg.jp/
     roles: [rightsHolder]
 
 spatial_coverage: [JP]
