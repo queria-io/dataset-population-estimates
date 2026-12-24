@@ -4,8 +4,9 @@
    旭川市・青森市・越谷市・金沢市・甲府市・奈良市・
    鳥取市・松江市・倉敷市・福山市・下関市) で、どの年も人口の 95% 以上の
    町丁・字等を住基の町丁と照合できていること。
-   旭川市・福山市・奈良市は住基の公開が年の途中までしか無く、最新の時点がその年の1月1日の前後 183 日に入らない
-   年がある。その年は最後に照合できた年の値を延ばす (town_registry_extended) ので、この3市だけは延ばした値も照合できたものとして数える。
+   旭川市・福山市・奈良市は、住基の最新の時点が1月1日の前後 183 日に入らない年がある。その年は最後に照合できた
+   年の値を延ばす (town_registry_extended) ので、この3市だけ、推計の最後の年に照合できた町丁・字等が無ければ、
+   その年は延ばした値も照合できたものとして数える。それより前の年は、ほかの地域と同じく town_registry だけを数える。
    名前の正規化 (int_town_registry_change) が壊れたり、住基の表の形が変わったりすると落ちる。 #}
 
 WITH areas AS (
@@ -54,16 +55,33 @@ WITH areas AS (
         estimation_method,
         population_exact
     FROM {{ ref('current_population_population_by_small_area') }}
+),
+
+last_matched AS (
+    SELECT area, MAX(year) AS last_year
+    FROM areas
+    WHERE estimation_method = 'town_registry'
+    GROUP BY area
+),
+
+final_year AS (
+    SELECT MAX(year) AS year FROM areas
 )
 
 SELECT
-    area,
-    year,
-    SUM(population_exact) FILTER (
-        WHERE estimation_method = 'town_registry'
-            OR (estimation_method = 'town_registry_extended' AND area IN ('旭川市', '福山市', '奈良市'))
-    ) / SUM(population_exact) AS matched_share
-FROM areas
-WHERE area IS NOT NULL
-GROUP BY area, year
+    a.area,
+    a.year,
+    SUM(a.population_exact) FILTER (
+        WHERE a.estimation_method = 'town_registry'
+            OR (
+                a.estimation_method = 'town_registry_extended'
+                AND a.area IN ('旭川市', '福山市', '奈良市')
+                AND a.year > l.last_year
+                AND a.year = (SELECT year FROM final_year)
+            )
+    ) / SUM(a.population_exact) AS matched_share
+FROM areas AS a
+LEFT JOIN last_matched AS l ON l.area = a.area
+WHERE a.area IS NOT NULL
+GROUP BY a.area, a.year
 HAVING matched_share IS NULL OR matched_share < 0.95

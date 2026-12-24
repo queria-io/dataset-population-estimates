@@ -342,11 +342,11 @@ census_norm AS (
 
 -- 名前が一致すればその行、しなければ「その名前 + N丁目」の行の和
 matched_name AS (
-    SELECT c.key_code, r.year, r.population
+    SELECT c.key_code, r.year, r.population, 'name' AS match_type, c.name_norm AS census_name, r.name_norm AS registry_name
     FROM census_norm AS c
     INNER JOIN registry_norm AS r ON r.city_code = c.city_code AND r.name_norm = c.name_norm
     UNION ALL
-    SELECT c.key_code, r.year, SUM(r.population)
+    SELECT c.key_code, r.year, SUM(r.population), 'chome', c.name_norm, c.name_norm || 'N丁目'
     FROM census_norm AS c
     INNER JOIN registry_norm AS r
         ON r.city_code = c.city_code
@@ -355,7 +355,7 @@ matched_name AS (
         SELECT 1 FROM registry_norm AS e
         WHERE e.city_code = c.city_code AND e.name_norm = c.name_norm AND e.year = r.year
     )
-    GROUP BY c.key_code, r.year
+    GROUP BY c.key_code, r.year, c.name_norm
 ),
 
 -- どの年も名前でも丁目の和でも照合できない国勢調査の町丁・字等は、名前が「住基の名前 + 何か」の形なら、
@@ -363,7 +363,7 @@ matched_name AS (
 -- 1つに決め (当てはまる名前が複数あれば最も長いもの)、どの年もその町の行を使う。年ごとに当てる町が変わると、
 -- 増減の分子と分母が別の町になるため。「X1」と「X10」のように数字が続く名前は当てない
 parent AS (
-    SELECT c.key_code, c.city_code, r.name_norm
+    SELECT c.key_code, c.city_code, c.name_norm AS census_name, r.name_norm
     FROM census_norm AS c
     INNER JOIN registry_norm AS r
         ON r.city_code = c.city_code
@@ -376,9 +376,9 @@ parent AS (
 ),
 
 matched AS (
-    SELECT key_code, year, population FROM matched_name
+    SELECT * FROM matched_name
     UNION ALL
-    SELECT p.key_code, r.year, r.population
+    SELECT p.key_code, r.year, r.population, 'parent', p.census_name, p.name_norm
     FROM parent AS p
     INNER JOIN registry_norm AS r ON r.city_code = p.city_code AND r.name_norm = p.name_norm
 )
@@ -386,7 +386,12 @@ matched AS (
 SELECT
     m.key_code,
     m.year,
-    m.population / f.population AS change
+    m.population / f.population AS change,
+    -- 照合のしかた ('name': 名前が一致、'chome': 丁目の和、'parent': 小字や区に分かれた町) と、
+    -- 照合した国勢調査・住基の正規化した名前。検査 (small_area_current_town_registry_parent) が使う
+    m.match_type,
+    m.census_name,
+    m.registry_name
 FROM matched AS m
 INNER JOIN matched AS f ON f.key_code = m.key_code AND f.year = 2021
 WHERE f.population > 0
