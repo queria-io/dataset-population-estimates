@@ -243,3 +243,24 @@ population_estimates:
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/gifu/tables/"
             OVERRIDE_DATA_PATH: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/toyonaka/metadata.db"
+          alias: toyonaka
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/toyonaka/tables/"
+            OVERRIDE_DATA_PATH: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/kurume/metadata.db"
+          alias: kurume
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/kurume/tables/"
+            OVERRIDE_DATA_PATH: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/otsu/metadata.db"
+          alias: otsu
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/otsu/tables/"
+            OVERRIDE_DATA_PATH: true
