@@ -40,224 +40,226 @@ population_estimates:
             # 1 つも生成されない。fdl commit はインライン化された行を断るので、常に切る
             DATA_INLINING_ROW_LIMIT: 0
         # 推計の元にする Queria の公開データセット。読むだけ
-        - path: "ducklake:https://data.queria.io/datasets/queria/e_stat/metadata.db"
+        # UPSTREAM_<名前> は main.py が決める、ビルドの始めの公開中のバージョン (versions/<ID>/)。
+        # 固定しないと、ビルドの途中で上流が公開し直されたときに読めなくなる
+        - path: "ducklake:https://data.queria.io/datasets/queria/e_stat/{{ env_var('UPSTREAM_E_STAT', '') }}metadata.db"
           alias: e_stat
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/e_stat/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/ipss/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/ipss/{{ env_var('UPSTREAM_IPSS', '') }}metadata.db"
           alias: ipss
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/ipss/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/plateau/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/plateau/{{ env_var('UPSTREAM_PLATEAU', '') }}metadata.db"
           alias: plateau
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/plateau/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/gsi/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/gsi/{{ env_var('UPSTREAM_GSI', '') }}metadata.db"
           alias: gsi
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/gsi/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/nlftp/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/nlftp/{{ env_var('UPSTREAM_NLFTP', '') }}metadata.db"
           alias: nlftp
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/nlftp/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/pref_tokyo/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/pref_tokyo/{{ env_var('UPSTREAM_PREF_TOKYO', '') }}metadata.db"
           alias: pref_tokyo
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/pref_tokyo/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/sapporo/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/sapporo/{{ env_var('UPSTREAM_SAPPORO', '') }}metadata.db"
           alias: sapporo
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/sapporo/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/nagoya/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/nagoya/{{ env_var('UPSTREAM_NAGOYA', '') }}metadata.db"
           alias: nagoya
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/nagoya/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/fukuoka/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/fukuoka/{{ env_var('UPSTREAM_FUKUOKA', '') }}metadata.db"
           alias: fukuoka
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/fukuoka/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/kanagawa_yokohama/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/kanagawa_yokohama/{{ env_var('UPSTREAM_KANAGAWA_YOKOHAMA', '') }}metadata.db"
           alias: kanagawa_yokohama
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/kanagawa_yokohama/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/kanagawa_kawasaki/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/kanagawa_kawasaki/{{ env_var('UPSTREAM_KANAGAWA_KAWASAKI', '') }}metadata.db"
           alias: kanagawa_kawasaki
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/kanagawa_kawasaki/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/kobe/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/kobe/{{ env_var('UPSTREAM_KOBE', '') }}metadata.db"
           alias: kobe
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/kobe/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/sendai/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/sendai/{{ env_var('UPSTREAM_SENDAI', '') }}metadata.db"
           alias: sendai
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/sendai/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/saitama/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/saitama/{{ env_var('UPSTREAM_SAITAMA', '') }}metadata.db"
           alias: saitama
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/saitama/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/chiba/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/chiba/{{ env_var('UPSTREAM_CHIBA', '') }}metadata.db"
           alias: chiba
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/chiba/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/hiroshima/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/hiroshima/{{ env_var('UPSTREAM_HIROSHIMA', '') }}metadata.db"
           alias: hiroshima
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/hiroshima/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/kitakyushu/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/kitakyushu/{{ env_var('UPSTREAM_KITAKYUSHU', '') }}metadata.db"
           alias: kitakyushu
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/kitakyushu/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/sakai/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/sakai/{{ env_var('UPSTREAM_SAKAI', '') }}metadata.db"
           alias: sakai
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/sakai/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/toyama/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/toyama/{{ env_var('UPSTREAM_TOYAMA', '') }}metadata.db"
           alias: toyama
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/toyama/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/toyota/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/toyota/{{ env_var('UPSTREAM_TOYOTA', '') }}metadata.db"
           alias: toyota
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/toyota/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/suita/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/suita/{{ env_var('UPSTREAM_SUITA', '') }}metadata.db"
           alias: suita
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/suita/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/amagasaki/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/amagasaki/{{ env_var('UPSTREAM_AMAGASAKI', '') }}metadata.db"
           alias: amagasaki
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/amagasaki/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/hakodate/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/hakodate/{{ env_var('UPSTREAM_HAKODATE', '') }}metadata.db"
           alias: hakodate
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/hakodate/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/mito/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/mito/{{ env_var('UPSTREAM_MITO', '') }}metadata.db"
           alias: mito
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/mito/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/utsunomiya/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/utsunomiya/{{ env_var('UPSTREAM_UTSUNOMIYA', '') }}metadata.db"
           alias: utsunomiya
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/utsunomiya/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/saitama_kawagoe/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/saitama_kawagoe/{{ env_var('UPSTREAM_SAITAMA_KAWAGOE', '') }}metadata.db"
           alias: saitama_kawagoe
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/saitama_kawagoe/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/kashiwa/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/kashiwa/{{ env_var('UPSTREAM_KASHIWA', '') }}metadata.db"
           alias: kashiwa
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/kashiwa/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/fukui/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/fukui/{{ env_var('UPSTREAM_FUKUI', '') }}metadata.db"
           alias: fukui
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/fukui/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/gifu/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/gifu/{{ env_var('UPSTREAM_GIFU', '') }}metadata.db"
           alias: gifu
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/gifu/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/toyonaka/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/toyonaka/{{ env_var('UPSTREAM_TOYONAKA', '') }}metadata.db"
           alias: toyonaka
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/toyonaka/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/kurume/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/kurume/{{ env_var('UPSTREAM_KURUME', '') }}metadata.db"
           alias: kurume
           is_ducklake: true
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/kurume/tables/"
             OVERRIDE_DATA_PATH: true
-        - path: "ducklake:https://data.queria.io/datasets/queria/otsu/metadata.db"
+        - path: "ducklake:https://data.queria.io/datasets/queria/otsu/{{ env_var('UPSTREAM_OTSU', '') }}metadata.db"
           alias: otsu
           is_ducklake: true
           read_only: true
