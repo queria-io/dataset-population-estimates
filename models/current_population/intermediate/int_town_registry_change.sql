@@ -3,12 +3,15 @@
    横浜市 (kanagawa_yokohama)、川崎市 (kanagawa_kawasaki)、名古屋市 (nagoya)、堺市 (sakai)、神戸市 (kobe)、
    広島市 (hiroshima)、北九州市 (kitakyushu)、福岡市 (fukuoka)、富山市 (toyama)、豊田市 (toyota)、
    吹田市 (suita)、尼崎市 (amagasaki)、函館市 (hakodate)、水戸市 (mito)、宇都宮市 (utsunomiya)、川越市 (saitama_kawagoe)、
-   柏市 (kashiwa)、福井市 (fukui)、岐阜市 (gifu)、豊中市 (toyonaka)、久留米市 (kurume)、大津市 (otsu) の
+   柏市 (kashiwa)、福井市 (fukui)、岐阜市 (gifu)、豊中市 (toyonaka)、久留米市 (kurume)、大津市 (otsu)、
+   旭川市 (asahikawa)、青森市 (aomori)、越谷市 (koshigaya)、金沢市 (kanazawa)、甲府市 (kofu)、奈良市 (nara)、
+   鳥取市 (tottori)、松江市 (matsue)、倉敷市 (kurashiki)、福山市 (fukuyama)、下関市 (shimonoseki) の
    stats.town_population を使う。
 
    時点: 各年の1月1日に最も近い時点 (前後 183 日以内) を使う。東京都・札幌市・仙台市・さいたま市・
-   名古屋市・豊田市・水戸市・川越市・福井市・豊中市・久留米市は1月1日、千葉市・横浜市・川崎市・堺市・神戸市・広島市・富山市・吹田市・
-   函館市は 12 月末、北九州市・尼崎市は3月末、福岡市は 12 月末 (2023 年まで) と9月末 (2024 年から)、宇都宮市は
+   名古屋市・豊田市・水戸市・川越市・福井市・豊中市・久留米市・旭川市・青森市・越谷市・金沢市は1月1日、千葉市・横浜市・川崎市・
+   堺市・神戸市・広島市・富山市・吹田市・函館市・甲府市・鳥取市・松江市・倉敷市・下関市は 12 月末、北九州市・尼崎市・福山市は3月末、
+   奈良市は4月1日、福岡市は 12 月末 (2023 年まで) と9月末 (2024 年から)、宇都宮市は
    3月末 (2022 年まで) と 12 月末 (2023 年から)、柏市は3月末 (2021 年) と 12 月末 (2022 年から)、岐阜市は前年の
    10 月1日、大津市は3月末 (2024 年まで) と前年の9月末 (2025 年から)。1月1日とのずれは、
    mart で区市町村ごとに市区町村の住基の1月1日の合計に合わせるときに、区市町村の伸びの分は消える。
@@ -20,7 +23,9 @@
    名前の末尾の「第」の後の漢数字を算用数字に (「十」を使う書き方と「一〇」のような位取りの書き方の両方)、
    「ケ」を「ヶ」にする。同じ区市町村で正規化した名前が同じ住基の行は足す。
    名前が一致しない国勢調査の町丁・字等は、住基の「その名前 + N丁目」の行の和を当てる (国勢調査が
-   丁目をまとめて1つの町丁・字等にしている地域)。年ごとに照合するので、町名が変わった町丁は
+   丁目をまとめて1つの町丁・字等にしている地域)。どの年もそのどちらでも照合できない国勢調査の町丁・字等は、
+   名前が「住基の名前 + 何か」の形なら、2021 年の住基で決めたその町の行を当てる (国勢調査が住基の町を小字や区に
+   分けている地域。増減はその町と同じになる)。年ごとに照合するので、町名が変わった町丁は
    変わった年から照合できなくなる。 #}
 
 WITH registry_raw AS (
@@ -147,6 +152,53 @@ WITH registry_raw AS (
     UNION ALL
     SELECT as_of_date, city_code, street_address, population_total
     FROM otsu.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    -- 旭川市・青森市・越谷市・金沢市・甲府市・奈良市・鳥取市・松江市・倉敷市・福山市・下関市は町丁の行だけを使う。
+    -- 越谷市・奈良市は地区の行を、倉敷市は地区と小地区の行を、松江市・鳥取市は地域の行を町丁の上に持つ。
+    -- 金沢市は同じ名前の町丁の行が 2 つある町がある。名前ごとに足すので二重にはならない
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM asahikawa.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM aomori.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM koshigaya.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM kanazawa.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM kofu.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM nara.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM tottori.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM matsue.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM kurashiki.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM fukuyama.stats.town_population
+    WHERE row_type = '町丁'
+    UNION ALL
+    SELECT as_of_date, city_code, street_address, population_total
+    FROM shimonoseki.stats.town_population
     WHERE row_type = '町丁'
 ),
 
@@ -289,12 +341,12 @@ census_norm AS (
 ),
 
 -- 名前が一致すればその行、しなければ「その名前 + N丁目」の行の和
-matched AS (
-    SELECT c.key_code, r.year, r.population
+matched_name AS (
+    SELECT c.key_code, r.year, r.population, 'name' AS match_type, c.name_norm AS census_name, r.name_norm AS registry_name
     FROM census_norm AS c
     INNER JOIN registry_norm AS r ON r.city_code = c.city_code AND r.name_norm = c.name_norm
     UNION ALL
-    SELECT c.key_code, r.year, SUM(r.population)
+    SELECT c.key_code, r.year, SUM(r.population), 'chome', c.name_norm, c.name_norm || 'N丁目'
     FROM census_norm AS c
     INNER JOIN registry_norm AS r
         ON r.city_code = c.city_code
@@ -303,13 +355,43 @@ matched AS (
         SELECT 1 FROM registry_norm AS e
         WHERE e.city_code = c.city_code AND e.name_norm = c.name_norm AND e.year = r.year
     )
-    GROUP BY c.key_code, r.year
+    GROUP BY c.key_code, r.year, c.name_norm
+),
+
+-- どの年も名前でも丁目の和でも照合できない国勢調査の町丁・字等は、名前が「住基の名前 + 何か」の形なら、
+-- その住基の町の行を当てる (国勢調査が住基の町を小字や区に分けている地域)。当てる住基の町は 2021 年の住基で
+-- 1つに決め (当てはまる名前が複数あれば最も長いもの)、どの年もその町の行を使う。年ごとに当てる町が変わると、
+-- 増減の分子と分母が別の町になるため。「X1」と「X10」のように数字が続く名前は当てない
+parent AS (
+    SELECT c.key_code, c.city_code, c.name_norm AS census_name, r.name_norm
+    FROM census_norm AS c
+    INNER JOIN registry_norm AS r
+        ON r.city_code = c.city_code
+        AND r.year = 2021
+        AND STARTS_WITH(c.name_norm, r.name_norm)
+        AND c.name_norm <> r.name_norm
+        AND NOT (REGEXP_MATCHES(r.name_norm, '[0-9]$') AND REGEXP_MATCHES(SUBSTR(c.name_norm, LENGTH(r.name_norm) + 1), '^[0-9]'))
+    WHERE c.key_code NOT IN (SELECT key_code FROM matched_name)
+    QUALIFY ROW_NUMBER() OVER (PARTITION BY c.key_code ORDER BY LENGTH(r.name_norm) DESC) = 1
+),
+
+matched AS (
+    SELECT * FROM matched_name
+    UNION ALL
+    SELECT p.key_code, r.year, r.population, 'parent', p.census_name, p.name_norm
+    FROM parent AS p
+    INNER JOIN registry_norm AS r ON r.city_code = p.city_code AND r.name_norm = p.name_norm
 )
 
 SELECT
     m.key_code,
     m.year,
-    m.population / f.population AS change
+    m.population / f.population AS change,
+    -- 照合のしかた ('name': 名前が一致、'chome': 丁目の和、'parent': 小字や区に分かれた町) と、
+    -- 照合した国勢調査・住基の正規化した名前。検査 (small_area_current_town_registry_parent) が使う
+    m.match_type,
+    m.census_name,
+    m.registry_name
 FROM matched AS m
 INNER JOIN matched AS f ON f.key_code = m.key_code AND f.year = 2021
 WHERE f.population > 0
