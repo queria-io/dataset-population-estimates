@@ -12,18 +12,3 @@
 - 買い物客・観光客は含みません（公表昼間人口も同じです）
 
 mesh_code は、e_stat の境界データ boundary.mesh_1km_boundaries と同じ体系です。
-
-## English
-
-The daytime population, nighttime population, and daytime-to-nighttime population ratio of each 1 km mesh (third-order mesh). The daytime population is an estimate.
-
-The daytime population is not published for units smaller than a municipality. This table splits the published value of each municipality (2020 Population Census, System of Social and Demographic Statistics A6101 to A6106) into "people who stay in the place" and "people who work or attend school there", and allocates them to meshes: the former in proportion to the nighttime population of the mesh, and the latter in proportion to the number of employees of the mesh (2016 Economic Census for Business Activity). The allocation is normalized within each municipality, so the total for each municipality matches the published daytime population (A6107).
-
-A mesh that straddles municipalities is assigned entirely to the municipality that contains its center point.
-
-Limits of the estimate:
-- The number of employees is from the 2016 Economic Census and covers all industries A to R (excluding S, public administration). Areas where government offices are concentrated come out small
-- Inflow for school attendance is approximated by the distribution of employees, because public open data has no number of students by school location
-- Shoppers and tourists are not included (the published daytime population does not include them either)
-
-mesh_code uses the same system as mesh_1km_boundaries in the e_stat boundary data.
