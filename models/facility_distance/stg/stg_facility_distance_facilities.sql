@@ -6,11 +6,14 @@
    medical_institution  医療機関。保険医療機関の一覧 (mhlw、毎月) の医科の病院と診療所で、現存のもの。
                         歯科と薬局は含まない
 
+   is_approximate_location は、位置が町・大字・丁目までしか決まっていない施設 (医療機関のうち、所在地の検索が
+   番地・街区まで届かなかったもの)。食料品店は false。
+
    Python モデル (int_facility_distance_by_building) は ephemeral のモデルを ref できないので、テーブルにする。 #}
 
 {{ config(materialized='table') }}
 
-SELECT 'food_store' AS facility_type, latitude, longitude
+SELECT 'food_store' AS facility_type, latitude, longitude, FALSE AS is_approximate_location
 FROM poi.places.places
 WHERE latitude IS NOT NULL
   AND status <> 'closed'
@@ -20,7 +23,11 @@ WHERE latitude IS NOT NULL
   )
 
 UNION ALL
-SELECT 'medical_institution', latitude, longitude
+SELECT
+    'medical_institution',
+    latitude,
+    longitude,
+    geocoding_level NOT IN ('residence_number', 'land_number', 'block_number')
 FROM mhlw.health_insurance.insured_institutions
 WHERE latitude IS NOT NULL
   AND fee_schedule = '医科'
