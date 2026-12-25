@@ -21,8 +21,10 @@ population_estimates:
         custom_user_agent: "{{ env_var('QUERIA_USER_AGENT', '') }}"
       # incremental のモデルが公開中のデータファイルを読むときに、リポジトリのトークンを付ける。
       # 非公開のデータセットはトークンが無いと 404 になる (shared/scripts/fdl_read.py)
+      # road_distance.py (道路距離の計算) を Python モデルが読めるように、リポジトリの直下も足す
       module_paths:
         - shared/scripts
+        - .
       plugins:
         - module: fdl_read
       # fdl clone が作った作業場のカタログ (SQLite) に書く。新しいデータファイルは
@@ -76,6 +78,20 @@ population_estimates:
           read_only: true
           options:
             DATA_PATH: "https://data.queria.io/datasets/queria/nlftp/tables/"
+            OVERRIDE_DATA_PATH: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/poi/{{ env_var('UPSTREAM_POI', '') }}metadata.db"
+          alias: poi
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/poi/tables/"
+            OVERRIDE_DATA_PATH: true
+        - path: "ducklake:https://data.queria.io/datasets/queria/mhlw/{{ env_var('UPSTREAM_MHLW', '') }}metadata.db"
+          alias: mhlw
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/mhlw/tables/"
             OVERRIDE_DATA_PATH: true
         - path: "ducklake:https://data.queria.io/datasets/queria/pref_tokyo/{{ env_var('UPSTREAM_PREF_TOKYO', '') }}metadata.db"
           alias: pref_tokyo

@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 建物ごとの最寄りの食料品店と医療機関までの道路距離
+hidden: true

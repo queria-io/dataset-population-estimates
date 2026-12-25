@@ -1,0 +1,83 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 250m メッシュ別 食料品店・医療機関まで一定の距離を超える人口（推計）
+  en: Estimated population beyond a given distance from food stores and medical institutions by 250 m mesh
+description:
+  ja: |-
+    最寄りの食料品店と医療機関までの道路距離が 500m・1km を超える所に住む人口（総数・65 歳以上・75 歳以上）を、市区町村 × 250m メッシュごとに推計したテーブルです。
+
+    - 1 行が 1 つの市区町村 × 250m メッシュ × 施設の種類（facility_type: food_store 食料品店、medical_institution 医科の病院と診療所）です
+    - 距離の遠さだけを数えた値です。自動車を使えるかどうかは見ていないので、買い物や通院に困っている人の数ではありません
+    - 一覧に無い施設があると遠い人が実際より多く出ます。医療機関の約 18% は位置が町・大字・丁目までしか決まっておらず、population_approximate_location が population に近い地域は距離がずれている可能性が高いです
+
+    推計の手順、精度、限界の全文は、このテーブルのガイドにあります。
+
+    出典: 総務省統計局「令和2年国勢調査」、国土地理院「国土地理院最適化ベクトルタイル」、地方厚生局「保険医療機関・保険薬局の指定一覧」、Queria の店舗・施設データセット（poi）を Queria が加工して作成。
+  en: |-
+    Estimated population (total, aged 65 and over, aged 75 and over) living more than 500 m and more than 1 km by road from the nearest food store and the nearest medical institution, by municipality × 250 m mesh.
+
+    - Each row is one municipality × 250 m mesh × type of facility (facility_type: food_store, or medical_institution for hospitals and medical clinics)
+    - The values count distance only. Access to a car is not considered, so they are not the number of people who have difficulty shopping or visiting a doctor
+    - A facility missing from the lists makes more people look far away. About 18% of medical institutions are located only to the town or block level; where population_approximate_location is close to population, distances are likely to be off
+
+    The full method, accuracy and limits are in the guide for this table.
+
+    Source: Processed by Queria from "2020 Population Census" (Statistics Bureau), "GSI Optimized Vector Tiles" (Geospatial Information Authority of Japan), "Lists of designated insurance medical institutions and pharmacies" (Regional Bureaus of Health and Welfare), and the Queria places dataset (poi).
+primary_key: [city_code, mesh_code, facility_type]
+topics:
+- 買い物
+- 医療
+- 高齢者
+- 人口
+- 推計
+columns:
+- name: city_code
+  title: 市区町村コード（5桁）
+  description: 建物が入る町丁・字等の市区町村
+  entity: city
+- name: mesh_code
+  title: 250m メッシュコード
+  description: 建物の代表点が入る 4 分の 1 地域メッシュ（10 桁）。市区町村の境をまたぐメッシュは市区町村ごとに行が分かれる
+  entity: mesh
+- name: facility_type
+  title: 施設の種類
+  description: food_store（食料品店）、medical_institution（医療機関。医科の病院と診療所）
+  dimension: categorical
+- name: population
+  title: 人口（推計）
+  description: 建物ごとの推計の人口の合計
+- name: population_65_over
+  title: 65 歳以上の人口（推計）
+- name: population_75_over
+  title: 75 歳以上の人口（推計）
+  description: population_65_over の内数
+- name: population_beyond_500m
+  title: 最寄りの施設まで 500m を超える人口（推計）
+  description: 道路距離。1km を超える人口を含む
+- name: population_65_over_beyond_500m
+  title: 最寄りの施設まで 500m を超える 65 歳以上の人口（推計）
+- name: population_75_over_beyond_500m
+  title: 最寄りの施設まで 500m を超える 75 歳以上の人口（推計）
+- name: population_beyond_1000m
+  title: 最寄りの施設まで 1km を超える人口（推計）
+  description: 道路距離
+- name: population_65_over_beyond_1000m
+  title: 最寄りの施設まで 1km を超える 65 歳以上の人口（推計）
+- name: population_75_over_beyond_1000m
+  title: 最寄りの施設まで 1km を超える 75 歳以上の人口（推計）
+- name: mean_distance_m
+  title: 最寄りの施設までの道路距離の平均（m）
+  description: 人口で重みを付けた平均。道路で施設につながらない建物を除く
+- name: population_approximate_location
+  title: 最寄りの施設の位置が粗い人口（推計）
+  description: 最寄りの施設の位置が町・大字・丁目までしか決まっていない建物の人口。population に対する割合が高い地域は、距離の値が実際とずれている可能性が高い。食料品店は 0
+metrics:
+- name: population_beyond_500m
+  agg: sum
+  expr: population_beyond_500m
+- name: population_65_over_beyond_500m
+  agg: sum
+  expr: population_65_over_beyond_500m
+- name: population_65_over_beyond_1000m
+  agg: sum
+  expr: population_65_over_beyond_1000m
