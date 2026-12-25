@@ -22,5 +22,8 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       dataset_name: population_estimates
+      # 建物ごとの道路距離 (facility_distance) を都道府県ごとに計算するので、既定の 90 分では終わらない。
+      # それ以外のモデルが約 70 分、道路距離が約 1.5 時間の見込み
+      timeout_minutes: 240
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

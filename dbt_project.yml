@@ -59,6 +59,24 @@ models:
         +materialized: table
       mart:
         +materialized: table
+        # 1 つの年の、近くのメッシュの行だけを Range で読めるよう、年 × 1 次メッシュごとのファイルに分け、行グループを
+        # 小さくする (DuckDB が書ける最小の 2,048 行)。行グループの大きさはスキーマに付ける (dbt は __dbt_tmp に書いてから
+        # 改名するので、テーブルに付けても効かない)。同じスキーマの他の表に効かないよう、書いた後に既定の大きさへ戻す。
+        # 分けて書く間は 1 スレッドにし、書き出しの区切りを行グループの倍数にして、行の並びを保つ
+        current_population_population_by_mesh_250m:
+          +partitioned_by: [year, mesh_80km_code]
+          +pre-hook:
+            - sql: "CREATE SCHEMA IF NOT EXISTS population_estimates.current_population"
+              transaction: false
+            - sql: "CALL population_estimates.set_option('parquet_row_group_size', 2048, schema => 'current_population')"
+              transaction: false
+            - "SET threads = 1"
+            - "SET partitioned_write_flush_threshold = 491520"
+          +post-hook:
+            - "RESET threads"
+            - "RESET partitioned_write_flush_threshold"
+            - sql: "CALL population_estimates.set_option('parquet_row_group_size', 122880, schema => 'current_population')"
+              transaction: false
     buildings:
       stg:
         +materialized: ephemeral
