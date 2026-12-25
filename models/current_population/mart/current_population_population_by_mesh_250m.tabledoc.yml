@@ -1,0 +1,68 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 250m メッシュ別の各年1月1日の人口（推計）
+  en: Estimated population on January 1 of each year by 250 m mesh
+description:
+  ja: |-
+    250m メッシュごとの、2021 年から住民基本台帳の最新の年までの各年1月1日の人口と年齢区分別の人口の推計です。1 行が 1 つの 250m メッシュと 1 つの年です。
+
+    - 町丁・字等別の推計（current_population.population_by_small_area）を、町丁の中の建物の推計人口の割合でメッシュに配った値です
+    - 町丁の中の人の分布は 2020 年のまま変わらないとみなします。同じ町丁の中で新しい住宅が建った場所の増加は、町丁の全体に配られます
+    - 値は国勢調査の水準です。住民基本台帳の人数ではありません
+
+    推計の手順と限界の全文は、このテーブルのガイドにあります。
+  en: |-
+    Estimates of the population and the population by age group of each 250 m mesh on January 1 of each year, from 2021 to the latest year of the Basic Resident Register. Each row is one 250 m mesh in one year.
+
+    - The estimates by town and block area (current_population.population_by_small_area) are distributed to meshes by the share of the estimated population of the buildings in each area
+    - The distribution of people within an area is assumed to stay as it was in 2020. Growth from new housing in one part of an area is spread over the whole area
+    - Values are at the census level. They are not Basic Resident Register counts
+
+    The full method and limits are in the guide for this table.
+primary_key: [mesh_code, year]
+topics:
+- 推計
+- 人口
+- 住民基本台帳
+- メッシュ
+- 商圏分析
+columns:
+- name: mesh_code
+  title: 250m メッシュコード
+  description: 4 分の 1 地域メッシュ（10 桁）。人口が 0 人のメッシュは行が無い
+  entity: mesh
+- name: mesh_80km_code
+  title: 1 次メッシュコード
+  description: mesh_code の上 4 桁。範囲を絞ると速く読める
+- name: year
+  title: 年
+- name: reference_date
+  title: 時点（各年1月1日）
+- name: population
+  title: 人口（人、推計）
+  description: 年齢 3 区分の合計を小数第1位に丸めた値。年をまたいで足さない
+- name: population_under_15
+  title: 15歳未満の人口（人、推計）
+- name: population_15_64
+  title: 15〜64歳の人口（人、推計）
+- name: population_65_over
+  title: 65歳以上の人口（人、推計）
+- name: population_75_over
+  title: 75歳以上の人口（人、推計）
+  description: population_65_over の内数
+metrics:
+- name: population
+  agg: sum
+  expr: population
+- name: population_under_15
+  agg: sum
+  expr: population_under_15
+- name: population_15_64
+  agg: sum
+  expr: population_15_64
+- name: population_65_over
+  agg: sum
+  expr: population_65_over
+- name: population_75_over
+  agg: sum
+  expr: population_75_over

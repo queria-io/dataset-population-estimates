@@ -13,3 +13,15 @@ models:
       - name: population_exact
         data_tests:
           - not_null
+  - name: current_population_population_by_mesh_250m
+    access: public
+    columns:
+      - name: mesh_code
+        data_tests:
+          - not_null
+      - name: year
+        data_tests:
+          - not_null
+      - name: population
+        data_tests:
+          - not_null
