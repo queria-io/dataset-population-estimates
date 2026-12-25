@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: facility_distance_population_by_mesh_250m
+    access: public
+    columns:
+      - name: mesh_code
+        data_tests:
+          - not_null
+      - name: population
+        data_tests:
+          - not_null
+  - name: facility_distance_population_by_city
+    access: public
+    columns:
+      - name: city_code
+        data_tests:
+          - not_null
+      - name: population
+        data_tests:
+          - not_null

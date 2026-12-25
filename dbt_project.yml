@@ -80,6 +80,14 @@ models:
         +materialized: table
       mart:
         +materialized: table
+    facility_distance:
+      # 施設の一覧と建物の代表点は Python モデルが読むので、テーブルに残す
+      stg:
+        +materialized: table
+      intermediate:
+        +materialized: table
+      mart:
+        +materialized: table
 
 vars:
   # 公開名からスキーマ名・データセット名・mart_ を外す (shared/macros/generate_alias_name.sql)
