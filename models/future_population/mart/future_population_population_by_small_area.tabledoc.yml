@@ -29,38 +29,74 @@ topics:
 - 商圏分析
 columns:
 - name: key_code
-  title: 町丁・字等コード
-  description: e_stat の境界データ boundary.small_area_boundaries の key_code と同じ体系
+  title:
+    ja: 町丁・字等コード
+    en: Town and block area code
+  description:
+    ja: e_stat の境界データ boundary.small_area_boundaries の key_code と同じ体系
+    en: Same code system as key_code of the e_stat boundary data boundary.small_area_boundaries
   entity: small_area
 - name: city_code
-  title: 市区町村コード（5桁）
-  description: 政令指定都市は区のコード
+  title:
+    ja: 市区町村コード（5桁）
+    en: Municipality code (5 digits)
+  description:
+    ja: 政令指定都市は区のコード
+    en: Ward codes for designated cities
   entity: city
 - name: prefecture
-  title: 都道府県名
+  title:
+    ja: 都道府県名
+    en: Prefecture name
 - name: city_and_county
-  title: 市区町村名
+  title:
+    ja: 市区町村名
+    en: Municipality name
 - name: area_name
-  title: 町丁・字等名
+  title:
+    ja: 町丁・字等名
+    en: Town and block area name
 - name: year
-  title: 年
+  title:
+    ja: 年
+    en: Year
 - name: population
-  title: 人口（人、推計）
-  description: 小数第1位に丸めた値。合計するときは population_exact を使う。年をまたいで足さない
+  title:
+    ja: 人口（人、推計）
+    en: Population (persons, estimate)
+  description:
+    ja: 小数第1位に丸めた値。合計するときは population_exact を使う。年をまたいで足さない
+    en: Value rounded to 1 decimal place. Use population_exact for sums. Do not add across years
 - name: population_exact
-  title: 人口（丸める前、推計）
+  title:
+    ja: 人口（丸める前、推計）
+    en: Population (before rounding, estimate)
 - name: population_under_15
-  title: 15歳未満の人口（人、推計）
+  title:
+    ja: 15歳未満の人口（人、推計）
+    en: Population under 15 (persons, estimate)
 - name: population_15_64
-  title: 15〜64歳の人口（人、推計）
+  title:
+    ja: 15〜64歳の人口（人、推計）
+    en: Population aged 15-64 (persons, estimate)
 - name: population_65_over
-  title: 65歳以上の人口（人、推計）
+  title:
+    ja: 65歳以上の人口（人、推計）
+    en: Population aged 65 and over (persons, estimate)
 - name: population_75_over
-  title: 75歳以上の人口（人、推計）
-  description: population_65_over の内数
+  title:
+    ja: 75歳以上の人口（人、推計）
+    en: Population aged 75 and over (persons, estimate)
+  description:
+    ja: population_65_over の内数
+    en: Included in population_65_over
 - name: population_2020
-  title: 2020年の人口（人）
-  description: 令和2年国勢調査。境界データの人口
+  title:
+    ja: 2020年の人口（人）
+    en: Population in 2020 (persons)
+  description:
+    ja: 令和2年国勢調査。境界データの人口
+    en: 2020 (Reiwa 2) Population Census. Population in the boundary data
 metrics:
 - name: population
   agg: sum

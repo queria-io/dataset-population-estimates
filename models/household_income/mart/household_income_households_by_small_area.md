@@ -20,26 +20,3 @@ local_share_ratio は市区町村の分布で配分した世帯の割合で、re
 - 2020 年以降に世帯が大きく動いた地域（避難指示が解除された福島県の町村など）は、2020 年の世帯数と 2023 年の分布が食い違いやすくなります
 
 key_code は、e_stat の境界データ boundary.small_area_boundaries の key_code と同じ体系で、地図に載せるときはそのテーブルと結合します。9 桁（字）と 11 桁（丁目）の両方を持ち、1 つの地点はどちらか一方にだけ入ります。
-
-## English
-
-Estimated number of households in each town and block area (small area of the national census) by annual household income class (10 classes). The table is in long format: one town and block area has 10 rows, one per income class.
-
-The ordinary households of a town and block area (2020 Population Census small area tabulation, ordinary households living in housing) are divided by housing tenure into owner-occupied, privately rented, and other rented housing (public, UR, public corporation, and company housing). Each group is multiplied by the income distribution of the same tenure in the municipality (the ward for designated cities) from the 2023 Housing and Land Survey, and the results are summed. Areas with many owner-occupied homes come out with higher income, and areas with many privately rented homes come out lower. The income classes add up to the number of ordinary households in the town and block area.
-
-How the income distribution is chosen:
-- For a municipality listed in the Housing and Land Survey (all cities, special wards, wards of designated cities, and populous towns and villages), the distribution of that municipality is used
-- For a town or village that is not listed, the distribution is what remains of the prefecture after subtracting the listed municipalities
-- When the number of primary households for a tenure is small (fewer than 1,000), the distribution of the prefecture is used
-
-local_share_ratio is the share of households allocated with the municipality distribution, and remainder_share_ratio is the share allocated with the remainder distribution.
-
-Limits of the estimate:
-- Within a municipality, the income distribution is assumed to be the same in every town and block area with the same tenure. The difference between an upscale residential area and a housing complex in the same municipality appears only as far as their tenure differs
-- The Housing and Land Survey has no "unknown" income class, so households with unknown income are allocated with the same distribution as households with known income
-- The number of households is from 2020 and the income distribution from the 2023 survey, so data from different years are combined
-- The Housing and Land Survey is a sample survey, and the original distribution values are also estimates
-- A town and block area whose census figures are suppressed because of few households has 0 households, and those households are included in the area they were merged into within the same municipality (another chome of the same aza, the aza itself, or a town and block area outside the aza). Suppressed areas are few and the merged areas come out larger, but the municipality total matches. When the merged area is the aza itself and is not in the boundary data, the households are allocated to the chome under the aza by population. Households of an aza that has no chome in the boundary data have nowhere to be allocated and drop out (in 2020, 1 aza and 2 households in Otaru City)
-- In areas where households changed greatly after 2020 (for example, towns and villages in Fukushima Prefecture where evacuation orders were lifted), the 2020 household count and the 2023 distribution tend to differ
-
-key_code uses the same system as key_code in the e_stat boundary data boundary.small_area_boundaries; join with that table to put the data on a map. It has both 9-digit codes (aza) and 11-digit codes (chome), and each location appears under only one of them.
