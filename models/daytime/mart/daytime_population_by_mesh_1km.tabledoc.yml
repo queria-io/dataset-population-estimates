@@ -28,35 +28,71 @@ topics:
 - GIS
 columns:
 - name: mesh_code
-  title: 3次メッシュコード（8桁）
+  title:
+    ja: 3次メッシュコード（8桁）
+    en: 3rd-level mesh code (8 digits)
   entity: mesh
 - name: city_code
-  title: 按分に使った市区町村コード（5桁）
-  description: メッシュの中心点が入る市区町村。中心点がどの町丁・字等にも入らないメッシュ（離島・海上など）は NULL で、昼間人口 = 夜間人口になる
+  title:
+    ja: 按分に使った市区町村コード（5桁）
+    en: Municipality code used for apportionment (5 digits)
+  description:
+    ja: メッシュの中心点が入る市区町村。中心点がどの町丁・字等にも入らないメッシュ（離島・海上など）は NULL で、昼間人口 = 夜間人口になる
+    en: Municipality containing the center point of the mesh. Meshes whose center point falls in no town and block area (remote islands, at sea, etc.) are NULL, and daytime population = nighttime population
   entity: city
 - name: nighttime_population
-  title: 夜間人口
-  description: 令和2年国勢調査の人口総数。推計ではない
+  title:
+    ja: 夜間人口
+    en: Nighttime population
+  description:
+    ja: 令和2年国勢調査の人口総数。推計ではない
+    en: Total population from the 2020 (Reiwa 2) Population Census. Not an estimate
 - name: daytime_population
-  title: 昼間人口（推計）
-  description: 整数に丸めた値。市区町村ごとに合計すると、丸めの分を除いて公表昼間人口に一致する
+  title:
+    ja: 昼間人口（推計）
+    en: Daytime population (estimated)
+  description:
+    ja: 整数に丸めた値。市区町村ごとに合計すると、丸めの分を除いて公表昼間人口に一致する
+    en: Value rounded to an integer. Summed by municipality, matches the published daytime population except for rounding
 - name: daytime_ratio
-  title: 昼夜間人口比率（％）
-  description: 昼間人口 ÷ 夜間人口 × 100。夜間人口が 0 のメッシュは NULL
+  title:
+    ja: 昼夜間人口比率（％）
+    en: Daytime-nighttime population ratio (%)
+  description:
+    ja: 昼間人口 ÷ 夜間人口 × 100。夜間人口が 0 のメッシュは NULL
+    en: Daytime population ÷ nighttime population × 100. NULL for meshes with a nighttime population of 0
 - name: daytime_night_diff
-  title: 昼夜間人口差
-  description: 昼間人口 − 夜間人口。正なら流入が多い
+  title:
+    ja: 昼夜間人口差
+    en: Daytime-nighttime population difference
+  description:
+    ja: 昼間人口 − 夜間人口。正なら流入が多い
+    en: Daytime population − nighttime population. Positive means a large inflow
 - name: employees
-  title: 従業者数
-  description: 平成28年経済センサス‐活動調査の A～R 全産業。推計ではない
+  title:
+    ja: 従業者数
+    en: Number of persons employed
+  description:
+    ja: 平成28年経済センサス‐活動調査の A～R 全産業。推計ではない
+    en: All industries A~R of the Heisei 28 Economic Census for Business Activity. Not an estimate
 - name: establishments
-  title: 事業所数
-  description: 平成28年経済センサス‐活動調査の A～R 全産業。推計ではない
+  title:
+    ja: 事業所数
+    en: Number of establishments
+  description:
+    ja: 平成28年経済センサス‐活動調査の A～R 全産業。推計ではない
+    en: All industries A~R of the Heisei 28 Economic Census for Business Activity. Not an estimate
 - name: daytime_population_exact
-  title: 昼間人口（推計、丸める前）
-  description: 丸める前の値。市区町村ごとに合計すると公表昼間人口にちょうど一致する
+  title:
+    ja: 昼間人口（推計、丸める前）
+    en: Daytime population (estimated, before rounding)
+  description:
+    ja: 丸める前の値。市区町村ごとに合計すると公表昼間人口にちょうど一致する
+    en: Value before rounding. Summed by municipality, it exactly matches the published daytime population
 - name: geometry
-  title: メッシュポリゴン
+  title:
+    ja: メッシュポリゴン
+    en: Mesh polygon
   description: 'CRS: EPSG:4612'
 metrics:
 - name: nighttime_population

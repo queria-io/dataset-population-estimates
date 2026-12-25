@@ -30,50 +30,104 @@ topics:
 - 商圏分析
 columns:
 - name: key_code
-  title: 小地域コード
-  description: 都道府県2桁 + 市区町村3桁 + 町丁・字等。e_stat の boundary.small_area_boundaries の key_code と同じ
+  title:
+    ja: 小地域コード
+    en: Small area code
+  description:
+    ja: 都道府県2桁 + 市区町村3桁 + 町丁・字等。e_stat の boundary.small_area_boundaries の key_code と同じ
+    en: 2-digit prefecture + 3-digit municipality + town and block area. Same as key_code in boundary.small_area_boundaries of e_stat
   entity: small_area
 - name: city_code
-  title: 市区町村コード（5桁）
+  title:
+    ja: 市区町村コード（5桁）
+    en: Municipality code (5 digits)
   entity: city
 - name: prefecture
-  title: 都道府県名
+  title:
+    ja: 都道府県名
+    en: Prefecture name
 - name: city_and_county
-  title: 市区町村名
+  title:
+    ja: 市区町村名
+    en: Municipality name
 - name: area_name
-  title: 町丁・字等の名称
+  title:
+    ja: 町丁・字等の名称
+    en: Town and block area name
 - name: income_class_code
-  title: 世帯の年間収入階級コード
-  description: 01 100万円未満 〜 11 1500万円以上の10区分（04 は欠番）。e_stat の housing_survey.households_by_income_class_and_tenure_and_city と同じコード
+  title:
+    ja: 世帯の年間収入階級コード
+    en: Annual household income class code
+  description:
+    ja: 01 100万円未満 〜 11 1500万円以上の10区分（04 は欠番）。e_stat の housing_survey.households_by_income_class_and_tenure_and_city と同じコード
+    en: 01 under 1 million yen to 11 15 million yen or more in 10 classes (04 is a missing number). Same codes as e_stat's housing_survey.households_by_income_class_and_tenure_and_city
 - name: income_class
-  title: 世帯の年間収入階級
+  title:
+    ja: 世帯の年間収入階級
+    en: Annual household income class
 - name: income_lower
-  title: 年収階級の下限（万円）
-  description: この金額以上
+  title:
+    ja: 年収階級の下限（万円）
+    en: Lower limit of annual income class (ten thousand yen)
+  description:
+    ja: この金額以上
+    en: This amount or more
 - name: income_upper
-  title: 年収階級の上限（万円）
-  description: この金額未満。1500万円以上の行は NULL
+  title:
+    ja: 年収階級の上限（万円）
+    en: Upper limit of annual income class (ten thousand yen)
+  description:
+    ja: この金額未満。1500万円以上の行は NULL
+    en: Less than this amount. NULL for the "1500万円以上" (15 million yen or more) row
 - name: households
-  title: 世帯数（推計）
-  description: 小数第1位に丸めた値。10 階級を足しても general_households に一致しません。合計を取るときは households_exact を使う
+  title:
+    ja: 世帯数（推計）
+    en: Number of households (estimate)
+  description:
+    ja: 小数第1位に丸めた値。10 階級を足しても general_households に一致しません。合計を取るときは households_exact を使う
+    en: Value rounded to 1 decimal place. Adding up the 10 classes does not match general_households. Use households_exact for totals
 - name: households_exact
-  title: 世帯数（推計、丸める前）
-  description: 年収階級を足すと general_households にちょうど一致する
+  title:
+    ja: 世帯数（推計、丸める前）
+    en: Number of households (estimate, before rounding)
+  description:
+    ja: 年収階級を足すと general_households にちょうど一致する
+    en: Adding up the annual income classes exactly matches general_households
 - name: general_households
-  title: 一般世帯数
-  description: 令和2年国勢調査の小地域集計の住宅に住む一般世帯数。年収階級の10行に同じ値が入る。秘匿で合算先の字に入った世帯は、字の下の丁目に人口で配ってあるので小数になる
+  title:
+    ja: 一般世帯数
+    en: Number of private households
+  description:
+    ja: 令和2年国勢調査の小地域集計の住宅に住む一般世帯数。年収階級の10行に同じ値が入る。秘匿で合算先の字に入った世帯は、字の下の丁目に人口で配ってあるので小数になる
+    en: Number of private households living in dwellings from the small area tabulation of the 2020 (Reiwa 2) Population Census. The same value appears in the 10 rows of income classes. Households moved into a combined aza due to suppression are distributed by population to the chome under the aza, so the value can be a decimal
 - name: is_secret
-  title: 秘匿の町丁・字等
-  description: true なら国勢調査で世帯が少なく秘匿された町丁・字等。国勢調査では世帯数が 0 だが、誰も住んでいないのではなく、その世帯は同じ市区町村の中の合算先に入っている。合算先が境界に無い字のときは、人口で配った世帯数が入る
+  title:
+    ja: 秘匿の町丁・字等
+    en: Suppressed town and block areas
+  description:
+    ja: true なら国勢調査で世帯が少なく秘匿された町丁・字等。国勢調査では世帯数が 0 だが、誰も住んでいないのではなく、その世帯は同じ市区町村の中の合算先に入っている。合算先が境界に無い字のときは、人口で配った世帯数が入る
+    en: If true, a town and block area suppressed in the Population Census because it has few households. Its number of households in the census is 0, but this does not mean that no one lives there; its households are included in the area it was merged into within the same municipality. When the merge destination is an aza with no boundary, the number of households distributed by population is filled in
 - name: households_share
-  title: 世帯の割合
-  description: households ÷ general_households。一般世帯が 0 の町丁・字等は NULL
+  title:
+    ja: 世帯の割合
+    en: Share of households
+  description:
+    ja: households ÷ general_households。一般世帯が 0 の町丁・字等は NULL
+    en: households ÷ general_households. NULL for town and block areas (small areas) with 0 private households
 - name: local_share_ratio
-  title: 市区町村の分布で配った割合
-  description: 0〜1。その町丁・字等の世帯のうち、その市区町村 (政令指定都市は区) の分布で配った割合。一般世帯が 0 の町丁・字等は NULL
+  title:
+    ja: 市区町村の分布で配った割合
+    en: Share distributed by municipal distribution
+  description:
+    ja: 0〜1。その町丁・字等の世帯のうち、その市区町村 (政令指定都市は区) の分布で配った割合。一般世帯が 0 の町丁・字等は NULL
+    en: 0-1. Share of households of the town and block area that were allocated using the distribution of its municipality (ward for designated cities). NULL for town and block areas with 0 private households
 - name: remainder_share_ratio
-  title: 都道府県の残りの分布で配った割合
-  description: 0〜1。都道府県から住宅・土地統計調査に載る市区町村を引いた残りの分布で配った割合。1 − local_share_ratio − remainder_share_ratio が都道府県の分布で配った割合。一般世帯が 0 の町丁・字等は NULL
+  title:
+    ja: 都道府県の残りの分布で配った割合
+    en: Share allocated by the distribution of the rest of the prefecture
+  description:
+    ja: 0〜1。都道府県から住宅・土地統計調査に載る市区町村を引いた残りの分布で配った割合。1 − local_share_ratio − remainder_share_ratio が都道府県の分布で配った割合。一般世帯が 0 の町丁・字等は NULL
+    en: 0-1. Share allocated using the distribution of the remainder after subtracting from the prefecture the municipalities listed in the Housing and Land Survey. 1 − local_share_ratio − remainder_share_ratio is the share allocated using the prefecture distribution. NULL for town and block areas with 0 private households
 metrics:
 - name: households
   agg: sum

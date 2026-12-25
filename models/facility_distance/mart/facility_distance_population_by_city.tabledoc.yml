@@ -32,21 +32,31 @@ topics:
 - 推計
 columns:
 - name: city_code
-  title: 市区町村コード（5桁）
-  description: 建物が入る町丁・字等の市区町村
+  title:
+    ja: 市区町村コード（5桁）
+    en: Municipality code (5 digits)
+  description:
+    ja: 建物が入る町丁・字等の市区町村
+    en: Municipality of the town and block area containing the building
   entity: city
 - name: facility_type
-  title: 施設の種類
+  title:
+    ja: 施設の種類
+    en: Type of facility
   description: food_store（食料品店）、medical_institution（医療機関。医科の病院と診療所）
   dimension: categorical
 - name: population
-  title: 人口（推計）
+  title:
+    ja: 人口（推計）
+    en: Population (estimate)
   description: 建物ごとの推計の人口の合計
 - name: population_65_over
   title: 65 歳以上の人口（推計）
 - name: population_75_over
   title: 75 歳以上の人口（推計）
-  description: population_65_over の内数
+  description:
+    ja: population_65_over の内数
+    en: Included in population_65_over
 - name: population_beyond_500m
   title: 最寄りの施設まで 500m を超える人口（推計）
   description: 道路距離。1km を超える人口を含む

@@ -31,77 +31,161 @@ topics:
 - 防災
 columns:
 - name: gml_id
-  title: 建物の gml:id
-  description: PLATEAU の gml_id。plateau の buildings.buildings と結合する。地理院の建物は gsi:タイル x/タイル y/タイル内の番号
+  title:
+    ja: 建物の gml:id
+    en: Building gml:id
+  description:
+    ja: PLATEAU の gml_id。plateau の buildings.buildings と結合する。地理院の建物は gsi:タイル x/タイル y/タイル内の番号
+    en: gml_id of PLATEAU. Joins with buildings.buildings of plateau. GSI buildings are gsi:tile x/tile y/number within tile
 - name: building_id
-  title: PLATEAU の建物 ID
+  title:
+    ja: PLATEAU の建物 ID
+    en: PLATEAU building ID
 - name: city_code
-  title: 市区町村コード（5桁）
+  title:
+    ja: 市区町村コード（5桁）
+    en: Municipality code (5 digits)
   entity: city
 - name: key_code
-  title: 小地域コード
-  description: 建物の代表点が入る町丁・字等。e_stat の boundary.small_area_boundaries の key_code と同じ
+  title:
+    ja: 小地域コード
+    en: Small area code
+  description:
+    ja: 建物の代表点が入る町丁・字等。e_stat の boundary.small_area_boundaries の key_code と同じ
+    en: Town and block area containing the representative point of the building. Same as key_code in boundary.small_area_boundaries of e_stat
   entity: small_area
 - name: mesh_code
-  title: 250m メッシュコード
-  description: 建物の代表点が入る 4 分の 1 地域メッシュ（10 桁）
+  title:
+    ja: 250m メッシュコード
+    en: 250m mesh code
+  description:
+    ja: 建物の代表点が入る 4 分の 1 地域メッシュ（10 桁）
+    en: Quarter regional mesh (10 digits) containing the representative point of the building
   entity: mesh
 - name: latitude
-  title: 緯度
-  description: 建物の外形の上の代表点
+  title:
+    ja: 緯度
+    en: Latitude
+  description:
+    ja: 建物の外形の上の代表点
+    en: Representative point on the building outline
 - name: longitude
-  title: 経度
+  title:
+    ja: 経度
+    en: Longitude
 - name: usage
-  title: 用途
-  description: PLATEAU の用途
+  title:
+    ja: 用途
+    en: Use
+  description:
+    ja: PLATEAU の用途
+    en: PLATEAU usage
 - name: source
-  title: 建物の出典
-  description: plateau（PLATEAU）か gsi（国土地理院最適化ベクトルタイル）
+  title:
+    ja: 建物の出典
+    en: Building source
+  description:
+    ja: plateau（PLATEAU）か gsi（国土地理院最適化ベクトルタイル）
+    en: plateau (PLATEAU) or gsi (Geospatial Information Authority of Japan optimized vector tiles)
   dimension: categorical
 - name: building_class
-  title: 建て方の区分
-  description: detached（一戸建）、apartment_1_2・apartment_3_5・apartment_6_10・apartment_11_over（共同住宅の地上階数）、unknown（用途不明）、other（住宅でない用途）
+  title:
+    ja: 建て方の区分
+    en: Building style category
+  description:
+    ja: detached（一戸建）、apartment_1_2・apartment_3_5・apartment_6_10・apartment_11_over（共同住宅の地上階数）、unknown（用途不明）、other（住宅でない用途）
+    en: detached (detached house), apartment_1_2, apartment_3_5, apartment_6_10, apartment_11_over (number of above-ground floors of apartment buildings), unknown (use unknown), other (non-residential use)
   dimension: categorical
 - name: storeys_above_ground
-  title: 地上階数
+  title:
+    ja: 地上階数
+    en: Number of floors above ground
 - name: floor_area_m2
-  title: 延床面積（㎡）
-  description: PLATEAU の延べ面積。無いときは外形の面積 × 地上階数（無ければ計測高さ ÷ 3m、どちらも無ければ 1 階）
+  title:
+    ja: 延床面積（㎡）
+    en: Total floor area (㎡)
+  description:
+    ja: PLATEAU の延べ面積。無いときは外形の面積 × 地上階数（無ければ計測高さ ÷ 3m、どちらも無ければ 1 階）
+    en: Total floor area of PLATEAU. If absent, footprint area × number of floors above ground (if absent, measured height ÷ 3m; if both absent, 1 floor)
 - name: building_group
-  title: 年齢の構成を分ける建物の区分
-  description: detached_new（2005 年以降に建った一戸建）、detached_old（1980 年以前に建った一戸建）、detached（それ以外と建築年不明の一戸建）、apartment_1_2（1〜2 階の共同住宅）、apartment_3_over（3 階以上の共同住宅）、other（それ以外の建物）
+  title:
+    ja: 年齢の構成を分ける建物の区分
+    en: Building category used to split age composition
+  description:
+    ja: detached_new（2005 年以降に建った一戸建）、detached_old（1980 年以前に建った一戸建）、detached（それ以外と建築年不明の一戸建）、apartment_1_2（1〜2 階の共同住宅）、apartment_3_over（3 階以上の共同住宅）、other（それ以外の建物）
+    en: detached_new (detached houses built in 2005 or later), detached_old (detached houses built in 1980 or earlier), detached (other detached houses and those with unknown construction year), apartment_1_2 (apartment buildings of 1-2 floors), apartment_3_over (apartment buildings of 3 floors or more), other (other buildings)
   dimension: categorical
 - name: households
-  title: 世帯数（推計）
-  description: 小数第2位に丸めた値。合計を取るときは households_exact を使う
+  title:
+    ja: 世帯数（推計）
+    en: Number of households (estimate)
+  description:
+    ja: 小数第2位に丸めた値。合計を取るときは households_exact を使う
+    en: Value rounded to 2 decimal places. Use households_exact for totals
 - name: population
-  title: 人口（推計）
-  description: 小数第2位に丸めた値。合計を取るときは population_exact を使う
+  title:
+    ja: 人口（推計）
+    en: Population (estimate)
+  description:
+    ja: 小数第2位に丸めた値。合計を取るときは population_exact を使う
+    en: Value rounded to 2 decimal places. Use population_exact for totals
 - name: households_exact
-  title: 世帯数（推計、丸める前）
-  description: 町丁・字等で足すと国勢調査の住宅の建て方別の主世帯数の合計に一致する
+  title:
+    ja: 世帯数（推計、丸める前）
+    en: Number of households (estimate, before rounding)
+  description:
+    ja: 町丁・字等で足すと国勢調査の住宅の建て方別の主世帯数の合計に一致する
+    en: Summed over town and block areas, matches the total of the Population Census number of principal households by type of dwelling building
 - name: population_exact
-  title: 人口（推計、丸める前）
-  description: 町丁・字等で足すと国勢調査の人口に一致する
+  title:
+    ja: 人口（推計、丸める前）
+    en: Population (estimate, before rounding)
+  description:
+    ja: 町丁・字等で足すと国勢調査の人口に一致する
+    en: Summed over town and block areas, matches the Population Census population
 - name: population_under_15
-  title: 15歳未満の人口（推計）
-  description: population_exact × 町丁・字等の建物の区分の 15 歳未満の割合
+  title:
+    ja: 15歳未満の人口（推計）
+    en: Population under 15 (estimate)
+  description:
+    ja: population_exact × 町丁・字等の建物の区分の 15 歳未満の割合
+    en: population_exact × share under age 15 in the building category of the town and block area
 - name: population_15_64
-  title: 15〜64歳の人口（推計）
+  title:
+    ja: 15〜64歳の人口（推計）
+    en: Population aged 15-64 (estimate)
 - name: population_65_over
-  title: 65歳以上の人口（推計）
+  title:
+    ja: 65歳以上の人口（推計）
+    en: Population aged 65 and over (estimate)
 - name: population_75_over
-  title: 75歳以上の人口（推計）
-  description: population_65_over の内数
+  title:
+    ja: 75歳以上の人口（推計）
+    en: Population aged 75 and over (estimate)
+  description:
+    ja: population_65_over の内数
+    en: Included in population_65_over
 - name: households_one_person
-  title: 1 人世帯の数（推計）
-  description: households_exact × 町丁・字等の建物の区分の 1 人世帯の割合
+  title:
+    ja: 1 人世帯の数（推計）
+    en: Number of 1-person households (estimate)
+  description:
+    ja: households_exact × 町丁・字等の建物の区分の 1 人世帯の割合
+    en: households_exact × share of 1-person households in the building category of the town and block area
 - name: households_with_65_over
-  title: 65 歳以上の世帯員のいる世帯の数（推計）
-  description: households_exact × 町丁・字等の建物の区分の 65 歳以上の世帯員のいる世帯の割合
+  title:
+    ja: 65 歳以上の世帯員のいる世帯の数（推計）
+    en: Number of households with members aged 65 and over (estimate)
+  description:
+    ja: households_exact × 町丁・字等の建物の区分の 65 歳以上の世帯員のいる世帯の割合
+    en: households_exact × share of households with members aged 65 or over in the building category of the town and block area
 - name: allocation
-  title: 世帯の配り方
-  description: building_class（同じ建て方の建物）、similar_buildings（同じ建て方と似た建物）、residential（住宅の建物）、unknown_usage（用途不明の建物）、any_building（すべての建物）。複数が重なった建物は先の順で最初のもの
+  title:
+    ja: 世帯の配り方
+    en: How households are distributed
+  description:
+    ja: building_class（同じ建て方の建物）、similar_buildings（同じ建て方と似た建物）、residential（住宅の建物）、unknown_usage（用途不明の建物）、any_building（すべての建物）。複数が重なった建物は先の順で最初のもの
+    en: building_class (buildings of the same construction type), similar_buildings (buildings of the same and similar construction types), residential (residential buildings), unknown_usage (buildings of unknown use), any_building (all buildings). A building matching more than one is assigned the first in this order
   dimension: categorical
 metrics:
 - name: households
