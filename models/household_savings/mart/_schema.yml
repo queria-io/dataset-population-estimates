@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: household_savings_households_by_city
+    access: public
+    columns:
+      - name: city_code
+        data_tests:
+          - not_null
+      - name: savings_class_code
+        data_tests:
+          - not_null
+      - name: households
+        data_tests:
+          - not_null
+  - name: household_savings_households_by_small_area
+    access: public
+    columns:
+      - name: area_code
+        data_tests:
+          - not_null
+      - name: savings_class_code
+        data_tests:
+          - not_null
+      - name: households
+        data_tests:
+          - not_null

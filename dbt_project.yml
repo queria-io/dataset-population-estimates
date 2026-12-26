@@ -32,6 +32,16 @@ models:
         +materialized: ephemeral
       mart:
         +materialized: table
+    household_savings:
+      stg:
+        +materialized: ephemeral
+<<<<<<< HEAD
+      intermediate:
+        +materialized: ephemeral
+=======
+>>>>>>> origin/main
+      mart:
+        +materialized: table
     household_spending:
       stg:
         +materialized: ephemeral
@@ -106,6 +116,18 @@ models:
         +materialized: table
       mart:
         +materialized: table
+    care_certification:
+      stg:
+        +materialized: ephemeral
+      intermediate:
+        +materialized: table
+      mart:
+        +materialized: table
+    students:
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
     cancer_incidence:
       stg:
         +materialized: ephemeral
@@ -124,6 +146,9 @@ vars:
   # 住宅・土地統計調査は標本調査で、小さい市区町村の借家などは標本が少なく分布が荒れる。
   # これを下回るときは都道府県の分布を使う
   household_income_min_households: 1000
+  # 市区町村の 1 世帯あたりの課税対象所得で、貯蓄の多い階級の割合を増やす強さ。
+  # 2019年全国家計構造調査の人口15万以上の市の公表値に最も合う値
+  household_savings_income_elasticity: 0.169
   # 建物の人口の推計で、一戸建・共同住宅の 1 世帯あたり人員を測る町丁・字等の条件。
   # 主世帯がこの数以上の町丁・字等だけを使い、都道府県の中にこの数の町丁・字等が無ければ全国の値を使う
   buildings_pure_area_min_households: 50
@@ -142,6 +167,10 @@ vars:
   buildings_age_inner_iterations: 4
   buildings_household_outer_iterations: 3
   buildings_household_inner_iterations: 4
+  # 要介護認定者数の推計に使う介護保険事業状況報告の年度。広域連合の構成市町村の表 (e_stat) と同じ年度にする
+  care_certification_fiscal_year: 2024
+  # 中学校の生徒数の推計の起点の年。空なら最新の調査年。過去の年を渡すと、その後の実績と比べられる
+  students_base_year: null
   # がん罹患数の推計で人数を出さない所。人口がこの値未満の市区町村は誤差が大きい (中央値 23%)。
   # 推計がこの値未満のときは「10 人未満」の印だけにする
   cancer_incidence_min_population: 3000
