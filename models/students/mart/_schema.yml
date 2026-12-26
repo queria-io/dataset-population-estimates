@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: students_junior_high_students_by_city_annual
+    access: public
+    columns:
+      - name: city_code
+        data_tests:
+          - not_null
+      - name: prefecture
+        data_tests:
+          - not_null
+      - name: year
+        data_tests:
+          - not_null
+      - name: students
+        data_tests:
+          - not_null

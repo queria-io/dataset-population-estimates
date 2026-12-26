@@ -1,0 +1,76 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 町丁・字等別 要介護・要支援の認定者数（推計）
+  en: Estimated number of people certified for long-term care by small area
+description:
+  ja: |-
+    65 歳以上（第 1 号被保険者）で要支援・要介護の認定を受けている人の数を、町丁・字等ごとに推計したテーブルです。2024 年度末の認定者数を、2025 年国勢調査の年齢別の人口で町丁・字等に配ります。
+
+    - 1 行が 1 つの町丁・字等です。要介護度別の内訳はありません
+    - 介護保険施設に住む人を人口から分けて計算し、certified_persons には施設に住む人を数えません。施設に住む人の数は facility_residents_65_over です
+    - 町丁・字等 1 つずつの誤差は確かめていません。中央値が 16.5 人（0 人の町丁・字等を除く）と小さいので、いくつかの町丁・字等を合計して使ってください
+
+    推計の手順、精度、限界の全文は、このテーブルのガイドにあります。
+
+    出典: 総務省統計局「令和7年国勢調査」（小地域集計）、「令和2年国勢調査」（境界データ）、厚生労働省「介護保険事業状況報告（年報）」「介護サービス情報公表システム」を Queria が加工して作成。
+  en: |-
+    Estimated number of people aged 65 and over (Category 1 insured persons) certified as needing support or long-term care, by town and block area. The number certified at the end of fiscal year 2024 is allocated to small areas using population by age in the 2025 Population Census.
+
+    - Each row is one town and block area. There is no breakdown by care level
+    - People living in long-term care insurance facilities are separated from the population, and certified_persons does not place anyone in the facilities. Their number is facility_residents_65_over
+    - The error of individual small areas has not been checked. The median is only 16.5 people (excluding small areas with 0), so sum several small areas before use
+
+    The full method, accuracy and limits are in the guide for this table.
+
+    Source: Processed by Queria from "2025 Population Census" (small area tabulations) and "2020 Population Census" (boundary data) (Statistics Bureau), and "Report on Long-Term Care Insurance Operation (Annual)" and "Long-Term Care Service Information Publication System" (Ministry of Health, Labour and Welfare).
+primary_key: [key_code]
+topics:
+- 介護
+- 要介護認定
+- 高齢者
+- 町丁目
+- 推計
+temporal_coverage: {start: "2025", end: "2025"}
+columns:
+- name: key_code
+  title:
+    ja: 小地域コード
+    en: Small area code
+  description:
+    ja: 2025 年国勢調査の町丁・字等のコード（9 桁または 11 桁）。丁目に分かれる町は丁目の行だけ
+    en: Town and block area code of the 2025 Population Census (9 or 11 digits). Towns divided into blocks have only the block rows
+  entity: small_area
+- name: city_code
+  title:
+    ja: 市区町村コード（5桁）
+    en: Municipality code (5 digits)
+  description:
+    ja: 政令指定都市は区
+    en: Wards for designated cities
+  entity: city
+- name: prefecture
+  title: 都道府県名
+- name: city_and_county
+  title: 市区町村名
+  description: 政令指定都市は市と区、町村は郡を含む
+- name: area_name
+  title: 町丁・字等の名前
+  description: 市区町村名を含む
+- name: certified_persons
+  title:
+    ja: 認定者数（推計）
+    en: Certified people (estimate)
+  description: 要支援 1・2 と要介護 1〜5 の合計。第 1 号被保険者だけで、40〜64 歳の第 2 号被保険者は含まない。介護保険施設に住む人は数えず、保険者の認定者の全員を施設の外の人口に配る
+- name: population_65_over
+  title: 65 歳以上の人口
+  description: 2025 年国勢調査。介護保険施設に住む人を含む。秘匿された町丁・字等は 0
+- name: facility_residents_65_over
+  title: 介護保険施設に住む 65 歳以上の人（推計）
+  description: 施設の定員から推計。population_65_over の内数
+metrics:
+- name: certified_persons
+  agg: sum
+  expr: certified_persons
+- name: population_65_over
+  agg: sum
+  expr: population_65_over
