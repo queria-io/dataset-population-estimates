@@ -113,6 +113,11 @@ models:
         +materialized: table
       mart:
         +materialized: table
+    employment:
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
     students:
       stg:
         +materialized: ephemeral
