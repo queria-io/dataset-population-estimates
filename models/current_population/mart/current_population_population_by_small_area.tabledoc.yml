@@ -6,7 +6,7 @@ description:
   ja: |-
     町丁・字等ごとの、2021 年から住民基本台帳の最新の年までの各年1月1日の人口と年齢区分別の人口の推計です。1 行が 1 つの町丁・字等と 1 つの年です。
 
-    - 値は国勢調査の水準です。住民基本台帳の人数ではなく、増減の割合だけを使っています
+    - 値は国勢調査の水準です。住民基本台帳の人数ではなく、増減だけを使っています
     - 町丁別の住民基本台帳を使わない地域では、町丁の中の人の動き（転入・転出・死亡）は、市区町村の同じ年齢の人と同じだと仮定します。新しい住宅地やマンションの開発、施設の開所・閉所は入りません
     - 住民基本台帳の年齢別の人口には、外国人住民の内訳が非公表の市区町村の外国人と、年齢不詳の人が入っていません
 
@@ -14,7 +14,7 @@ description:
   en: |-
     Estimates of the population and the population by age group of each town and block area on January 1 of each year, from 2021 to the latest year of the Basic Resident Register. Each row is one town and block area in one year.
 
-    - Values are at the census level. Only the rate of change is taken from the Basic Resident Register, not its counts
+    - Values are at the census level. Only the change over time is taken from the Basic Resident Register, not its counts
     - In areas without a town-level register, movement of people within a town (moving in, moving out, deaths) is assumed to be the same as for people of the same age in the municipality. Development of new housing or apartment buildings and the opening or closing of facilities are not included
     - The population by age in the Basic Resident Register leaves out foreign residents in municipalities that do not publish their breakdown, and people of unknown age
 

@@ -1,3 +1,3 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 町丁別の住民基本台帳がある地域の、町丁・字等ごとの住基の増減 (その年 ÷ 2021 年)
+description: 町丁別の住民基本台帳がある地域の、町丁・字等ごとの住基の人口 (その年と 2021 年)
 hidden: true
