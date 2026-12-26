@@ -1,0 +1,117 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 市区町村別 世帯の貯蓄現在高の階級別世帯数（推計）
+  en: Estimated households by savings class and municipality
+description:
+  ja: |-
+    市区町村別に、世帯の貯蓄現在高の 3 区分（300 万円未満・300〜2000 万円・2000 万円以上）ごとの世帯数を推計したテーブルです。縦持ちで、1 つの市区町村が 3 行になります。
+
+    - 全国の世帯の貯蓄の分布を、市区町村の単身世帯の割合と 1 世帯あたりの課税対象所得で調整しています
+    - 人口 15 万以上の市の公表値と比べて精度を確かめました。それより小さい市町村と、特別区の 1 区ごとの誤差は確かめられていません
+    - 300〜2000 万円の割合の、市区町村の間の差には意味がありません
+
+    推計の手順、精度、限界の全文は、このテーブルのガイドにあります。
+  en: |-
+    Estimated number of households in each municipality by savings class: under 3 million yen, 3 to 20 million yen, and 20 million yen or more. The table is in long format: one municipality has 3 rows.
+
+    - The national distribution of household savings is adjusted by the share of one-person households and the taxable income per household of the municipality.
+    - Accuracy was checked against published values for cities with a population of 150,000 or more. The error for smaller municipalities and for individual special wards of Tokyo could not be checked.
+    - Differences between municipalities in the share of the 3 to 20 million yen class are not meaningful.
+
+    The full method, accuracy and limits are in the guide for this table.
+primary_key: [city_code, savings_class_code]
+topics:
+- 貯蓄
+- 貯蓄現在高
+- 資産
+- 世帯数
+- 市区町村
+- 推計
+- 商圏分析
+columns:
+- name: city_code
+  title:
+    ja: 市区町村コード
+    en: Municipality code
+  description:
+    ja: 5桁。政令指定都市は市のコード、東京都の特別区は区のコード
+    en: 5 digits. The code of the city for designated cities, and the code of the ward for the special wards of Tokyo
+  entity: city
+- name: prefecture
+  title:
+    ja: 都道府県名
+    en: Prefecture name
+- name: city_and_county
+  title:
+    ja: 市区町村名
+    en: Municipality name
+  description:
+    ja: 町村は郡の名前から始まる
+    en: Names of towns and villages start with the county name
+- name: savings_class_code
+  title:
+    ja: 貯蓄現在高の階級コード
+    en: Savings class code
+  description:
+    ja: 1 300万円未満、2 300〜2000万円、3 2000万円以上
+    en: 1 under 3 million yen, 2 3 to 20 million yen, 3 20 million yen or more
+- name: savings_class
+  title:
+    ja: 貯蓄現在高の階級
+    en: Savings class
+- name: savings_lower
+  title:
+    ja: 貯蓄現在高の階級の下限
+    en: Lower limit of savings class
+  description:
+    ja: 単位は万円。この金額以上
+    en: In 10,000 yen. This amount or more
+- name: savings_upper
+  title:
+    ja: 貯蓄現在高の階級の上限
+    en: Upper limit of savings class
+  description:
+    ja: 単位は万円。この金額未満。2000万円以上の行は NULL
+    en: In 10,000 yen. Less than this amount. NULL for the 20 million yen or more class
+- name: households
+  title:
+    ja: 世帯数（推計）
+    en: Number of households (estimate)
+  description:
+    ja: 小数第1位に丸めた値。合計を取るときは households_exact を使う
+    en: Value rounded to 1 decimal place. Use households_exact for totals
+- name: households_exact
+  title:
+    ja: 世帯数（推計、丸める前）
+    en: Number of households (estimate, before rounding)
+  description:
+    ja: 3 区分を足すと general_households に一致する
+    en: The sum of the 3 classes matches general_households
+- name: general_households
+  title:
+    ja: 一般世帯数
+    en: Number of private households
+  description:
+    ja: 令和7年国勢調査の一般世帯数。3 区分の行に同じ値が入る
+    en: Number of private households in the 2025 Population Census. The same value is in the 3 rows of a municipality
+- name: households_share
+  title:
+    ja: 世帯の割合
+    en: Share of households
+  description:
+    ja: 0〜1。households_exact ÷ general_households
+    en: 0-1. households_exact ÷ general_households
+- name: taxable_income_per_household_yen
+  title:
+    ja: 1世帯あたりの課税対象所得
+    en: Taxable income per household
+  description:
+    ja: 単位は円。2024年度の市町村民税の課税対象所得（2023年の所得）÷ 2024年1月1日の住民基本台帳の世帯数。推計に使った値
+    en: In yen. Taxable income for the 2024 municipal inhabitant tax (income in 2023) divided by the number of households in the Basic Resident Register on January 1, 2024. Used in the estimate
+metrics:
+- name: households
+  agg: sum
+  expr: households
+- name: households_exact
+  agg: sum
+  expr: households_exact
