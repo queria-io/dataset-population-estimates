@@ -20,6 +20,7 @@
 - `facility_distance.population_by_mesh_250m`・`population_by_city`: 最寄りの食料品店（poi）と医療機関（mhlw の保険医療機関の病院と診療所）までの道路距離が 500m・1km を超える所に住む人口（総数・65 歳以上・75 歳以上）。建物ごとの推計の建物の代表点から、地理院の道路中心線に沿った距離を測る（`road_distance.py`）
 - `current_population.population_by_small_area`: 町丁・字等別の各年1月1日の人口（2021年から住民基本台帳の最新の年まで）。東京都と札幌市・仙台市・さいたま市・千葉市・横浜市・川崎市・名古屋市・堺市・神戸市・広島市・北九州市・福岡市・富山市・豊田市・吹田市・尼崎市・函館市・水戸市・宇都宮市・川越市・柏市・福井市・岐阜市・豊中市・久留米市・大津市・旭川市・青森市・越谷市・金沢市・甲府市・奈良市・鳥取市・松江市・倉敷市・福山市・下関市は町丁別の住民基本台帳（pref_tokyo・sapporo・sendai・saitama・chiba・kanagawa_yokohama・kanagawa_kawasaki・nagoya・sakai・kobe・hiroshima・kitakyushu・fukuoka・toyama・toyota・suita・amagasaki・hakodate・mito・utsunomiya・saitama_kawagoe・kashiwa・fukui・gifu・toyonaka・kurume・otsu・asahikawa・aomori・koshigaya・kanazawa・kofu・nara・tottori・matsue・kurashiki・fukuyama・shimonoseki）の増減を使う
 - `current_population.population_by_mesh_250m`: 250m メッシュ別の各年1月1日の人口。町丁・字等別の推計を、建物ごとの推計人口の割合でメッシュに配る
+- `cancer_incidence.new_cases_by_city`: 市区町村別の、1 年に新しく診断されたがんの数（全部位・胃・大腸・結腸・肺）。都道府県の男女・年齢階級別の率（全国がん登録）を市区町村の男女・年齢階級別の人口に掛ける。10 人未満と人口 3 千人未満の市区町村は人数を出さない
 
 手法と限界は各表の `.tabledoc.yml` と SQL の冒頭に書いています。
 
