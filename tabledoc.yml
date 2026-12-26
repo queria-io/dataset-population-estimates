@@ -5,13 +5,13 @@ title:
   en: Population Estimates (Queria)
 description:
   ja: |-
-    公的統計の公表値から Queria が推計した人口です。昼間人口、年収階級別の世帯数、貯蓄現在高の階級別の世帯数、消費支出、将来推計人口、各年1月1日の人口、建物ごとの世帯数と人口、災害の想定区域の人口、食料品店と医療機関まで一定の距離を超える所の人口、要介護・要支援の認定者数、中学校の生徒数、がんの罹患数を、メッシュ・町丁目・建物・市区町村ごとに持ちます。
+    公的統計の公表値から Queria が推計した人口です。昼間人口、年収階級別の世帯数、消費支出、将来推計人口、各年1月1日の人口、建物ごとの世帯数と人口、災害の想定区域の人口、食料品店と医療機関まで一定の距離を超える所の人口、要介護・要支援の認定者数、中学校の生徒数、がんの罹患数を、メッシュ・町丁目・建物・市区町村ごとに持ちます。
 
     推計値であり、国が公表した数字ではありません。人口と世帯数の表は、各年1月1日の人口を除き、市区町村の合計が公表値に一致します。手法と限界は各テーブルのガイドにあります。
 
-    出典：「令和2年国勢調査」（総務省統計局、地域メッシュ統計・小地域集計・境界データ）、「令和7年国勢調査」（総務省統計局、小地域集計）、「介護保険事業状況報告（年報）」「介護サービス情報公表システム」（厚生労働省）、「学校基本調査」（文部科学省）、「平成28年経済センサス‐活動調査」（総務省・経済産業省、地域メッシュ統計）、「社会・人口統計体系」（総務省統計局）、「令和5年住宅・土地統計調査」（総務省統計局）、「2019年全国家計構造調査」「2024年全国家計構造調査」（総務省統計局）、「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）、「住民基本台帳に基づく人口、人口動態及び世帯数調査」（総務省）、「住民基本台帳による東京都の世帯と人口（町丁別・年齢別）」（東京都総務局統計部、CC BY 4.0）、「町名・条丁目別世帯数及び男女別人口」（札幌市、DATA-SMART CITY SAPPORO、CC BY 4.0）、「町名別年齢（各歳）別住民基本台帳人口」（仙台市、CC BY 4.0）、「町名別人口表（時系列結果）」（さいたま市、埼玉県オープンデータポータルサイト、公共データ利用規約（第1.0版））、「年齢別・町丁別・小学校区別人口」「過去の町丁別人口及び世帯数」（千葉市、CC BY 4.0）、「町丁別人口」（横浜市、CC BY 4.0）、「町丁別世帯数・人口」（川崎市、CC BY 4.0）、「学区別、町丁目(字)別、世帯数、公簿人口(区別)」（名古屋市、CC BY 4.0）、「町丁別世帯数・人口」（堺市、CC BY 4.0）、「住民基本台帳に基づく人口（町丁目別・年齢別）」（神戸市、神戸市ウェブサイト利用規約）、「人口・世帯数（町丁目別）」（広島市、広島市オープンデータ利用規約）、「各月町・世帯・男女・年齢別」（北九州市、北九州市オープンデータ、CC BY）、「月末の男女別人口及び世帯数」「町丁別・5歳階級別人口」（福岡市、CC BY）、「富山市町丁別人口・世帯集計表」（富山市、CC BY 4.0）、「豊田市の人口　詳細データ」（豊田市、CC BY 4.0）、「毎月末町丁別人口・世帯数」（吹田市、CC BY 4.0）、「尼崎市の人口（町丁・年齢別世帯数及び人口［3月末データ］）」（尼崎市、CC BY 4.0）、「町別人口表」（函館市、CC BY 2.1 JP）、「町丁別年齢別人口」（水戸市、CC BY 2.1 JP）、「町丁別人口」「町丁別人口（過去3月末現在）」（宇都宮市、CC BY）、「住民基本台帳人口」（川越市、埼玉県オープンデータポータルサイト、公共データ利用規約（第1.0版））、「住民基本台帳人口（大字町丁・年齢(5歳階級)・男女別）」「住民基本台帳人口（大字町丁・男女別）」（柏市、CC BY 4.0）、「町丁別人口・世帯」（福井市、CC BY 2.1 JP）、「町丁別世帯数及び人口」（岐阜市統計書、公共データ利用規約（第1.0版））、「住民基本台帳世帯人口数調査」（豊中市、BODIK、CC BY 4.0）、「町別人口及び世帯数」（久留米市、BODIK、CC BY 2.1 JP）、「地域・年齢別人口【町丁別】」（大津市オープンデータ、BODIK、CC BY 4.0）、「平成27年国勢調査」（総務省統計局、小地域集計、精度の確認に使用）、「3D都市モデル（Project PLATEAU）」（国土交通省、各地方公共団体）、「国土地理院最適化ベクトルタイル」（国土地理院）、「国土数値情報（洪水浸水想定区域・津波浸水想定・高潮浸水想定区域・土砂災害警戒区域）」（国土交通省）、「保険医療機関・保険薬局の指定一覧」（地方厚生局）、「全国がん登録 罹患数・率」（厚生労働省）、Queria の店舗・施設データセット（poi）。Queria が加工したものです。このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
+    出典：「令和2年国勢調査」（総務省統計局、地域メッシュ統計・小地域集計・境界データ）、「令和7年国勢調査」（総務省統計局、小地域集計）、「介護保険事業状況報告（年報）」「介護サービス情報公表システム」（厚生労働省）、「学校基本調査」（文部科学省）、「平成28年経済センサス‐活動調査」（総務省・経済産業省、地域メッシュ統計）、「社会・人口統計体系」（総務省統計局）、「令和5年住宅・土地統計調査」（総務省統計局）、「2019年全国家計構造調査」（総務省統計局）、「日本の地域別将来推計人口（令和5年推計）」（国立社会保障・人口問題研究所）、「住民基本台帳に基づく人口、人口動態及び世帯数調査」（総務省）、「住民基本台帳による東京都の世帯と人口（町丁別・年齢別）」（東京都総務局統計部、CC BY 4.0）、「町名・条丁目別世帯数及び男女別人口」（札幌市、DATA-SMART CITY SAPPORO、CC BY 4.0）、「町名別年齢（各歳）別住民基本台帳人口」（仙台市、CC BY 4.0）、「町名別人口表（時系列結果）」（さいたま市、埼玉県オープンデータポータルサイト、公共データ利用規約（第1.0版））、「年齢別・町丁別・小学校区別人口」「過去の町丁別人口及び世帯数」（千葉市、CC BY 4.0）、「町丁別人口」（横浜市、CC BY 4.0）、「町丁別世帯数・人口」（川崎市、CC BY 4.0）、「学区別、町丁目(字)別、世帯数、公簿人口(区別)」（名古屋市、CC BY 4.0）、「町丁別世帯数・人口」（堺市、CC BY 4.0）、「住民基本台帳に基づく人口（町丁目別・年齢別）」（神戸市、神戸市ウェブサイト利用規約）、「人口・世帯数（町丁目別）」（広島市、広島市オープンデータ利用規約）、「各月町・世帯・男女・年齢別」（北九州市、北九州市オープンデータ、CC BY）、「月末の男女別人口及び世帯数」「町丁別・5歳階級別人口」（福岡市、CC BY）、「富山市町丁別人口・世帯集計表」（富山市、CC BY 4.0）、「豊田市の人口　詳細データ」（豊田市、CC BY 4.0）、「毎月末町丁別人口・世帯数」（吹田市、CC BY 4.0）、「尼崎市の人口（町丁・年齢別世帯数及び人口［3月末データ］）」（尼崎市、CC BY 4.0）、「町別人口表」（函館市、CC BY 2.1 JP）、「町丁別年齢別人口」（水戸市、CC BY 2.1 JP）、「町丁別人口」「町丁別人口（過去3月末現在）」（宇都宮市、CC BY）、「住民基本台帳人口」（川越市、埼玉県オープンデータポータルサイト、公共データ利用規約（第1.0版））、「住民基本台帳人口（大字町丁・年齢(5歳階級)・男女別）」「住民基本台帳人口（大字町丁・男女別）」（柏市、CC BY 4.0）、「町丁別人口・世帯」（福井市、CC BY 2.1 JP）、「町丁別世帯数及び人口」（岐阜市統計書、公共データ利用規約（第1.0版））、「住民基本台帳世帯人口数調査」（豊中市、BODIK、CC BY 4.0）、「町別人口及び世帯数」（久留米市、BODIK、CC BY 2.1 JP）、「地域・年齢別人口【町丁別】」（大津市オープンデータ、BODIK、CC BY 4.0）、「平成27年国勢調査」（総務省統計局、小地域集計、精度の確認に使用）、「3D都市モデル（Project PLATEAU）」（国土交通省、各地方公共団体）、「国土地理院最適化ベクトルタイル」（国土地理院）、「国土数値情報（洪水浸水想定区域・津波浸水想定・高潮浸水想定区域・土砂災害警戒区域）」（国土交通省）、「保険医療機関・保険薬局の指定一覧」（地方厚生局）、「全国がん登録 罹患数・率」（厚生労働省）、Queria の店舗・施設データセット（poi）。Queria が加工したものです。このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
   en: |-
-    A dataset of population estimates that Queria made from published values of official statistics. It holds daytime population, the number of households by income class, the number of households by savings class, consumption expenditure, projected population, the population on January 1 of each year, households and population by building, the population living in hazard areas, the population living beyond a given distance from food stores and medical institutions, the number of people certified for long-term care, the number of junior high school students, and cancer incidence, by mesh, town and block area, building, and municipality.
+    A dataset of population estimates that Queria made from published values of official statistics. It holds daytime population, the number of households by income class, consumption expenditure, projected population, the population on January 1 of each year, households and population by building, the population living in hazard areas, the population living beyond a given distance from food stores and medical institutions, the number of people certified for long-term care, the number of junior high school students, and cancer incidence, by mesh, town and block area, building, and municipality.
 
     These are estimates, not figures published by national agencies. Except for the population on January 1 of each year, the totals of the population and household tables for each municipality match the published values. The method and its limits are in the guide for each table.
 
@@ -25,7 +25,6 @@ topics:
   - 小地域
   - メッシュ
   - 年収
-  - 貯蓄
   - 消費支出
   - 将来推計人口
   - 建物
@@ -392,10 +391,6 @@ schemas:
     title: 昼間人口
   - name: household_income
     title: 年収階級別世帯数
-  - name: household_savings
-    title:
-      ja: 貯蓄現在高の階級別世帯数
-      en: Households by savings class
   - name: household_spending
     title: 消費支出
   - name: future_population
