@@ -121,6 +121,10 @@ vars:
   buildings_detached_min_buildings_per_household: 0.8
   buildings_apartment_min_floor_area_per_household: 20
   buildings_similar_min_unknown_share: 0.2
+  # 建物ごとの推計を作る国勢調査の年。250m メッシュに合わせるのは令和2年だけ (令和7年のメッシュは未公表)
+  buildings_census_years: [2020, 2025]
+  # ほかのスキーマ (hazard_areas・facility_distance・current_population) が建物ごとの推計を読む年
+  buildings_reference_year: 2020
   buildings_mesh_rake_iterations: 10
   buildings_age_outer_iterations: 3
   buildings_age_inner_iterations: 4

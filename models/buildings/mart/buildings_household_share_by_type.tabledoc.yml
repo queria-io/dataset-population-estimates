@@ -6,7 +6,7 @@ description:
   ja: |-
     町丁・字等（国勢調査の小地域）と建物の区分（building_group）ごとに、そこに住む世帯の型の割合を推計したテーブルです。
 
-    - buildings.population_by_building と key_code・building_group で結合し、households_exact に share を掛けると、建物ごとの世帯の型別の世帯数になります
+    - buildings.population_by_building と year・key_code・building_group で結合し、households_exact に share を掛けると、建物ごとの世帯の型別の世帯数になります
     - 同じ町丁・字等の同じ区分の建物は、どれも同じ割合です
     - 建物の世帯数は主世帯、割合のもとは一般世帯（間借りなどを含む）の内訳です
 
@@ -14,12 +14,12 @@ description:
   en: |-
     Estimated shares of household types for each town and block area (small area of the Population Census) and building group (building_group).
 
-    - Join with buildings.population_by_building on key_code and building_group, and multiply households_exact by share to get the number of households by type in each building
+    - Join with buildings.population_by_building on year, key_code and building_group, and multiply households_exact by share to get the number of households by type in each building
     - Buildings of the same group in the same area have the same shares
     - Households of buildings are primary households, while the shares come from private households (including lodgers)
 
     The full method, accuracy and limits are in the guide for this table.
-primary_key: [key_code, building_group, variable, category]
+primary_key: [year, key_code, building_group, variable, category]
 topics:
 - 建物
 - 世帯
@@ -27,6 +27,13 @@ topics:
 - 町丁目
 - 推計
 columns:
+- name: year
+  title:
+    ja: 国勢調査の年
+    en: Census year
+  description:
+    ja: 割合の元にした国勢調査の年。buildings.population_by_building の year と結合する
+    en: Year of the Population Census used for the shares. Joins with year of buildings.population_by_building
 - name: key_code
   title:
     ja: 小地域コード

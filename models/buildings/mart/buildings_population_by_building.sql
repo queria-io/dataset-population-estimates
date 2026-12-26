@@ -22,6 +22,7 @@
    residential (住宅の建物)、unknown_usage (用途不明)、any_building (すべての建物)。1 棟に複数の配り方が重なったときは、先の順で最初のものを出す。 #}
 
 SELECT
+    year,
     gml_id,
     building_id,
     city_code,
@@ -50,6 +51,7 @@ FROM {{ ref('int_building_population') }} AS p
 INNER JOIN {{ ref('int_buildings') }} USING (gml_id, key_code)
 LEFT JOIN (
     SELECT
+        year,
         key_code,
         building_group,
         SUM(share) FILTER (WHERE band <= 2) AS share_under_15,
@@ -57,15 +59,16 @@ LEFT JOIN (
         SUM(share) FILTER (WHERE band >= 13) AS share_65_over,
         SUM(share) FILTER (WHERE band = 15) AS share_75_over
     FROM {{ ref('int_building_age_share') }}
-    GROUP BY key_code, building_group
-) AS a USING (key_code, building_group)
+    GROUP BY year, key_code, building_group
+) AS a USING (year, key_code, building_group)
 LEFT JOIN (
     SELECT
+        year,
         key_code,
         building_group,
         SUM(share) FILTER (WHERE variable = 'household_size' AND category = '1') AS share_one_person,
         SUM(share) FILTER (WHERE variable = 'with_65_over' AND category = 'yes') AS share_with_65_over
     FROM {{ ref('int_building_household_share') }}
-    GROUP BY key_code, building_group
-) AS h USING (key_code, building_group)
-ORDER BY city_code, key_code, gml_id
+    GROUP BY year, key_code, building_group
+) AS h USING (year, key_code, building_group)
+ORDER BY year, city_code, key_code, gml_id

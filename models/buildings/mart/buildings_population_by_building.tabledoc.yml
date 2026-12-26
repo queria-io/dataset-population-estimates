@@ -4,22 +4,28 @@ title:
   en: Estimated households and population by building
 description:
   ja: |-
-    全国の建物 1 棟ごとに、そこに住む世帯数と人口を推計したテーブルです。世帯か人口が配られた建物だけが行になります。
+    全国の建物 1 棟ごとに、そこに住む世帯数と人口を、国勢調査の年（2020 年・2025 年）ごとに推計したテーブルです。世帯か人口が配られた建物だけが行になります。
+
+    - 1 行は年 × 建物です。年をまたいで足さないでください。year で 1 つの年に絞ってから集計します
 
     - 1 棟の値は期待値で、小数になります。実際にその建物に住む人数ではありません
     - 地理院の建物は用途と階数が分からないので、住宅でない建物にも配られます
-    - 世帯数と人口は 2020 年、建物は PLATEAU の各市区町村の調査年（2016〜2025 年）で、年がずれます
+    - 建物は PLATEAU の各市区町村の調査年（2016〜2025 年）と地理院の最新の建物で、2020 年の行には 2021 年以降に建った建物（PLATEAU の建築年）を含めません
+    - 2025 年の行は、250m メッシュの公表前なので、2020 年にメッシュに合わせたときの倍率を引き継いでいます
 
     推計の手順、精度、限界の全文は、このテーブルのガイドにあります。
   en: |-
-    Estimated number of households and population living in each building in Japan. Only buildings that receive households or population have rows.
+    Estimated number of households and population living in each building in Japan, for each Population Census year (2020 and 2025). Only buildings that receive households or population have rows.
+
+    - Each row is a year and a building. Do not sum across years; filter year to one year before aggregating
 
     - Each value is an expected value and has decimals. It is not the actual number of people living in the building
     - Buildings from GSI have no usage or storeys, so they can receive people even when they are not residential
-    - Households and population are from 2020, and buildings are from the survey year of each municipality in PLATEAU (2016 to 2025)
+    - Buildings are from the survey year of each municipality in PLATEAU (2016 to 2025) and the latest GSI buildings. The 2020 rows exclude buildings built in 2021 or later (by the PLATEAU year of construction)
+    - The 2025 rows reuse the factors from fitting to the 250m mesh in 2020, because the 2025 mesh data is not yet published
 
     The full method, accuracy and limits are in the guide for this table.
-primary_key: [gml_id]
+primary_key: [year, gml_id]
 topics:
 - 建物
 - 人口
@@ -30,6 +36,13 @@ topics:
 - 推計
 - 防災
 columns:
+- name: year
+  title:
+    ja: 国勢調査の年
+    en: Census year
+  description:
+    ja: 世帯数と人口の元にした国勢調査の年（10 月 1 日現在）。2020 年（令和2年）と 2025 年（令和7年）
+    en: Year of the Population Census used for households and population (as of October 1). 2020 and 2025
 - name: gml_id
   title:
     ja: 建物の gml:id

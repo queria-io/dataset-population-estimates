@@ -6,6 +6,7 @@
 {% macro facility_distance_population(units) %}
 WITH buildings AS (
     SELECT * REPLACE (LEFT(key_code, 5) AS city_code) FROM {{ ref('buildings_population_by_building') }}
+    WHERE year = {{ var('buildings_reference_year') }}
 ),
 
 distances AS (
