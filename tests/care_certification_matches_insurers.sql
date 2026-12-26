@@ -3,7 +3,7 @@
 WITH estimated AS (
     SELECT i.insurer, SUM(e.certified_persons) AS estimated, COUNT(*) AS areas
     FROM {{ ref('care_certification_certified_persons_by_small_area') }} AS e
-    INNER JOIN {{ ref('stg_care_certification_insurer') }} AS i USING (city_code)
+    INNER JOIN {{ ref('int_care_certification_insurer') }} AS i USING (city_code)
     GROUP BY i.insurer
 ),
 
