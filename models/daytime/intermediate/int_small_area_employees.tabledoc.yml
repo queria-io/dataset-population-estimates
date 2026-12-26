@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 町丁・字等 × 産業大分類の従業者数 (経済センサスの町丁・大字と名前でつないだもの)
+hidden: true
