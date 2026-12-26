@@ -12,6 +12,8 @@
 - `daytime.population_by_small_area`: 町丁・字等別の昼間人口と従業者数
 - `daytime.population_by_age_and_small_area`: 町丁・字等 × 男女 × 年齢 5 区分の昼間人口と夜間人口
 - `household_income.households_by_small_area`: 町丁・字等別・世帯の年間収入階級別の世帯数
+- `household_savings.households_by_city`: 市区町村別・世帯の貯蓄現在高の階級別の世帯数
+- `household_savings.households_by_small_area`: 町丁・字等別・世帯の貯蓄現在高の階級別の世帯数。市区町村の中の差は、住宅の所有の関係の違いだけから計算した目安
 - `household_spending.expenditure_by_small_area`: 町丁・字等別の1か月間の消費支出（合計と10大費目）
 - `household_spending.expenditure_by_city_and_item`: 市区町村 × 家計調査の 677 項目別の、二人以上の世帯の 1 世帯当たりの年間の支出（2021〜2025 年の平均）。家計調査の 52 都市の値を、距離・所得・65 歳以上の割合の近さで重み付けして推計する
 - `future_population.population_by_small_area`: 町丁・字等別の男女・年齢別の将来推計人口（2025〜2050年）
