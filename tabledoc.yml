@@ -384,18 +384,34 @@ spatial_coverage: [JP]
 update_frequency: monthly
 schemas:
   - name: daytime
-    title: 昼間人口
+    title:
+      ja: 昼間人口
+      en: Daytime population
   - name: household_income
-    title: 年収階級別世帯数
+    title:
+      ja: 年収階級別世帯数
+      en: Households by annual income class
   - name: household_spending
-    title: 消費支出
+    title:
+      ja: 消費支出
+      en: Consumption expenditure
   - name: future_population
-    title: 将来推計人口
+    title:
+      ja: 将来推計人口
+      en: Population projections
   - name: current_population
-    title: 各年1月1日の人口
+    title:
+      ja: 各年1月1日の人口
+      en: Population as of January 1 of each year
   - name: care_certification
-    title: 要介護・要支援の認定者数
+    title:
+      ja: 要介護・要支援の認定者数
+      en: Certified care and support needs
   - name: students
-    title: 児童生徒数
+    title:
+      ja: 児童生徒数
+      en: Elementary and junior high school students
   - name: employment
-    title: 従業者数
+    title:
+      ja: 従業者数
+      en: Number of employees
