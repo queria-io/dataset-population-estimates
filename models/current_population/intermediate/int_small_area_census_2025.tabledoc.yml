@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 令和7年国勢調査の町丁・字等の5歳階級別人口を、令和2年の境界の町丁・字等に移した値
+hidden: true

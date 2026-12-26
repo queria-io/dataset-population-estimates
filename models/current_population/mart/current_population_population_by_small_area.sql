@@ -1,26 +1,14 @@
 {# 町丁・字等別の各年1月1日の人口 (2021 年から住民基本台帳の最新の年まで)。
 
-   0. 町丁の人口を、施設等の世帯 (寮・病院・社会施設など) の人と一般世帯の人に分ける (int_small_area_institution)。
-      施設等の世帯の人は 2020 年の男女・階級のまま、どの年も同じ人数にする。施設の入居者は入れ替わるので年をとらない。
-      1〜3 は一般世帯の人だけに当てる。
-   1. 町丁の中の分布: 町丁 x 男女 x 5歳階級の人口を、int_small_area_cohort の 2020 年 (国勢調査、10月1日) と
-      2025 年・2030 年 (同じ市区町村の同じ生まれ年の人と同じ率で進めた値) の間で、10月1日からの経過で線形に内分する。
-   2. 市区町村の合計: 2020 年の町丁の一般世帯の人を市区町村 (政令指定都市は区) ごとに足し、住民基本台帳の
-      その年と 2021 年1月1日の比を男女 x 階級ごとに掛ける。
-        合計(市区町村, 年, 男女, 階級) = 2020年(市区町村, 男女, 階級) × 住基(市区町村, 年, 男女, 階級) ÷ 住基(市区町村, 2021, 男女, 階級)
-      住基の 2021 年の階級が 0 人のときは、その年の住基の人に、市区町村全体の 2020 年 ÷ 住基 2021 年を掛ける。
-   3. 1 の分布を 2 の合計に、市区町村 x 男女 x 階級ごとに同じ倍率で合わせる。分布がその階級で 0 人のときは、
-      町丁のその年の人口の割合で配る。
-   4. 住民基本台帳にその年か 2021 年の行が無い市区町村 (2024 年に区を再編した浜松市の区など) は、
-      名前がその前に付く市 (政令指定都市) の率を使い、それも無ければ都道府県の率を使う。
-   5. 町丁別の住民基本台帳がある地域 (東京都と札幌市・仙台市・さいたま市・千葉市・横浜市・川崎市・名古屋市・堺市・神戸市・広島市・北九州市・福岡市・富山市・豊田市・吹田市・尼崎市・函館市・水戸市・宇都宮市・川越市・柏市・福井市・岐阜市・豊中市・久留米市・大津市・旭川市・青森市・越谷市・金沢市・甲府市・奈良市・鳥取市・松江市・倉敷市・福山市・下関市) は、町丁・字等の合計を町丁の住基の増減で置き換える。
-      名前で照合できた町丁・字等は、2020 年の人口に、住基の町丁の 2021 年からの増減 (int_town_registry_change) を足す。
-        人口(町丁, 年) = 2020年(町丁) + (住基(町丁, 年) − 住基(町丁, 2021)) × 2020年(町丁) ÷ 住基(町丁, 2021)
-      増えた町丁では、2020年(町丁) ÷ 住基(町丁, 2021) の上限を 1 にする。人の少なかった町丁に大きな集合住宅ができたとき、
-      国勢調査と住基のわずかな差が、増えた人数の分だけ大きくなるため。
-      その年に照合できない町丁・字等 (町名が変わった、住基の公開がその年まで無い) は、最後に照合できた年の値を 0〜4 の
-      伸び (その年 ÷ 最後に照合できた年) で延ばす。一度も照合できなかった町丁・字等は 0〜4 の値のままにし、市区町村ごとに 0〜4 の合計と同じになるよう同じ倍率で合わせる。
-      男女・年齢の割合は 0〜4 のまま。施設等の世帯の人も町丁・字等と同じ倍率で動く。どちらで決めたかを estimation_method に入れる。
+   1. 2020 年の国勢調査を起点に、住民基本台帳の増減で各年まで進める (int_small_area_current_from_2020)。
+   2. 2025 年の国勢調査を起点に、1 の増減だけを使って各年まで戻す (または進める)。
+        人口(町丁, 年) = 2025年(町丁) + (1(町丁, 年) − 1(町丁, 2025年10月1日)) × 2025年(町丁) ÷ 1(町丁, 2025年10月1日)
+      1 の人口が 2025 年10月1日より多い年は、2025年(町丁) ÷ 1(町丁, 2025年10月1日) の上限を 1 にする
+      (int_small_area_current_from_2020 の 5 と同じ)。
+   3. 2 つの国勢調査の間の年は、1 と 2 を日数で加重平均する。2020 年10月1日に近い年ほど 1 を、2025 年10月1日に近い年ほど
+      2 を重く見る。2025 年10月1日より後の年は 2 を使う。
+   4. 市区町村の合計にも 1〜3 を当て、町丁・字等の値を、市区町村ごとに同じ倍率でこの合計に合わせる。
+   5. 年齢の階級ごとにも 1〜3 を当て、その割合で 4 の町丁・字等の人口を分ける。
 
    値は国勢調査の水準で、住民基本台帳の人数ではない (住基の増減だけを使う)。 #}
 WITH area AS (
@@ -35,77 +23,72 @@ WITH area AS (
     GROUP BY key_code
 ),
 
+-- weight: 2025 年の国勢調査から戻した値の重み
 years AS (
-    SELECT DISTINCT year, reference_date FROM {{ ref('stg_registry_population_by_age') }}
+    SELECT DISTINCT
+        year, reference_date,
+        LEAST(DATE_DIFF('day', DATE '2020-10-01', reference_date) / DATE_DIFF('day', DATE '2020-10-01', DATE '2025-10-01'), 1) AS weight
+    FROM {{ ref('stg_registry_population_by_age') }}
 ),
 
--- 0〜4 の値
-estimated AS (
-    SELECT * FROM {{ ref('int_small_area_current_cohort') }}
-),
-
--- 5. 町丁別の住基がある地域は、町丁・字等の合計を住基の増減で置き換える
-cohort_total AS (
-    SELECT e.key_code, a.city_code, e.year, SUM(e.population) AS population
-    FROM estimated AS e
-    INNER JOIN area AS a ON a.key_code = e.key_code
-    GROUP BY ALL
-),
-
--- 2020 年の人口に、住基の町丁の 2021 年からの増減を足した値。増えた町丁では、国勢調査 ÷ 住基の上限を 1 にする
-registry_total AS (
+band AS (
     SELECT
-        t.key_code, t.year,
-        a.population_2020 + (t.population - t.population_2021) * CASE
-            WHEN t.population > t.population_2021 THEN LEAST(a.population_2020 / t.population_2021, 1)
-            ELSE a.population_2020 / t.population_2021
-        END AS population
-    FROM {{ ref('int_town_registry_change') }} AS t
-    INNER JOIN area AS a ON a.key_code = t.key_code
+        e.key_code, e.city_code, e.year, e.band, e.estimation_method, y.weight,
+        e.population AS estimate, c.expected, c.population AS census
+    FROM {{ ref('int_small_area_current_from_2020') }} AS e
+    INNER JOIN {{ ref('int_small_area_census_2025') }} AS c ON c.key_code = e.key_code AND c.band = e.band
+    INNER JOIN years AS y ON y.year = e.year
 ),
 
--- その年までで最後に照合できた年の値と、その年の 0〜4 の値
-last_matched AS (
+town_sum AS (
     SELECT
-        c.key_code, c.city_code, c.year, c.population AS cohort_population, r.population AS registry_population,
-        LAST_VALUE(r.population IGNORE NULLS) OVER w AS last_registry_population,
-        LAST_VALUE(CASE WHEN r.population IS NOT NULL THEN c.population END IGNORE NULLS) OVER w AS last_cohort_population
-    FROM cohort_total AS c
-    LEFT JOIN registry_total AS r ON r.key_code = c.key_code AND r.year = c.year
-    WINDOW w AS (PARTITION BY c.key_code ORDER BY c.year ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+        key_code, city_code, year, ANY_VALUE(estimation_method) AS estimation_method, ANY_VALUE(weight) AS weight,
+        SUM(estimate) AS estimate, SUM(expected) AS expected, SUM(census) AS census
+    FROM band
+    GROUP BY key_code, city_code, year
+),
+
+city_sum AS (
+    SELECT
+        city_code, year, ANY_VALUE(weight) AS weight,
+        SUM(estimate) AS estimate, SUM(expected) AS expected, SUM(census) AS census
+    FROM town_sum
+    GROUP BY city_code, year
+),
+
+city_total AS (
+    SELECT city_code, year, (1 - weight) * estimate + weight * {{ carried_population('census', 'expected', 'estimate') }} AS population
+    FROM city_sum
 ),
 
 town_raw AS (
     SELECT
-        m.key_code, m.city_code, m.year, m.cohort_population,
-        CASE
-            WHEN m.registry_population IS NOT NULL THEN 'town_registry'
-            WHEN m.last_registry_population IS NOT NULL THEN 'town_registry_extended'
-            ELSE 'cohort'
-        END AS estimation_method,
-        CASE
-            WHEN m.registry_population IS NOT NULL THEN m.registry_population
-            WHEN m.last_registry_population IS NOT NULL
-                THEN m.last_registry_population * COALESCE(m.cohort_population / NULLIF(m.last_cohort_population, 0), 1)
-            ELSE m.cohort_population
-        END AS population
-    FROM last_matched AS m
+        key_code, city_code, year, estimation_method, census,
+        (1 - weight) * estimate + weight * {{ carried_population('census', 'expected', 'estimate') }} AS population
+    FROM town_sum
 ),
 
 town_total AS (
     SELECT
-        *,
-        population * SUM(cohort_population) OVER w / NULLIF(SUM(population) OVER w, 0) AS total
-    FROM town_raw
-    WINDOW w AS (PARTITION BY city_code, year)
+        t.key_code, t.year, t.estimation_method, t.census,
+        COALESCE(t.population * c.population / NULLIF(SUM(t.population) OVER (PARTITION BY t.city_code, t.year), 0), 0) AS population
+    FROM town_raw AS t
+    INNER JOIN city_total AS c ON c.city_code = t.city_code AND c.year = t.year
+),
+
+band_raw AS (
+    SELECT
+        key_code, year, band,
+        (1 - weight) * estimate + weight * {{ carried_population('census', 'expected', 'estimate') }} AS population
+    FROM band
 ),
 
 adjusted AS (
     SELECT
-        e.key_code, e.year, e.band, t.estimation_method,
-        e.population * COALESCE(t.total / NULLIF(t.cohort_population, 0), 0) AS population
-    FROM estimated AS e
-    INNER JOIN town_total AS t ON t.key_code = e.key_code AND t.year = e.year
+        b.key_code, b.year, b.band, t.estimation_method, t.census,
+        COALESCE(t.population * b.population / NULLIF(SUM(b.population) OVER (PARTITION BY b.key_code, b.year), 0), 0) AS population
+    FROM band_raw AS b
+    INNER JOIN town_total AS t ON t.key_code = b.key_code AND t.year = b.year
 )
 
 SELECT
@@ -123,7 +106,8 @@ SELECT
     ROUND(SUM(e.population) FILTER (WHERE e.band BETWEEN 3 AND 12), 1) AS population_15_64,
     ROUND(SUM(e.population) FILTER (WHERE e.band >= 13), 1) AS population_65_over,
     ROUND(SUM(e.population) FILTER (WHERE e.band = 15), 1) AS population_75_over,
-    a.population_2020
+    a.population_2020,
+    ROUND(ANY_VALUE(e.census), 1) AS population_2025
 FROM adjusted AS e
 INNER JOIN area AS a ON e.key_code = a.key_code
 INNER JOIN years AS y ON y.year = e.year
