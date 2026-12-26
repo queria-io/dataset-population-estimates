@@ -6,7 +6,7 @@ description:
   ja: |-
     町丁・字等（国勢調査の小地域）と建物の区分（building_group）ごとに、そこに住む人の男女・年齢 5 歳階級（0〜4 歳から 70〜74 歳、75 歳以上）の割合を推計したテーブルです。
 
-    - buildings.population_by_building と key_code・building_group で結合し、population_exact に share を掛けると、建物ごとの男女・5 歳階級別人口になります
+    - buildings.population_by_building と year・key_code・building_group で結合し、population_exact に share を掛けると、建物ごとの男女・5 歳階級別人口になります
     - 同じ町丁・字等の同じ区分の建物は、どれも同じ割合です
     - 75 歳以上は国勢調査の町丁・字等の表が 1 つの階級なので分けられません
 
@@ -14,12 +14,12 @@ description:
   en: |-
     Estimated shares of the population by sex and 5-year age group (0-4 to 70-74, and 75 and over) for each town and block area (small area of the Population Census) and building group (building_group).
 
-    - Join with buildings.population_by_building on key_code and building_group, and multiply population_exact by share to get the population by sex and 5-year age group of each building
+    - Join with buildings.population_by_building on year, key_code and building_group, and multiply population_exact by share to get the population by sex and 5-year age group of each building
     - Buildings of the same group in the same area have the same shares
     - 75 and over cannot be divided because the census small area table has a single class for it
 
     The full method, accuracy and limits are in the guide for this table.
-primary_key: [key_code, building_group, sex_code, age_from]
+primary_key: [year, key_code, building_group, sex_code, age_from]
 topics:
 - 建物
 - 人口
@@ -28,6 +28,13 @@ topics:
 - 町丁目
 - 推計
 columns:
+- name: year
+  title:
+    ja: 国勢調査の年
+    en: Census year
+  description:
+    ja: 割合の元にした国勢調査の年。buildings.population_by_building の year と結合する
+    en: Year of the Population Census used for the shares. Joins with year of buildings.population_by_building
 - name: key_code
   title:
     ja: 小地域コード

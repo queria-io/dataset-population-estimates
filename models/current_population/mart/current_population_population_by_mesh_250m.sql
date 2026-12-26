@@ -17,7 +17,8 @@ WITH building AS (
         SUM(population_65_over) AS over_65,
         SUM(population_75_over) AS over_75
     FROM {{ ref('buildings_population_by_building') }}
-    WHERE population_exact > 0
+    WHERE year = {{ var('buildings_reference_year') }}
+      AND population_exact > 0
     GROUP BY ALL
 ),
 

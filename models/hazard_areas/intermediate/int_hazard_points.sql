@@ -13,7 +13,8 @@ SELECT
     FLOOR(b.longitude * 320)::INT AS cell_x
 FROM {{ ref('int_buildings') }} AS b
 INNER JOIN {{ ref('int_building_population') }} AS p USING (gml_id, key_code)
-WHERE p.population > 0
+WHERE p.year = {{ var('buildings_reference_year') }}
+  AND p.population > 0
 {% if city_codes | length > 0 %}
   AND b.city_code IN ({% for c in city_codes %}'{{ c }}'{% if not loop.last %}, {% endif %}{% endfor %})
 {% endif %}

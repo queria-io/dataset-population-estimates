@@ -1,6 +1,7 @@
 {# 町丁・字等 × 建物の区分 (building_group) ごとの、男女・5 歳階級の人口の割合。
    buildings_population_by_building の population_exact に掛けると、建物ごとの男女・5 歳階級別人口になる。 #}
 SELECT
+    year,
     key_code,
     LEFT(key_code, 5) AS city_code,
     building_group,
@@ -11,4 +12,4 @@ SELECT
     CASE WHEN band < 15 THEN band * 5 + 4 END AS age_to,
     share
 FROM {{ ref('int_building_age_share') }}
-ORDER BY key_code, building_group, sex_code, age_from
+ORDER BY year, key_code, building_group, sex_code, age_from
