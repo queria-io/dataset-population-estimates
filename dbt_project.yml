@@ -37,6 +37,11 @@ models:
     household_spending:
       stg:
         +materialized: ephemeral
+        # int_item_spending_weights は Python モデルで、ephemeral を読めない
+        stg_item_spending:
+          +materialized: table
+      intermediate:
+        +materialized: table
       mart:
         +materialized: table
     future_population:
@@ -129,6 +134,8 @@ models:
 vars:
   # 公開名からスキーマ名・データセット名・mart_ を外す (shared/macros/generate_alias_name.sql)
   public_names: true
+  # 品目別の支出 (家計調査) を平均する 5 年の、最初の年
+  item_spending_first_year: 2021
   # 年収の分布を市区町村の値から取るのに要る、所有の関係ごとの主世帯数の下限。
   # 住宅・土地統計調査は標本調査で、小さい市区町村の借家などは標本が少なく分布が荒れる。
   # これを下回るときは都道府県の分布を使う
