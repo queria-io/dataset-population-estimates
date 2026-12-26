@@ -1,3 +1,4 @@
+{{ config(database='scratch') }}
 {# 建物 1 棟ごとの世帯数と人口の推計 (公開の表 buildings_population_by_building が値を隠す前)。全国 (PLATEAU の建物と、PLATEAU に無い所は地理院の建物)。
    建物は PLATEAU と、PLATEAU に無い地理院の建物 (int_gsi_buildings、用途不明として扱う)。
 

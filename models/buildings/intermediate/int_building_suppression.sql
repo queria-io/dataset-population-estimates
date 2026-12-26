@@ -1,3 +1,4 @@
+{{ config(database='scratch') }}
 {# 公開の表 (buildings_population_by_building) で 1 棟の人数を出さない建物。
    1. 推計人口が 0 より多く 10 人未満の建物。
    2. 公開する合計から差し引いて 1 棟の値が出ないよう、隠す建物が 1 棟だけの組には、

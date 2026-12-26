@@ -1,3 +1,0 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 建物ごとの世帯数・人口・年齢 4 区分・世帯の型の推計 (公開の表が 1 棟の値を隠す前。集計はこの表から作る)
-hidden: true

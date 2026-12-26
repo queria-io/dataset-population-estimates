@@ -1,3 +1,4 @@
+{{ config(database='scratch') }}
 {# 国勢調査の年 (year) ごとの、建物ごとの世帯数と人口を 250m メッシュの人口にも合わせた値。
    buildings_population_by_building の説明の 3。
    年齢の構成 (int_building_age_share) がこの人口を使うので、hidden のテーブルに分ける。 #}

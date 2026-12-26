@@ -41,6 +41,11 @@ population_estimates:
             # 既定のままだと小さいテーブルがカタログの中に収まり parquet が
             # 1 つも生成されない。fdl commit はインライン化された行を断るので、常に切る
             DATA_INLINING_ROW_LIMIT: 0
+        # 公開しない途中の表を書く、ビルドの間だけの DuckDB。1 棟ごとの人数を持つ途中の表
+        # (int_building_allocation・int_building_population・int_building_estimate など) は
+        # config(database='scratch') でここに作り、公開するバージョンに入れない
+        - path: "{{ env_var('BUILD_SCRATCH', 'target/scratch.duckdb') }}"
+          alias: scratch
         # 推計の元にする Queria の公開データセット。読むだけ
         # UPSTREAM_<名前> は main.py が決める、ビルドの始めの公開中のバージョン (versions/<ID>/)。
         # 固定しないと、ビルドの途中で上流が公開し直されたときに読めなくなる
