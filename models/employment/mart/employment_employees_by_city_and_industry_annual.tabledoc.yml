@@ -1,0 +1,76 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 市区町村・産業大分類別 毎年の従業者数（推計）
+  en: Estimated annual number of employees by municipality and industry
+description:
+  ja: |-
+    民営事業所の従業者数を、市区町村と産業大分類ごとに、2012〜2024 年の毎年 6 月 1 日について持つテーブルです。経済センサスの無い年は、前後の経済センサスの値を直線でつないだ推計です。
+
+    - 1 行が 1 つの市区町村 × 産業大分類 × 年です。産業の計の行は無いので、合計は足して求めます
+    - 政令指定都市は市、東京都は特別区ごとの行です。市区町村は 2024 年の調査のもので、過去の合併は合わせてあります
+    - is_census が true の年（2016・2021・2024）は調査の値です
+    - 間の年だけに起きた増減（2020 年の宿泊業・飲食サービス業など）は出ません
+
+    推計の手順、精度、限界の全文は、このテーブルのガイドにあります。
+
+    出典: 総務省・経済産業省「経済センサス‐活動調査」（平成24年・平成28年・令和3年）、総務省「経済センサス‐基礎調査」（平成26年・令和6年）、総務省統計局「社会・人口統計体系」を Queria が加工して作成。
+  en: |-
+    Number of employees of private establishments by municipality and major industry group, as of June 1 of each year from 2012 to 2024. Years without an Economic Census are estimates that connect the censuses before and after with a straight line.
+
+    - Each row is one municipality × major industry group × year. There are no rows for the total of industries, so sum them
+    - Designated cities have one row for the city, and Tokyo has rows for the special wards. Municipalities are those of the 2024 census, and past mergers are aligned
+    - Years with is_census = true (2016, 2021, 2024) are census values
+    - Changes that happened only between censuses, such as accommodations and food services in 2020, do not appear
+
+    The full method, accuracy and limits are in the guide for this table.
+
+    Source: Processed by Queria from "Economic Census for Business Activity" (2012, 2016, 2021; Ministry of Internal Affairs and Communications and Ministry of Economy, Trade and Industry), "Economic Census for Business Frame" (2014, 2024; Ministry of Internal Affairs and Communications), and "System of Social and Demographic Statistics" (Statistics Bureau).
+primary_key: [city_code, industry_code, year]
+topics:
+- 従業者数
+- 経済センサス
+- 産業
+- 雇用
+- 推計
+temporal_coverage: {start: "2012", end: "2024"}
+columns:
+- name: city_code
+  title:
+    ja: 市区町村コード（5桁）
+    en: Municipality code (5 digits)
+  description:
+    ja: 政令指定都市は市、東京都は特別区
+    en: Cities for designated cities, special wards for Tokyo
+  entity: city
+- name: prefecture
+  title: 都道府県名
+- name: city_and_county
+  title: 市区町村名
+  description: 町村は郡を含む
+- name: year
+  title: 年
+  description: 毎年 6 月 1 日現在
+- name: industry_code
+  title:
+    ja: 産業大分類コード
+    en: Industry code
+  description: 日本標準産業分類の大分類（C〜R）。農業・林業・漁業は AB にまとめる
+  dimension: categorical
+- name: industry_name
+  title:
+    ja: 産業大分類
+    en: Industry
+- name: employees
+  title:
+    ja: 従業者数（推計）
+    en: Employees (estimate)
+  description: 民営事業所の従業者数。個人業主と無給の家族従業者を含む
+- name: is_census
+  title:
+    ja: 調査の年か
+    en: Whether the year is a census year
+  description: true は経済センサスの調査日が 6 月 1 日の年の調査の値、false は前後の調査の間を直線でつないだ推計
+metrics:
+- name: employees
+  agg: sum
+  expr: employees
