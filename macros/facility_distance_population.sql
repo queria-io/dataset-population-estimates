@@ -5,7 +5,7 @@
     city_code は建物が入る町丁・字等の市区町村 (key_code の先頭 5 桁)。 -#}
 {% macro facility_distance_population(units) %}
 WITH buildings AS (
-    SELECT * REPLACE (LEFT(key_code, 5) AS city_code) FROM {{ ref('buildings_population_by_building') }}
+    SELECT * REPLACE (LEFT(key_code, 5) AS city_code) FROM {{ ref('int_building_estimate') }}
     WHERE year = {{ var('buildings_reference_year') }}
 ),
 

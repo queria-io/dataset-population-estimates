@@ -1,0 +1,72 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 250m メッシュ別 世帯数・人口（建物ごとの推計の集計）
+  en: Households and population by 250m mesh (aggregated building estimates)
+description:
+  ja: |-
+    建物ごとの推計を、国勢調査の年 × 250m メッシュ（4 次メッシュを 4 つに分けたもの、10 桁）で足したテーブルです。buildings.population_by_building で人数を NULL にした建物も含めた合計です。
+
+    - 年をまたいで足さないでください。year で 1 つの年に絞ってから集計します
+    - 駅から半径 500m のような範囲の人口は、建物の表ではなくこのテーブルのメッシュを足して求めます
+    - メッシュの中で人数を隠した建物が 1 棟だけにならないように、建物の表の側で隠す建物を足しています
+  en: |-
+    Sums of the building estimates by Population Census year and 250m mesh (a quarter of a 4th-level mesh, 10 digits). Buildings that are NULL in buildings.population_by_building are included.
+
+    - Do not sum across years; filter year to one year before aggregating
+    - For the population of an area such as 500m around a station, sum the meshes in this table instead of the building table
+    - The building table suppresses extra buildings so that no mesh contains only one suppressed building
+primary_key: [year, mesh_code]
+topics:
+- 建物
+- 人口
+- 世帯
+- 地域メッシュ
+- 推計
+columns:
+- name: year
+  title:
+    ja: 国勢調査の年
+    en: Census year
+  description:
+    ja: 2020 年（令和2年）と 2025 年（令和7年）
+    en: 2020 and 2025
+- name: mesh_code
+  title:
+    ja: 250m メッシュコード
+    en: 250m mesh code
+  entity: mesh
+- name: buildings
+  title:
+    ja: 建物の数
+    en: Buildings
+- name: populated_buildings
+  title:
+    ja: 人口が配られた建物の数
+    en: Buildings with population
+- name: households
+  title:
+    ja: 世帯数
+    en: Households
+- name: population
+  title:
+    ja: 人口
+    en: Population
+- name: population_under_15
+  title:
+    ja: 15 歳未満人口
+    en: Population under 15
+- name: population_15_64
+  title:
+    ja: 15〜64 歳人口
+    en: Population aged 15-64
+- name: population_65_over
+  title:
+    ja: 65 歳以上人口
+    en: Population aged 65 and over
+- name: population_75_over
+  title:
+    ja: 75 歳以上人口
+    en: Population aged 75 and over
+  description:
+    ja: population_65_over の内数
+    en: Included in population_65_over

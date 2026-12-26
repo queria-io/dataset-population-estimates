@@ -2,7 +2,7 @@
    (距離を測った都道府県の中で)。 #}
 WITH buildings AS (
     SELECT LEFT(key_code, 5) AS city_code, SUM(population_exact) AS population
-    FROM {{ ref('buildings_population_by_building') }}
+    FROM {{ ref('int_building_estimate') }}
     WHERE year = {{ var('buildings_reference_year') }}
     GROUP BY ALL
 )
