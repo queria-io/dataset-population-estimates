@@ -27,3 +27,15 @@ models:
       - name: daytime_population
         data_tests:
           - not_null
+  - name: daytime_population_by_age_and_small_area
+    access: public
+    columns:
+      - name: key_code
+        data_tests:
+          - not_null
+      - name: city_code
+        data_tests:
+          - not_null
+      - name: daytime_population
+        data_tests:
+          - not_null

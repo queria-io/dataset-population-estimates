@@ -10,6 +10,7 @@
 
 - `daytime.population_by_mesh_1km`: 1km メッシュ別の昼間人口
 - `daytime.population_by_small_area`: 町丁・字等別の昼間人口と従業者数
+- `daytime.population_by_age_and_small_area`: 町丁・字等 × 男女 × 年齢 5 区分の昼間人口と夜間人口
 - `household_income.households_by_small_area`: 町丁・字等別・世帯の年間収入階級別の世帯数
 - `household_spending.expenditure_by_small_area`: 町丁・字等別の1か月間の消費支出（合計と10大費目）
 - `future_population.population_by_small_area`: 町丁・字等別の男女・年齢別の将来推計人口（2025〜2050年）

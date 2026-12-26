@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 町丁・字等 × 男女 × 年齢 5 区分の昼間人口 (丸める前)
+hidden: true
