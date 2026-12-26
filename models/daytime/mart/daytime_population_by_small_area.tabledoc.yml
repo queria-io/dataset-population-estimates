@@ -6,16 +6,16 @@ description:
   ja: |-
     町丁・字等（国勢調査の小地域）別の昼間人口・夜間人口・昼夜間人口比率です。昼間人口と従業者数は推計値です。
 
-    - 従業者数はメッシュの中で一様に分布していると仮定します。工場・大学・病院のように一か所に集まる所は、周りの町丁・字等に平均されます
-    - 官公庁が集まる所は小さく出ます（従業者数に S 公務が入らないためです）
+    - 働く人は産業別の従業者数で、15歳以上の通学する人は教育，学習支援業の従業者数で配ります
+    - 政令指定都市の区で確かめた昼間人口の差は 4.7% です（夜間人口のままは 17.9%）。町丁・字等ごとの差は確かめていません
     - 買い物客・観光客は含みません（公表昼間人口も同じです）
 
     推計の手順、精度、限界の全文は、このテーブルのガイドにあります。
   en: |-
     The daytime population, nighttime population, and daytime-to-nighttime population ratio of each town and block area (small area of the national census). The daytime population and the number of employees are estimates.
 
-    - Employees are assumed to be spread uniformly within a mesh. Places where employees are concentrated in one spot, such as factories, universities, and hospitals, are averaged into the surrounding areas
-    - Areas where government offices are concentrated come out small (the number of employees does not include S, public administration)
+    - Workers are distributed by employees of each industry, and students aged 15 and over by employees of education and learning support
+    - Checked with the wards of designated cities, the difference is 4.7% (17.9% with the nighttime population as it is). The difference for each area has not been checked
     - Shoppers and tourists are not included (the published daytime population does not include them either)
 
     The full method, accuracy and limits are in the guide for this table.
@@ -87,8 +87,8 @@ columns:
     ja: 従業者数（推計）
     en: Number of persons employed (estimated)
   description:
-    ja: 1kmメッシュの従業者数を重なる面積の割合で配った値
-    en: Persons employed of the 1km mesh, allocated by the share of overlapping area
+    ja: 令和3年経済センサスの町丁・大字別の従業者数（公務を含む）を、名前でつないだ値
+    en: Employees by town in the 2021 Economic Census, including public administration, joined by name
 - name: daytime_population_exact
   title:
     ja: 昼間人口（推計、丸める前）

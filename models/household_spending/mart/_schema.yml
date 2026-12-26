@@ -13,3 +13,18 @@ models:
       - name: monthly_expenditure_yen
         data_tests:
           - not_null
+  - name: household_spending_expenditure_by_city_and_item
+    access: public
+    columns:
+      - name: city_code
+        data_tests:
+          - not_null
+      - name: prefecture
+        data_tests:
+          - not_null
+      - name: item_code
+        data_tests:
+          - not_null
+      - name: annual_expenditure_yen
+        data_tests:
+          - not_null
