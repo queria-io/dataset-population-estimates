@@ -28,23 +28,41 @@ topics:
 - 推計
 columns:
 - name: key_code
-  title: 小地域コード
-  description: e_stat の boundary.small_area_boundaries の key_code と同じ
+  title:
+    ja: 小地域コード
+    en: Small area code
+  description:
+    ja: e_stat の boundary.small_area_boundaries の key_code と同じ
+    en: Same as key_code of boundary.small_area_boundaries in e_stat
   entity: small_area
 - name: city_code
-  title: 市区町村コード（5桁）
+  title:
+    ja: 市区町村コード（5桁）
+    en: Municipality code (5 digits)
   entity: city
 - name: building_group
-  title: 世帯の構成を分ける建物の区分
-  description: detached_new（2005 年以降に建った一戸建）、detached_old（1980 年以前に建った一戸建）、detached（それ以外と建築年不明の一戸建）、apartment_1_2（1〜2 階の共同住宅）、apartment_3_over（3 階以上の共同住宅）、other（それ以外の建物）
+  title:
+    ja: 世帯の構成を分ける建物の区分
+    en: Building categories that divide household composition
+  description:
+    ja: detached_new（2005 年以降に建った一戸建）、detached_old（1980 年以前に建った一戸建）、detached（それ以外と建築年不明の一戸建）、apartment_1_2（1〜2 階の共同住宅）、apartment_3_over（3 階以上の共同住宅）、other（それ以外の建物）
+    en: detached_new (detached houses built in 2005 or later), detached_old (detached houses built in 1980 or earlier), detached (other detached houses and those with unknown construction year), apartment_1_2 (apartment buildings of 1-2 floors), apartment_3_over (apartment buildings of 3 floors or more), other (other buildings)
   dimension: categorical
 - name: variable
-  title: 世帯の型
+  title:
+    ja: 世帯の型
+    en: Household type
   description: household_size・family_type・with_under_6・with_under_18・with_65_over
   dimension: categorical
 - name: category
-  title: 世帯の型の区分
+  title:
+    ja: 世帯の型の区分
+    en: Household type classification
   dimension: categorical
 - name: share
-  title: 世帯数の割合
-  description: 町丁・字等の建物の区分の世帯数に対する割合。variable ごとに足すと 1
+  title:
+    ja: 世帯数の割合
+    en: Share of households
+  description:
+    ja: 町丁・字等の建物の区分の世帯数に対する割合。variable ごとに足すと 1
+    en: Ratio to the number of households by building category of the town and block area. Sums to 1 for each variable

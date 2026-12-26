@@ -29,35 +29,69 @@ topics:
 - 商圏分析
 columns:
 - name: key_code
-  title: 町丁・字等コード
-  description: e_stat の境界データ boundary.small_area_boundaries の key_code と同じ体系
+  title:
+    ja: 町丁・字等コード
+    en: Town and block area code
+  description:
+    ja: e_stat の境界データ boundary.small_area_boundaries の key_code と同じ体系
+    en: Same code system as key_code of the e_stat boundary data boundary.small_area_boundaries
   entity: small_area
 - name: city_code
-  title: 市区町村コード（5桁）
+  title:
+    ja: 市区町村コード（5桁）
+    en: Municipality code (5 digits)
   entity: city
 - name: prefecture
-  title: 都道府県名
+  title:
+    ja: 都道府県名
+    en: Prefecture name
 - name: city_and_county
-  title: 市区町村名
+  title:
+    ja: 市区町村名
+    en: Municipality name
 - name: area_name
-  title: 町丁・字等名
+  title:
+    ja: 町丁・字等名
+    en: Town and block area name
 - name: item_code
-  title: 費目コード
-  description: 2101 消費支出、210101 食料、210102 住居、210103 光熱・水道、210104 家具・家事用品、210105 被服及び履物、210106 保健医療、210107 交通・通信、210108 教育、210109 教養娯楽、210110 その他の消費支出
+  title:
+    ja: 費目コード
+    en: Expense item code
+  description:
+    ja: 2101 消費支出、210101 食料、210102 住居、210103 光熱・水道、210104 家具・家事用品、210105 被服及び履物、210106 保健医療、210107 交通・通信、210108 教育、210109 教養娯楽、210110 その他の消費支出
+    en: 2101 consumption expenditure, 210101 food, 210102 housing, 210103 fuel, light and water charges, 210104 furniture and household utensils, 210105 clothing and footwear, 210106 medical care, 210107 transportation and communication, 210108 education, 210109 culture and recreation, 210110 other consumption expenditures
 - name: item_name
-  title: 費目
+  title:
+    ja: 費目
+    en: Expense item
 - name: monthly_expenditure_yen
-  title: 1か月間の支出（円、推計）
-  description: 町丁・字等の住宅に住む一般世帯の合計。円に丸めた値
+  title:
+    ja: 1か月間の支出（円、推計）
+    en: Monthly expenditure (yen, estimate)
+  description:
+    ja: 町丁・字等の住宅に住む一般世帯の合計。円に丸めた値
+    en: Total for private households living in dwellings in the town and block area. Rounded to yen
 - name: expenditure_per_household_yen
-  title: 1世帯当たり1か月間の支出（円、推計）
-  description: monthly_expenditure_yen ÷ general_households。一般世帯が 0 の町丁・字等は NULL
+  title:
+    ja: 1世帯当たり1か月間の支出（円、推計）
+    en: Monthly expenditure per household (yen, estimate)
+  description:
+    ja: monthly_expenditure_yen ÷ general_households。一般世帯が 0 の町丁・字等は NULL
+    en: monthly_expenditure_yen ÷ general_households. NULL for town and block areas (small areas) with 0 private households
 - name: general_households
-  title: 一般世帯数
-  description: household_income.households_by_small_area の general_households と同じ値
+  title:
+    ja: 一般世帯数
+    en: Number of private households
+  description:
+    ja: household_income.households_by_small_area の general_households と同じ値
+    en: Same value as general_households in household_income.households_by_small_area
 - name: is_secret
-  title: 秘匿の町丁・字等
-  description: household_income.households_by_small_area の is_secret と同じ
+  title:
+    ja: 秘匿の町丁・字等
+    en: Suppressed town and block areas
+  description:
+    ja: household_income.households_by_small_area の is_secret と同じ
+    en: Same as is_secret in household_income.households_by_small_area
 metrics:
 - name: monthly_expenditure_yen
   agg: sum
