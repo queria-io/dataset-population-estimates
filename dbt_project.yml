@@ -106,6 +106,18 @@ models:
         +materialized: table
       mart:
         +materialized: table
+    care_certification:
+      stg:
+        +materialized: ephemeral
+      intermediate:
+        +materialized: table
+      mart:
+        +materialized: table
+    students:
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
 
 vars:
   # 公開名からスキーマ名・データセット名・mart_ を外す (shared/macros/generate_alias_name.sql)
@@ -132,3 +144,7 @@ vars:
   buildings_age_inner_iterations: 4
   buildings_household_outer_iterations: 3
   buildings_household_inner_iterations: 4
+  # 要介護認定者数の推計に使う介護保険事業状況報告の年度。広域連合の構成市町村の表 (e_stat) と同じ年度にする
+  care_certification_fiscal_year: 2024
+  # 中学校の生徒数の推計の起点の年。空なら最新の調査年。過去の年を渡すと、その後の実績と比べられる
+  students_base_year: null
