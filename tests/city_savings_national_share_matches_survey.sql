@@ -1,3 +1,5 @@
+-- e_stat の household_structure.households_by_savings_class_and_prefecture の公開まで作らない (dbt_project.yml の household_savings)
+{{ config(enabled=false) }}
 {# household_savings.households_by_city の全国の割合が、全国家計構造調査の総世帯の割合から 1.5 ポイント以上ずれないこと。
    推計は全国の合計を調査に合わせていない。市区町村の所得による調整が偏ると、ここでずれる。
    国勢調査は調査より単身世帯の割合が高いので、完全には一致しない。2024年の調査での実測の最大のずれは 0.8 ポイント。 #}

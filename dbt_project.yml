@@ -33,6 +33,8 @@ models:
       mart:
         +materialized: table
     household_savings:
+      # e_stat の household_structure.households_by_savings_class_and_prefecture の公開まで作らない
+      +enabled: false
       stg:
         +materialized: ephemeral
       mart:
