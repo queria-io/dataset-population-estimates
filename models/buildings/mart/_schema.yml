@@ -4,10 +4,12 @@ models:
   - name: buildings_population_by_building
     access: public
     columns:
+      - name: year
+        data_tests:
+          - not_null
       - name: gml_id
         data_tests:
           - not_null
-          - unique
       - name: key_code
         data_tests:
           - not_null
@@ -30,5 +32,32 @@ models:
         data_tests:
           - not_null
       - name: share
+        data_tests:
+          - not_null
+  - name: buildings_population_by_small_area
+    access: public
+    columns:
+      - name: key_code
+        data_tests:
+          - not_null
+      - name: year
+        data_tests:
+          - not_null
+  - name: buildings_population_by_mesh_250m
+    access: public
+    columns:
+      - name: mesh_code
+        data_tests:
+          - not_null
+      - name: year
+        data_tests:
+          - not_null
+  - name: buildings_accuracy_by_city
+    access: public
+    columns:
+      - name: city_code
+        data_tests:
+          - not_null
+      - name: year
         data_tests:
           - not_null

@@ -1,4 +1,4 @@
-{# current_population.population_by_small_area を市区町村 x 年で合計すると、2020 年の町丁の一般世帯の人の合計に
+{# 2020 年の国勢調査から進めた町丁・字等の人口 (int_small_area_current_from_2020) を市区町村 x 年で合計すると、2020 年の町丁の一般世帯の人の合計に
    住民基本台帳のその年と 2021 年の比を男女・5歳階級ごとに掛け、施設等の世帯の人 (2020 年のまま) を足したものと一致すること。
    住基にその年と 2021 年の行があり、2021 年の階級に 0 人の無い市区町村だけを見る。 #}
 WITH registry AS (
@@ -43,8 +43,8 @@ expected AS (
 ),
 
 estimated AS (
-    SELECT city_code, year, SUM(population_exact) AS estimated
-    FROM {{ ref('current_population_population_by_small_area') }}
+    SELECT city_code, year, SUM(population) AS estimated
+    FROM {{ ref('int_small_area_current_from_2020') }}
     GROUP BY ALL
 )
 

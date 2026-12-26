@@ -1,6 +1,10 @@
 {# 国土地理院最適化ベクトルタイルの建物を、代表点 (外形の重心) が入る町丁・字等に置く。全国。
    無壁舎と 20 m² 未満の建物は除く。境界データの重なりで 2 つの町丁・字等に入るときは、コードの小さいほうにする。
-   PLATEAU との重なりは int_gsi_buildings で除く。重い空間結合を段に分けるため、hidden のテーブルにする。 #}
+   PLATEAU との重なりは int_gsi_buildings で除く。重い空間結合を段に分けるため、hidden のテーブルにする。
+
+   建物の ID (gsi_id) は代表点の経緯度を小数第 6 位 (約 10cm) で書いたもの。タイルの番号とタイル内の順番は
+   地理院の更新で変わるが、代表点は建物の形が変わらない限り変わらない。同じタイルに同じ形の建物が
+   重ねて入っていることがあり、代表点が同じ建物は 1 つにする。 #}
 {% set city_codes = var('buildings_city_codes', []) %}
 
 WITH small_area AS (
@@ -29,7 +33,10 @@ gsi AS (
     WHERE footprint_m2 >= 20
 )
 
+SELECT *
+FROM (
 SELECT
+    printf('%.6f,%.6f', ST_Y(ANY_VALUE(g.point)), ST_X(ANY_VALUE(g.point))) AS gsi_id,
     g.tile_x,
     g.tile_y,
     g.feature_index,
@@ -40,3 +47,5 @@ SELECT
 FROM gsi AS g
 INNER JOIN small_area AS s ON ST_Contains(s.geometry, g.point)
 GROUP BY g.tile_x, g.tile_y, g.feature_index
+)
+QUALIFY ROW_NUMBER() OVER (PARTITION BY gsi_id ORDER BY tile_x, tile_y, feature_index) = 1

@@ -6,16 +6,20 @@ description:
   ja: |-
     町丁・字等ごとの、2021 年から住民基本台帳の最新の年までの各年1月1日の人口と年齢区分別の人口の推計です。1 行が 1 つの町丁・字等と 1 つの年です。
 
-    - 値は国勢調査の水準です。住民基本台帳の人数ではなく、増減の割合だけを使っています
-    - 町丁別の住民基本台帳を使わない地域では、町丁の中の人の動き（転入・転出・死亡）は、市区町村の同じ年齢の人と同じだと仮定します。新しい住宅地やマンションの開発、施設の開所・閉所は入りません
+    - 令和2年と令和7年の国勢調査の人口に合わせ、国勢調査の間の年と令和7年より後の年を、住民基本台帳の増減で決めます
+    - 値は国勢調査の水準です。住民基本台帳の人数ではなく、増減だけを使っています
+    - 町丁・字等の境界と名前は令和2年国勢調査のものです
+    - 町丁別の住民基本台帳を使わない地域では、町丁の中の人の動き（転入・転出・死亡）は、市区町村の同じ年齢の人と同じだと仮定します。2025 年 10 月より後の住宅地やマンションの開発、施設の開所・閉所は入りません
     - 住民基本台帳の年齢別の人口には、外国人住民の内訳が非公表の市区町村の外国人と、年齢不詳の人が入っていません
 
     推計の手順、精度、限界の全文は、このテーブルのガイドにあります。
   en: |-
     Estimates of the population and the population by age group of each town and block area on January 1 of each year, from 2021 to the latest year of the Basic Resident Register. Each row is one town and block area in one year.
 
-    - Values are at the census level. Only the rate of change is taken from the Basic Resident Register, not its counts
-    - In areas without a town-level register, movement of people within a town (moving in, moving out, deaths) is assumed to be the same as for people of the same age in the municipality. Development of new housing or apartment buildings and the opening or closing of facilities are not included
+    - Values are fitted to the 2020 and 2025 Population Censuses. Years between the censuses and after 2025 are set by the change in the Basic Resident Register
+    - Values are at the census level. Only the change over time is taken from the Basic Resident Register, not its counts
+    - Boundaries and names of town and block areas are those of the 2020 Population Census
+    - In areas without a town-level register, movement of people within a town (moving in, moving out, deaths) is assumed to be the same as for people of the same age in the municipality. Development of new housing or apartment buildings and the opening or closing of facilities after October 2025 are not included
     - The population by age in the Basic Resident Register leaves out foreign residents in municipalities that do not publish their breakdown, and people of unknown age
 
     The full method, accuracy and limits are in the guide for this table.
@@ -29,43 +33,92 @@ topics:
 - 商圏分析
 columns:
 - name: key_code
-  title: 町丁・字等コード
-  description: e_stat の境界データ boundary.small_area_boundaries の key_code と同じ体系
+  title:
+    ja: 町丁・字等コード
+    en: Town and block area code
+  description:
+    ja: e_stat の境界データ boundary.small_area_boundaries の key_code と同じ体系
+    en: Same code system as key_code of the e_stat boundary data boundary.small_area_boundaries
   entity: small_area
 - name: city_code
-  title: 市区町村コード（5桁）
-  description: 政令指定都市は区のコード
+  title:
+    ja: 市区町村コード（5桁）
+    en: Municipality code (5 digits)
+  description:
+    ja: 政令指定都市は区のコード
+    en: Ward codes for designated cities
   entity: city
 - name: prefecture
-  title: 都道府県名
+  title:
+    ja: 都道府県名
+    en: Prefecture name
 - name: city_and_county
-  title: 市区町村名
+  title:
+    ja: 市区町村名
+    en: Municipality name
 - name: area_name
-  title: 町丁・字等名
+  title:
+    ja: 町丁・字等名
+    en: Town and block area name
 - name: year
-  title: 年
+  title:
+    ja: 年
+    en: Year
 - name: reference_date
-  title: 時点（各年1月1日）
+  title:
+    ja: 時点（各年1月1日）
+    en: As of (January 1 of each year)
 - name: estimation_method
-  title: 人口の決め方
-  description: town_registry（町丁別の住民基本台帳の増減。東京都・札幌市・仙台市・さいたま市・千葉市・横浜市・川崎市・名古屋市・堺市・神戸市・広島市・北九州市・福岡市・富山市・豊田市・吹田市・尼崎市・函館市・水戸市・宇都宮市・川越市・柏市・福井市・岐阜市・豊中市・久留米市・大津市・旭川市・青森市・越谷市・金沢市・甲府市・奈良市・鳥取市・松江市・倉敷市・福山市・下関市）/ town_registry_extended（その年に町丁を照合できないので、最後に照合できた年の値を延ばした値）/ cohort（市区町村の住民基本台帳の増減をコーホートで配った値）
+  title:
+    ja: 人口の決め方
+    en: How population is determined
+  description:
+    ja: town_registry（町丁別の住民基本台帳の増減。東京都・札幌市・仙台市・さいたま市・千葉市・横浜市・川崎市・名古屋市・堺市・神戸市・広島市・北九州市・福岡市・富山市・豊田市・吹田市・尼崎市・函館市・水戸市・宇都宮市・川越市・柏市・福井市・岐阜市・豊中市・久留米市・大津市・旭川市・青森市・越谷市・金沢市・甲府市・奈良市・鳥取市・松江市・倉敷市・福山市・下関市）/ town_registry_extended（その年に町丁を照合できないので、最後に照合できた年の値を延ばした値）/ cohort（市区町村の住民基本台帳の増減をコーホートで配った値）
+    en: town_registry (changes in the Basic Resident Register by town block. Tokyo, Sapporo, Sendai, Saitama, Chiba, Yokohama, Kawasaki, Nagoya, Sakai, Kobe, Hiroshima, Kitakyushu, Fukuoka, Toyama, Toyota, Suita, Amagasaki, Hakodate, Mito, Utsunomiya, Kawagoe, Kashiwa, Fukui, Gifu, Toyonaka, Kurume, Otsu, Asahikawa, Aomori, Koshigaya, Kanazawa, Kofu, Nara, Tottori, Matsue, Kurashiki, Fukuyama, Shimonoseki) / town_registry_extended (value extended from the last year that could be matched, because the town block cannot be matched in that year) / cohort (value obtained by distributing the municipality's Basic Resident Register changes by cohort)
 - name: population
-  title: 人口（人、推計）
-  description: 小数第1位に丸めた値。合計するときは population_exact を使う。年をまたいで足さない
+  title:
+    ja: 人口（人、推計）
+    en: Population (persons, estimate)
+  description:
+    ja: 小数第1位に丸めた値。合計するときは population_exact を使う。年をまたいで足さない
+    en: Value rounded to 1 decimal place. Use population_exact for sums. Do not add across years
 - name: population_exact
-  title: 人口（丸める前、推計）
+  title:
+    ja: 人口（丸める前、推計）
+    en: Population (before rounding, estimate)
 - name: population_under_15
-  title: 15歳未満の人口（人、推計）
+  title:
+    ja: 15歳未満の人口（人、推計）
+    en: Population under 15 (persons, estimate)
 - name: population_15_64
-  title: 15〜64歳の人口（人、推計）
+  title:
+    ja: 15〜64歳の人口（人、推計）
+    en: Population aged 15-64 (persons, estimate)
 - name: population_65_over
-  title: 65歳以上の人口（人、推計）
+  title:
+    ja: 65歳以上の人口（人、推計）
+    en: Population aged 65 and over (persons, estimate)
 - name: population_75_over
-  title: 75歳以上の人口（人、推計）
-  description: population_65_over の内数
+  title:
+    ja: 75歳以上の人口（人、推計）
+    en: Population aged 75 and over (persons, estimate)
+  description:
+    ja: population_65_over の内数
+    en: Included in population_65_over
 - name: population_2020
-  title: 2020年の人口（人）
-  description: 令和2年国勢調査。境界データの人口
+  title:
+    ja: 2020年の人口（人）
+    en: Population in 2020 (persons)
+  description:
+    ja: 令和2年国勢調査。境界データの人口
+    en: 2020 (Reiwa 2) Population Census. Population in the boundary data
+- name: population_2025
+  title:
+    ja: 2025年の人口（人、推計）
+    en: Population in 2025 (persons, estimate)
+  description:
+    ja: 令和7年国勢調査の人口を、令和2年の町丁・字等に移した値。境界・名前・コードが変わらない町丁・字等では国勢調査の人口に近い値で、市区町村の合計は国勢調査と一致する
+    en: Population of the 2025 (Reiwa 7) Population Census moved to the town and block areas of 2020. Where the boundary, name and code did not change it is close to the census population, and municipality totals match the census
 metrics:
 - name: population
   agg: sum

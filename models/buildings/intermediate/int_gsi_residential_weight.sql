@@ -14,6 +14,7 @@ WITH located AS (
         tile_x,
         tile_y,
         feature_index,
+        gsi_id,
         type,
         footprint_m2,
         FLOOR(ST_Y(point) * 120) * 10000 + FLOOR(ST_X(point) * 80) AS cell
@@ -31,6 +32,7 @@ feature AS (
         l.tile_x,
         l.tile_y,
         l.feature_index,
+        l.gsi_id,
         l.type,
         CASE
             WHEN l.footprint_m2 < 50 THEN 0 WHEN l.footprint_m2 < 80 THEN 1 WHEN l.footprint_m2 < 120 THEN 2
@@ -74,7 +76,7 @@ rate AS (
 )
 
 SELECT
-    'gsi:' || f.tile_x || '/' || f.tile_y || '/' || f.feature_index AS gml_id,
+    'gsi:' || f.gsi_id AS gml_id,
     COALESCE(r.residential_weight, 0.5) AS residential_weight
 FROM feature AS f
 LEFT JOIN rate AS r USING (type, footprint_class, density_class, relative_size_class)

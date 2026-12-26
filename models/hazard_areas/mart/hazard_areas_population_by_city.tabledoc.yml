@@ -34,35 +34,69 @@ topics:
 - 推計
 columns:
 - name: city_code
-  title: 市区町村コード（5桁）
-  description: 建物が入る町丁・字等の市区町村
+  title:
+    ja: 市区町村コード（5桁）
+    en: Municipality code (5 digits)
+  description:
+    ja: 建物が入る町丁・字等の市区町村
+    en: Municipality of the town and block area containing the building
   entity: city
 - name: hazard_type
-  title: 区域の種類
-  description: flood（洪水浸水想定区域）、flood_duration（浸水継続時間）、flood_overflow（家屋倒壊等氾濫想定区域・氾濫流）、flood_bank_erosion（同・河岸侵食）、tsunami（津波浸水想定）、storm_surge（高潮浸水想定区域）、landslide（土砂災害警戒区域）
+  title:
+    ja: 区域の種類
+    en: Zone type
+  description:
+    ja: flood（洪水浸水想定区域）、flood_duration（浸水継続時間）、flood_overflow（家屋倒壊等氾濫想定区域・氾濫流）、flood_bank_erosion（同・河岸侵食）、tsunami（津波浸水想定）、storm_surge（高潮浸水想定区域）、landslide（土砂災害警戒区域）
+    en: 'flood (assumed flood inundation area), flood_duration (inundation duration), flood_overflow (assumed area of house collapse from flooding: overflow currents), flood_bank_erosion (same: riverbank erosion), tsunami (assumed tsunami inundation), storm_surge (assumed storm surge inundation area), landslide (sediment disaster warning area)'
   dimension: categorical
 - name: class
-  title: 区分
-  description: 浸水深・浸水継続時間・警戒区域の別。all はその種類のすべての区分の合計（重なりは 1 回だけ数える）。区分の意味はテーブルの説明にある
+  title:
+    ja: 区分
+    en: Category
+  description:
+    ja: 浸水深・浸水継続時間・警戒区域の別。all はその種類のすべての区分の合計（重なりは 1 回だけ数える）。区分の意味はテーブルの説明にある
+    en: Distinction of inundation depth, inundation duration and warning area. all is the total of all categories of that type (overlaps counted only once). The meaning of the categories is in the table description
   dimension: categorical
 - name: population
-  title: 区域内の人口（推計）
+  title:
+    ja: 区域内の人口（推計）
+    en: Population within the area (estimate)
 - name: households
-  title: 区域内の世帯数（推計）
-  description: 主世帯数（住宅に住む一般世帯）
+  title:
+    ja: 区域内の世帯数（推計）
+    en: Number of households within the area (estimate)
+  description:
+    ja: 主世帯数（住宅に住む一般世帯）
+    en: Number of principal households (private households living in dwellings)
 - name: population_under_15
-  title: 区域内の 15 歳未満の人口（推計）
+  title:
+    ja: 区域内の 15 歳未満の人口（推計）
+    en: Population under 15 within the area (estimate)
 - name: population_65_over
-  title: 区域内の 65 歳以上の人口（推計）
+  title:
+    ja: 区域内の 65 歳以上の人口（推計）
+    en: Population aged 65 and over within the area (estimate)
 - name: population_75_over
-  title: 区域内の 75 歳以上の人口（推計）
-  description: population_65_over の内数
+  title:
+    ja: 区域内の 75 歳以上の人口（推計）
+    en: Population aged 75 and over within the area (estimate)
+  description:
+    ja: population_65_over の内数
+    en: Included in population_65_over
 - name: buildings
-  title: 区域内の建物数
-  description: 人口が配られた建物のうち区域に入る棟数
+  title:
+    ja: 区域内の建物数
+    en: Number of buildings within the area
+  description:
+    ja: 人口が配られた建物のうち区域に入る棟数
+    en: Number of buildings within the area among the buildings to which population was allocated
 - name: population_share
-  title: 区域内の人口の割合
-  description: population ÷ 同じ単位の建物ごとの推計の人口の合計
+  title:
+    ja: 区域内の人口の割合
+    en: Share of population within the area
+  description:
+    ja: population ÷ 同じ単位の建物ごとの推計の人口の合計
+    en: population ÷ sum of the estimated per-building population in the same unit
 metrics:
 - name: population
   agg: sum

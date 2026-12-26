@@ -12,6 +12,7 @@ WITH located AS (
         tile_x,
         tile_y,
         feature_index,
+        gsi_id,
         point,
         footprint_m2,
         key_code,
@@ -21,7 +22,7 @@ WITH located AS (
 )
 
 SELECT
-    'gsi:' || tile_x || '/' || tile_y || '/' || feature_index AS gml_id,
+    'gsi:' || gsi_id AS gml_id,
     CAST(NULL AS VARCHAR) AS building_id,
     city_code,
     key_code,

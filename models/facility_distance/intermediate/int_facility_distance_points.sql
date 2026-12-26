@@ -13,7 +13,8 @@ SELECT
     b.longitude
 FROM {{ ref('int_buildings') }} AS b
 INNER JOIN {{ ref('int_building_population') }} AS p USING (gml_id, key_code)
-WHERE p.population > 0
+WHERE p.year = {{ var('buildings_reference_year') }}
+  AND p.population > 0
 {% if prefecture_codes | length > 0 %}
   AND LEFT(b.key_code, 2) IN ({% for c in prefecture_codes %}'{{ c }}'{% if not loop.last %}, {% endif %}{% endfor %})
 {% endif %}

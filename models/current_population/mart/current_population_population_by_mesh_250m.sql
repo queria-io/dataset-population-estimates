@@ -16,8 +16,9 @@ WITH building AS (
         SUM(population_15_64) AS from_15_to_64,
         SUM(population_65_over) AS over_65,
         SUM(population_75_over) AS over_75
-    FROM {{ ref('buildings_population_by_building') }}
-    WHERE population_exact > 0
+    FROM {{ ref('int_building_estimate') }}
+    WHERE year = {{ var('buildings_reference_year') }}
+      AND population_exact > 0
     GROUP BY ALL
 ),
 

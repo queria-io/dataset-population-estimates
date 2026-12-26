@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 町丁・字等ごとの、介護保険施設に住む人の数 (定員から推計)
+hidden: true
