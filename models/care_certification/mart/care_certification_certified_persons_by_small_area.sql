@@ -11,7 +11,7 @@ WITH small AS (
         p.population,
         LEAST(p.population, COALESCE(f.residents, 0) * c.heavy / SUM(c.heavy) OVER (PARTITION BY p.key_code)) AS residents
     FROM {{ ref('stg_care_certification_population') }} AS p
-    INNER JOIN {{ ref('stg_care_certification_insurer') }} AS i ON i.city_code = LEFT(p.key_code, 5)
+    INNER JOIN {{ ref('int_care_certification_insurer') }} AS i ON i.city_code = LEFT(p.key_code, 5)
     INNER JOIN {{ ref('stg_care_certification_certified') }} AS c ON c.insurer = i.insurer AND c.band = p.band
     LEFT JOIN {{ ref('int_care_certification_facility_residents') }} AS f ON f.key_code = p.key_code
     WHERE NOT p.is_city
@@ -20,7 +20,7 @@ WITH small AS (
 total AS (
     SELECT i.insurer, p.band, SUM(p.population) AS population
     FROM {{ ref('stg_care_certification_population') }} AS p
-    INNER JOIN {{ ref('stg_care_certification_insurer') }} AS i ON i.city_code = p.key_code
+    INNER JOIN {{ ref('int_care_certification_insurer') }} AS i ON i.city_code = p.key_code
     WHERE p.is_city
     GROUP BY ALL
 ),
