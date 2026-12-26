@@ -16,21 +16,13 @@ WITH city AS (
     FROM {{ ref('stg_city_taxable_income') }}
 ),
 
--- 国勢調査は政令指定都市を区で持つので、市の名前で市にまとめる
 city_households AS (
     SELECT
-        c.city_code,
-        SUM(h.general_households) AS general_households,
-        SUM(h.one_person_households) AS one_person_households
-    FROM {{ ref('stg_city_household_size') }} AS h
-    INNER JOIN city AS c
-        ON h.area_code = c.city_code
-        OR (
-            h.area_code NOT IN (SELECT city_code FROM city)
-            AND LEFT(h.area_code, 2) = LEFT(c.city_code, 2)
-            AND starts_with(h.area_name, c.city_and_county)
-        )
-    GROUP BY c.city_code
+        city_code,
+        SUM(general_households) AS general_households,
+        SUM(one_person_households) AS one_person_households
+    FROM {{ ref('int_savings_census_city') }}
+    GROUP BY city_code
 ),
 
 relative_income AS (
