@@ -19,3 +19,24 @@ models:
       - name: employees
         data_tests:
           - not_null
+  - name: employment_employed_persons_by_income_and_city
+    access: public
+    columns:
+      - name: city_code
+        data_tests:
+          - not_null
+      - name: prefecture
+        data_tests:
+          - not_null
+      - name: sex_code
+        data_tests:
+          - not_null
+      - name: income_class_code
+        data_tests:
+          - not_null
+      - name: employed_persons
+        data_tests:
+          - not_null
+      - name: share
+        data_tests:
+          - not_null
