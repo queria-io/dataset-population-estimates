@@ -1,4 +1,4 @@
-{# 町丁別の住民基本台帳がある地域の、国勢調査の町丁・字等ごとの住基の増減 (その年の1月1日 ÷ 2021 年1月1日)。
+{# 町丁別の住民基本台帳がある地域の、国勢調査の町丁・字等ごとの住基の人口 (その年の1月1日と 2021 年1月1日)。
    東京都 (pref_tokyo)、札幌市 (sapporo)、仙台市 (sendai)、さいたま市 (saitama)、千葉市 (chiba)、
    横浜市 (kanagawa_yokohama)、川崎市 (kanagawa_kawasaki)、名古屋市 (nagoya)、堺市 (sakai)、神戸市 (kobe)、
    広島市 (hiroshima)、北九州市 (kitakyushu)、福岡市 (fukuoka)、富山市 (toyama)、豊田市 (toyota)、
@@ -15,7 +15,7 @@
    3月末 (2022 年まで) と 12 月末 (2023 年から)、柏市は3月末 (2021 年) と 12 月末 (2022 年から)、岐阜市は前年の
    10 月1日、大津市は3月末 (2024 年まで) と前年の9月末 (2025 年から)。1月1日とのずれは、
    mart で区市町村ごとに市区町村の住基の1月1日の合計に合わせるときに、区市町村の伸びの分は消える。
-   残るのは区市町村の中の町丁・字等の比の時点のずれだけ。
+   残るのは区市町村の中の町丁・字等の増減の時点のずれだけ。
 
    住基の町丁には国勢調査の町丁・字等のコードが無いので、区市町村ごとに名前で照合する。
    名前は両方を同じ規則で正規化する: 全角の数字と括弧を半角に、空白を除き、括弧書き
@@ -23,9 +23,10 @@
    名前の末尾の「第」の後の漢数字を算用数字に (「十」を使う書き方と「一〇」のような位取りの書き方の両方)、
    「ケ」を「ヶ」にする。同じ区市町村で正規化した名前が同じ住基の行は足す。
    名前が一致しない国勢調査の町丁・字等は、住基の「その名前 + N丁目」の行の和を当てる (国勢調査が
-   丁目をまとめて1つの町丁・字等にしている地域)。どの年もそのどちらでも照合できない国勢調査の町丁・字等は、
+   丁目をまとめて1つの町丁・字等にしている地域)。途中の年に町の行が無くなって丁目の行だけになる町は、
+   どの年も町の行と丁目の行の和を当てる。どの年もそのどちらでも照合できない国勢調査の町丁・字等は、
    名前が「住基の名前 + 何か」の形なら、2021 年の住基で決めたその町の行を当てる (国勢調査が住基の町を小字や区に
-   分けている地域。増減はその町と同じになる)。年ごとに照合するので、町名が変わった町丁は
+   分けている地域。増減の割合はその町と同じになる)。年ごとに照合するので、町名が変わった町丁は
    変わった年から照合できなくなる。 #}
 
 WITH registry_raw AS (
@@ -40,7 +41,14 @@ WITH registry_raw AS (
     UNION ALL
     SELECT as_of_date, city_code, street_address, population_total
     FROM sapporo.stats.town_population
-    WHERE row_type = '町丁目'
+    WHERE row_type = '町丁目' AND as_of_date <> '2021-01-01'
+    UNION ALL
+    -- 札幌市が公開している 2021 年1月1日のファイルは、中身が 2021 年4月1日のファイルと同じ。
+    -- 2021 年1月1日は、前後の 2020 年10月1日と 2021 年4月1日の平均にする
+    SELECT DATE '2021-01-01', city_code, street_address, SUM(population_total) / 2
+    FROM sapporo.stats.town_population
+    WHERE row_type = '町丁目' AND as_of_date IN ('2020-10-01', '2021-04-01')
+    GROUP BY city_code, street_address
     UNION ALL
     SELECT as_of_date, city_code, street_address, population_total
     FROM fukuoka.stats.town_population
@@ -340,28 +348,52 @@ census_norm AS (
     INNER JOIN normalized AS n ON n.name = c.name
 ),
 
--- 名前が一致すればその行、しなければ「その名前 + N丁目」の行の和
+-- 国勢調査の名前と一致する行 (by_name) と、「その名前 + N丁目」の行の和 (by_chome)
+name_candidates AS (
+    SELECT
+        c.key_code, c.name_norm, r.year,
+        SUM(r.population) FILTER (WHERE NOT r.is_chome) AS by_name,
+        SUM(r.population) FILTER (WHERE r.is_chome) AS by_chome
+    FROM census_norm AS c
+    INNER JOIN (
+        SELECT year, city_code, name_norm AS name, FALSE AS is_chome, population FROM registry_norm
+        UNION ALL
+        SELECT year, city_code, REGEXP_REPLACE(name_norm, '[0-9]+丁目$', ''), TRUE, population
+        FROM registry_norm
+        WHERE REGEXP_MATCHES(name_norm, '.[0-9]+丁目$')
+    ) AS r ON r.city_code = c.city_code AND r.name = c.name_norm
+    GROUP BY ALL
+),
+
+-- どの年も名前が一致すればその行、どの年も一致しなければ丁目の和を使う。途中の年に町の行が無くなって丁目の行だけになる
+-- (または逆の) 町は、どの年も両方の和を使う。年ごとに使う行を変えると、もとからあった丁目の人が、その年に増えたことになるため
 matched_name AS (
-    SELECT c.key_code, r.year, r.population, 'name' AS match_type, c.name_norm AS census_name, r.name_norm AS registry_name
-    FROM census_norm AS c
-    INNER JOIN registry_norm AS r ON r.city_code = c.city_code AND r.name_norm = c.name_norm
-    UNION ALL
-    SELECT c.key_code, r.year, SUM(r.population), 'chome', c.name_norm, c.name_norm || 'N丁目'
-    FROM census_norm AS c
-    INNER JOIN registry_norm AS r
-        ON r.city_code = c.city_code
-        AND REGEXP_FULL_MATCH(r.name_norm, '^' || REGEXP_ESCAPE(c.name_norm) || '[0-9]+丁目$')
-    WHERE NOT EXISTS (
-        SELECT 1 FROM registry_norm AS e
-        WHERE e.city_code = c.city_code AND e.name_norm = c.name_norm AND e.year = r.year
+    SELECT
+        key_code, year,
+        CASE match_type
+            WHEN 'name' THEN by_name
+            WHEN 'chome' THEN by_chome
+            ELSE COALESCE(by_name, 0) + COALESCE(by_chome, 0)
+        END AS population,
+        match_type,
+        name_norm AS census_name,
+        name_norm || CASE match_type WHEN 'name' THEN '' WHEN 'chome' THEN 'N丁目' ELSE ' + N丁目' END AS registry_name
+    FROM (
+        SELECT
+            *,
+            CASE
+                WHEN BOOL_AND(by_name IS NOT NULL) OVER (PARTITION BY key_code) THEN 'name'
+                WHEN BOOL_AND(by_name IS NULL) OVER (PARTITION BY key_code) THEN 'chome'
+                ELSE 'name_and_chome'
+            END AS match_type
+        FROM name_candidates
     )
-    GROUP BY c.key_code, r.year, c.name_norm
 ),
 
 -- どの年も名前でも丁目の和でも照合できない国勢調査の町丁・字等は、名前が「住基の名前 + 何か」の形なら、
 -- その住基の町の行を当てる (国勢調査が住基の町を小字や区に分けている地域)。当てる住基の町は 2021 年の住基で
 -- 1つに決め (当てはまる名前が複数あれば最も長いもの)、どの年もその町の行を使う。年ごとに当てる町が変わると、
--- 増減の分子と分母が別の町になるため。「X1」と「X10」のように数字が続く名前は当てない
+-- 増減の前と後が別の町になるため。「X1」と「X10」のように数字が続く名前は当てない
 parent AS (
     SELECT c.key_code, c.city_code, c.name_norm AS census_name, r.name_norm
     FROM census_norm AS c
@@ -386,8 +418,9 @@ matched AS (
 SELECT
     m.key_code,
     m.year,
-    m.population / f.population AS change,
-    -- 照合のしかた ('name': 名前が一致、'chome': 丁目の和、'parent': 小字や区に分かれた町) と、
+    m.population,
+    f.population AS population_2021,
+    -- 照合のしかた ('name': 名前が一致、'chome': 丁目の和、'name_and_chome': 町の行と丁目の和、'parent': 小字や区に分かれた町) と、
     -- 照合した国勢調査・住基の正規化した名前。検査 (small_area_current_town_registry_parent) が使う
     m.match_type,
     m.census_name,
