@@ -2,7 +2,7 @@
    建物が 1 棟も無い町丁・字等は表に出ないので比べない。 #}
 WITH estimate AS (
     SELECT year, key_code, SUM(population_exact) AS population
-    FROM {{ ref('buildings_population_by_building') }}
+    FROM {{ ref('int_building_estimate') }}
     GROUP BY ALL
 ),
 

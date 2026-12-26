@@ -5,7 +5,7 @@
     政令市の区でなく市のコードのことがあり、同じ町丁・字等に 2 つの city_code が混ざるので使わない。 -#}
 {% macro hazard_population(units) %}
 WITH buildings AS (
-    SELECT * REPLACE (LEFT(key_code, 5) AS city_code) FROM {{ ref('buildings_population_by_building') }}
+    SELECT * REPLACE (LEFT(key_code, 5) AS city_code) FROM {{ ref('int_building_estimate') }}
     WHERE year = {{ var('buildings_reference_year') }}
 ),
 

@@ -43,6 +43,15 @@ models:
       - name: year
         data_tests:
           - not_null
+  - name: buildings_population_by_mesh_250m
+    access: public
+    columns:
+      - name: mesh_code
+        data_tests:
+          - not_null
+      - name: year
+        data_tests:
+          - not_null
   - name: buildings_accuracy_by_city
     access: public
     columns:

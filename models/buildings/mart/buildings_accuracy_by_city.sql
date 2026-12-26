@@ -21,7 +21,7 @@ estimate AS (
         COUNT(*) AS buildings,
         COUNT(*) FILTER (WHERE source = 'plateau') AS plateau_buildings,
         COUNT(*) FILTER (WHERE source = 'gsi') AS gsi_buildings
-    FROM {{ ref('buildings_population_by_building') }}
+    FROM {{ ref('int_building_estimate') }}
     GROUP BY ALL
 ),
 
@@ -32,7 +32,7 @@ mesh_estimate AS (
         SUM(a.population) AS population,
         SUM(b.population_65_over) AS population_65_over
     FROM {{ ref('int_building_allocation') }} AS a
-    INNER JOIN {{ ref('buildings_population_by_building') }} AS b USING (year, gml_id)
+    INNER JOIN {{ ref('int_building_estimate') }} AS b USING (year, gml_id)
     WHERE a.year = {{ year }}
     GROUP BY ALL
 ),

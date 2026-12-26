@@ -2,7 +2,7 @@
    (令和2年の境界に移した値) に一致する。 #}
 WITH estimate AS (
     SELECT year, key_code, SUM(households_exact) AS households
-    FROM {{ ref('buildings_population_by_building') }}
+    FROM {{ ref('int_building_estimate') }}
     GROUP BY ALL
 ),
 

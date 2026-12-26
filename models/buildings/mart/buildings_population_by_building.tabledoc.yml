@@ -7,6 +7,7 @@ description:
     全国の建物 1 棟ごとに、そこに住む世帯数と人口を、国勢調査の年（2020 年・2025 年）ごとに推計したテーブルです。世帯か人口が配られた建物だけが行になります。
 
     - 1 行は年 × 建物です。年をまたいで足さないでください。year で 1 つの年に絞ってから集計します
+    - 推計人口が 10 人未満の建物（0 人は除く）は、行・ID・位置を残し、世帯数・人口・年齢別・世帯の型の列を NULL にしています（suppressed が true）。町丁・字等や 250m メッシュの合計から差し引いて 1 棟の値が出ないように、10 人以上の建物も一部 NULL にしています。範囲の人口は buildings.population_by_mesh_250m か buildings.population_by_small_area で足してください
 
     - 1 棟の値は期待値で、小数になります。実際にその建物に住む人数ではありません
     - 地理院の建物は用途と階数が分からないので、住宅でない建物にも配られます
@@ -18,6 +19,7 @@ description:
     Estimated number of households and population living in each building in Japan, for each Population Census year (2020 and 2025). Only buildings that receive households or population have rows.
 
     - Each row is a year and a building. Do not sum across years; filter year to one year before aggregating
+    - For buildings with an estimated population under 10 (excluding 0), the row, ID and location are kept and the household, population, age and household type columns are NULL (suppressed is true). Some buildings with 10 or more are also NULL so that a single building cannot be derived by subtracting from small area or 250m mesh totals. Sum populations for an area with buildings.population_by_mesh_250m or buildings.population_by_small_area
 
     - Each value is an expected value and has decimals. It is not the actual number of people living in the building
     - Buildings from GSI have no usage or storeys, so they can receive people even when they are not residential
@@ -200,16 +202,10 @@ columns:
     ja: building_class（同じ建て方の建物）、similar_buildings（同じ建て方と似た建物）、residential（住宅の建物）、unknown_usage（用途不明の建物）、any_building（すべての建物）。複数が重なった建物は先の順で最初のもの
     en: building_class (buildings of the same construction type), similar_buildings (buildings of the same and similar construction types), residential (residential buildings), unknown_usage (buildings of unknown use), any_building (all buildings). A building matching more than one is assigned the first in this order
   dimension: categorical
-metrics:
-- name: households
-  agg: sum
-  expr: households_exact
-- name: population
-  agg: sum
-  expr: population_exact
-- name: population_under_15
-  agg: sum
-  expr: population_under_15
-- name: population_65_over
-  agg: sum
-  expr: population_65_over
+- name: suppressed
+  title:
+    ja: 人数を隠した建物
+    en: Suppressed
+  description:
+    ja: true の行は、世帯数・人口・年齢別・世帯の型の列が NULL。推計人口が 10 人未満の建物と、差し引きで値が出ないように足した建物
+    en: When true, the household, population, age and household type columns are NULL. Buildings with an estimated population under 10, and buildings added so that values cannot be derived by subtraction

@@ -4,15 +4,17 @@ title:
   en: Households and population by small area and building class (aggregated building estimates)
 description:
   ja: |-
-    buildings.population_by_building を、国勢調査の年 × 町丁・字等 × 建物の種類（building_class）で足したテーブルです。町丁・字等は令和2年の境界です。
+    建物ごとの推計を、国勢調査の年 × 町丁・字等 × 建物の種類（building_class）で足したテーブルです。町丁・字等は令和2年の境界です。
 
     - 年をまたいで足さないでください。year で 1 つの年に絞ってから集計します
     - year・city_code の順に並んでいるので、1 つの市区町村だけを少ない読み取りで取れます
+    - 合計は buildings.population_by_building で NULL にした建物も含めた値です。ただし、NULL にした建物が 1 棟だけ入る行は差し引きでその値が出るので、人数の列を NULL にしています（suppressed が true）。町丁・字等の中で NULL の行が 1 つだけになるときは、もう 1 行 NULL にします
   en: |-
-    Sums of buildings.population_by_building by Population Census year, town and block area (2020 boundaries) and building class (building_class).
+    Sums of the building estimates by Population Census year, town and block area (2020 boundaries) and building class (building_class).
 
     - Do not sum across years; filter year to one year before aggregating
     - Rows are sorted by year and city_code, so one municipality can be read with few reads
+    - Sums include the buildings that are NULL in buildings.population_by_building. A row that contains only one such building would reveal it by subtraction, so its count columns are NULL (suppressed is true). When only one row in a small area would be NULL, one more row is made NULL
 primary_key: [year, key_code, building_class]
 topics:
 - 建物
@@ -70,6 +72,13 @@ columns:
   title:
     ja: 人口が配られた建物の数
     en: Buildings with population
+- name: suppressed_buildings
+  title:
+    ja: 人数を隠した建物の数
+    en: Suppressed buildings
+  description:
+    ja: buildings.population_by_building で suppressed が true の建物の数
+    en: Number of buildings with suppressed set to true in buildings.population_by_building
 - name: households
   title:
     ja: 世帯数
@@ -100,3 +109,10 @@ columns:
   description:
     ja: population_65_over の内数
     en: Included in population_65_over
+- name: suppressed
+  title:
+    ja: 人数を隠した行
+    en: Suppressed
+  description:
+    ja: true の行は世帯数・人口・年齢別の列が NULL
+    en: When true, the household, population and age columns are NULL
