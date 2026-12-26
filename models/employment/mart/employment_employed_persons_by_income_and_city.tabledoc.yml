@@ -1,0 +1,106 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 市区町村別 所得階級別の有業者数（推計）
+  en: Estimated employed persons by income class and municipality
+description:
+  ja: |-
+    仕事をしている人を、主な仕事からの年間の所得の 5 区分に分けた人数を、市区町村と男女ごとに持つテーブルです。2022 年 10 月 1 日現在の推計です。
+
+    - 1 行が 1 つの市区町村 × 男女 × 所得階級です。男女計の行は無いので、合計は足して求めます
+    - 世帯の年収ではなく、1 人の主な仕事の所得です。住んでいる市区町村で数え、足すと都道府県の公表値に一致します。所得が分からない人は含みません
+    - 公表値のある 86 市で比べた差は 2.77%、都道府県の割合をそのまま使うと 4.09% です。ほかの市町村は確かめていません
+
+    推計の手順、精度、限界の全文は、このテーブルのガイドにあります。
+
+    出典: 総務省「令和4年就業構造基本調査」「令和2年国勢調査」、総務省統計局「社会・人口統計体系」を Queria が加工して作成。
+  en: |-
+    Number of employed persons in five classes of annual income from the main job, by municipality and sex. These are estimates as of October 1, 2022.
+
+    - Each row is one municipality × sex × income class. There are no rows for both sexes, so sum them
+    - This is the income of a person from the main job, not household income. Persons are counted where they live, and values add up to the published values of the prefectures. Persons whose income is unknown are not included
+    - The difference from published values in 86 cities is 2.77%, compared with 4.09% when prefecture shares are used as they are. Other municipalities could not be checked
+
+    The full method, accuracy and limits are in the guide for this table.
+
+    Source: Processed by Queria from the "2022 Employment Status Survey" and the "2020 Population Census" (Ministry of Internal Affairs and Communications), and "System of Social and Demographic Statistics" (Statistics Bureau).
+primary_key: [city_code, sex_code, income_class_code]
+topics:
+- 所得
+- 年収
+- 有業者
+- 就業構造基本調査
+- 推計
+temporal_coverage: {start: "2022", end: "2022"}
+columns:
+- name: city_code
+  title:
+    ja: 市区町村コード
+    en: Municipality code
+  description:
+    ja: 標準地域コード5桁。政令指定都市は市、東京都は特別区
+    en: Five-digit standard area code. Cities for designated cities, special wards for Tokyo
+  entity: city
+- name: prefecture
+  title:
+    ja: 都道府県名
+    en: Prefecture
+- name: city_and_county
+  title:
+    ja: 市区町村名
+    en: Municipality
+  description:
+    ja: 町村は郡を含む
+    en: Towns and villages include the county name
+- name: sex_code
+  title:
+    ja: 男女コード
+    en: Sex code
+  description:
+    ja: 1=男、2=女
+    en: 1=male, 2=female
+- name: sex
+  title:
+    ja: 男女
+    en: Sex
+- name: income_class_code
+  title:
+    ja: 所得階級コード
+    en: Income class code
+  description:
+    ja: 1=300万円未満 から 5=1000万円以上 まで
+    en: From 1=less than 3 million yen to 5=10 million yen or more
+- name: income_class
+  title:
+    ja: 所得階級
+    en: Income class
+  description:
+    ja: 主な仕事からの年間の収入・収益。税込み
+    en: Annual income or profit from the main job, before tax
+- name: income_lower
+  title:
+    ja: 階級の下限
+    en: Lower bound of the class
+  description:
+    ja: 万円。この値を含む
+    en: In units of 10,000 yen, inclusive
+- name: income_upper
+  title:
+    ja: 階級の上限
+    en: Upper bound of the class
+  description:
+    ja: 万円。この値を含まない。1000万円以上の階級は NULL
+    en: In units of 10,000 yen, exclusive. NULL for the class of 10 million yen or more
+- name: employed_persons
+  title:
+    ja: 推計の有業者数
+    en: Estimated employed persons
+  description:
+    ja: 所得が分からない人を除く人数
+    en: Number of persons, excluding those whose income is unknown
+- name: share
+  title:
+    ja: 市区町村 × 男女の中での割合
+    en: Share within the municipality and sex
+  description:
+    ja: 0〜1。5 区分を足すと 1
+    en: 0 to 1. The five classes add up to 1

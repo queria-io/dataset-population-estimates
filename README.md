@@ -21,6 +21,7 @@
 - `care_certification.certified_persons_by_small_area`: 町丁・字等別の要介護・要支援の認定者数（65 歳以上、2024 年度末）。介護保険施設に住む人を人口から分け、保険者の年齢階級別の率で配る
 - `students.junior_high_students_by_city_annual`: 市区町村別の中学校の生徒数。最新の調査年と 3 年先までの推計
 - `employment.employees_by_city_and_industry_annual`: 市区町村 × 産業大分類別の民営の従業者数（2012〜2024 年の毎年）。経済センサスの間の年は、前後の調査を直線でつなぐ
+- `employment.employed_persons_by_income_and_city`: 市区町村 × 男女別の、主な仕事の年間所得 5 区分の有業者数（2022 年 10 月 1 日）。職業の構成と 1 人あたりの課税対象所得で、都道府県の公表値を分ける
 - `current_population.population_by_small_area`: 町丁・字等別の各年1月1日の人口（2021年から住民基本台帳の最新の年まで）。東京都と札幌市・仙台市・さいたま市・千葉市・横浜市・川崎市・名古屋市・堺市・神戸市・広島市・北九州市・福岡市・富山市・豊田市・吹田市・尼崎市・函館市・水戸市・宇都宮市・川越市・柏市・福井市・岐阜市・豊中市・久留米市・大津市・旭川市・青森市・越谷市・金沢市・甲府市・奈良市・鳥取市・松江市・倉敷市・福山市・下関市は町丁別の住民基本台帳（pref_tokyo・sapporo・sendai・saitama・chiba・kanagawa_yokohama・kanagawa_kawasaki・nagoya・sakai・kobe・hiroshima・kitakyushu・fukuoka・toyama・toyota・suita・amagasaki・hakodate・mito・utsunomiya・saitama_kawagoe・kashiwa・fukui・gifu・toyonaka・kurume・otsu・asahikawa・aomori・koshigaya・kanazawa・kofu・nara・tottori・matsue・kurashiki・fukuyama・shimonoseki）の増減を使う
 - `current_population.population_by_mesh_250m`: 250m メッシュ別の各年1月1日の人口。町丁・字等別の推計を、建物ごとの推計人口の割合でメッシュに配る
 

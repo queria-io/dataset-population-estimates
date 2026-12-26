@@ -153,3 +153,6 @@ vars:
   care_certification_fiscal_year: 2024
   # 中学校の生徒数の推計の起点の年。空なら最新の調査年。過去の年を渡すと、その後の実績と比べられる
   students_base_year: null
+  # 市区町村別の有業者の所得の推計。弾力性は 1人あたり課税対象所得の差が所得階級の割合に効く強さ
+  employment_income_elasticity: 0.769
+  employment_income_iterations: 10
