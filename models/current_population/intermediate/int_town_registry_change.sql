@@ -24,7 +24,8 @@
    「ケ」を「ヶ」にする。同じ区市町村で正規化した名前が同じ住基の行は足す。
    名前が一致しない国勢調査の町丁・字等は、住基の「その名前 + N丁目」の行の和を当てる (国勢調査が
    丁目をまとめて1つの町丁・字等にしている地域)。途中の年に町の行が無くなって丁目の行だけになる町は、
-   どの年も町の行と丁目の行の和を当てる。どの年もそのどちらでも照合できない国勢調査の町丁・字等は、
+   どの年も町の行と丁目の行の和を当てる。住居表示の実施で町の一部が新しい丁目になると、町の行には残りの区域の人口だけが載る。
+   国勢調査に無い丁目の行 (「南大谷1丁目」) は、名前から「N丁目」を除いた町 (「南大谷」) の行に足す。どの年もそのどちらでも照合できない国勢調査の町丁・字等は、
    名前が「住基の名前 + 何か」の形なら、2021 年の住基で決めたその町の行を当てる (国勢調査が住基の町を小字や区に
    分けている地域。増減の割合はその町と同じになる)。年ごとに照合するので、町名が変わった町丁は
    変わった年から照合できなくなる。 #}
@@ -233,7 +234,7 @@ registry AS (
 ),
 
 census AS (
-    SELECT key_code, ANY_VALUE(city_code) AS city_code, ANY_VALUE(area_name) AS name
+    SELECT key_code, ANY_VALUE(city_code) AS city_code, ANY_VALUE(area_name) AS name, SUM(population) AS population
     FROM {{ ref('stg_small_area') }}
     WHERE city_code IN (SELECT DISTINCT city_code FROM registry)
     GROUP BY key_code
@@ -365,13 +366,29 @@ name_candidates AS (
     GROUP BY ALL
 ),
 
--- どの年も名前が一致すればその行、どの年も一致しなければ丁目の和を使う。途中の年に町の行が無くなって丁目の行だけになる
+-- 令和2年の国勢調査に無い丁目の行を、名前から「N丁目」を除いた町に足す。「富田町大字千音寺」のような町は、最後の「大字」の
+-- 後ろの名前で探す。当てはまる町が複数あれば、2020 年の人口が最も多い町に足す
+new_chome AS (
+    SELECT p.key_code, r.year, SUM(r.population) AS population
+    FROM registry_norm AS r
+    INNER JOIN (
+        SELECT n.key_code, n.city_code, REGEXP_REPLACE(n.name_norm, '^.*大字', '') AS base
+        FROM census_norm AS n
+        INNER JOIN census AS c ON c.key_code = n.key_code
+        QUALIFY ROW_NUMBER() OVER (PARTITION BY n.city_code, base ORDER BY c.population DESC, n.key_code) = 1
+    ) AS p ON p.city_code = r.city_code AND p.base = REGEXP_REPLACE(r.name_norm, '[0-9]+丁目$', '')
+    WHERE REGEXP_MATCHES(r.name_norm, '.[0-9]+丁目$')
+      AND NOT EXISTS (SELECT 1 FROM census_norm AS n WHERE n.city_code = r.city_code AND n.name_norm = r.name_norm)
+    GROUP BY ALL
+),
+
+-- どの年も名前が一致すればその行 (と新しい丁目の行の和)、どの年も一致しなければ丁目の和を使う。途中の年に町の行が無くなって丁目の行だけになる
 -- (または逆の) 町は、どの年も両方の和を使う。年ごとに使う行を変えると、もとからあった丁目の人が、その年に増えたことになるため
 matched_name AS (
     SELECT
-        key_code, year,
+        c.key_code, c.year,
         CASE match_type
-            WHEN 'name' THEN by_name
+            WHEN 'name' THEN by_name + COALESCE(n.population, 0)
             WHEN 'chome' THEN by_chome
             ELSE COALESCE(by_name, 0) + COALESCE(by_chome, 0)
         END AS population,
@@ -387,7 +404,8 @@ matched_name AS (
                 ELSE 'name_and_chome'
             END AS match_type
         FROM name_candidates
-    )
+    ) AS c
+    LEFT JOIN new_chome AS n ON n.key_code = c.key_code AND n.year = c.year
 ),
 
 -- どの年も名前でも丁目の和でも照合できない国勢調査の町丁・字等は、名前が「住基の名前 + 何か」の形なら、

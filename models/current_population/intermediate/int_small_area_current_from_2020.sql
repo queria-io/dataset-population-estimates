@@ -1,0 +1,98 @@
+{# 町丁・字等別・5歳階級別の各年1月1日の人口のうち、2020 年の国勢調査を起点に進めた値 (2021 年から住民基本台帳の最新の年まで)。
+   mart は、この値を 2025 年の国勢調査に合うように直す (current_population_population_by_small_area)。
+
+   0. 町丁の人口を、施設等の世帯 (寮・病院・社会施設など) の人と一般世帯の人に分ける (int_small_area_institution)。
+      施設等の世帯の人は 2020 年の男女・階級のまま、どの年も同じ人数にする。施設の入居者は入れ替わるので年をとらない。
+      1〜3 は一般世帯の人だけに当てる。
+   1. 町丁の中の分布: 町丁 x 男女 x 5歳階級の人口を、int_small_area_cohort の 2020 年 (国勢調査、10月1日) と
+      2025 年・2030 年 (同じ市区町村の同じ生まれ年の人と同じ率で進めた値) の間で、10月1日からの経過で線形に内分する。
+   2. 市区町村の合計: 2020 年の町丁の一般世帯の人を市区町村 (政令指定都市は区) ごとに足し、住民基本台帳の
+      その年と 2021 年1月1日の比を男女 x 階級ごとに掛ける。
+        合計(市区町村, 年, 男女, 階級) = 2020年(市区町村, 男女, 階級) × 住基(市区町村, 年, 男女, 階級) ÷ 住基(市区町村, 2021, 男女, 階級)
+      住基の 2021 年の階級が 0 人のときは、その年の住基の人に、市区町村全体の 2020 年 ÷ 住基 2021 年を掛ける。
+   3. 1 の分布を 2 の合計に、市区町村 x 男女 x 階級ごとに同じ倍率で合わせる。分布がその階級で 0 人のときは、
+      町丁のその年の人口の割合で配る。
+   4. 住民基本台帳にその年か 2021 年の行が無い市区町村 (2024 年に区を再編した浜松市の区など) は、
+      名前がその前に付く市 (政令指定都市) の率を使い、それも無ければ都道府県の率を使う。
+   5. 町丁別の住民基本台帳がある地域 (東京都と札幌市・仙台市・さいたま市・千葉市・横浜市・川崎市・名古屋市・堺市・神戸市・広島市・北九州市・福岡市・富山市・豊田市・吹田市・尼崎市・函館市・水戸市・宇都宮市・川越市・柏市・福井市・岐阜市・豊中市・久留米市・大津市・旭川市・青森市・越谷市・金沢市・甲府市・奈良市・鳥取市・松江市・倉敷市・福山市・下関市) は、町丁・字等の合計を町丁の住基の増減で置き換える。
+      名前で照合できた町丁・字等は、2020 年の人口に、住基の町丁の 2021 年からの増減 (int_town_registry_change) を足す。
+        人口(町丁, 年) = 2020年(町丁) + (住基(町丁, 年) − 住基(町丁, 2021)) × 2020年(町丁) ÷ 住基(町丁, 2021)
+      増えた町丁では、2020年(町丁) ÷ 住基(町丁, 2021) の上限を 1 にする。人の少なかった町丁に大きな集合住宅ができたとき、
+      国勢調査と住基のわずかな差が、増えた人数の分だけ大きくなるため。
+      その年に照合できない町丁・字等 (町名が変わった、住基の公開がその年まで無い) は、最後に照合できた年の値を 0〜4 の
+      伸び (その年 ÷ 最後に照合できた年) で延ばす。一度も照合できなかった町丁・字等は 0〜4 の値のままにし、市区町村ごとに 0〜4 の合計と同じになるよう同じ倍率で合わせる。
+      男女・年齢の割合は 0〜4 のまま。施設等の世帯の人も町丁・字等と同じ倍率で動く。どちらで決めたかを estimation_method に入れる。
+
+   値は国勢調査の水準で、住民基本台帳の人数ではない (住基の増減だけを使う)。 #}
+WITH area AS (
+    SELECT
+        key_code,
+        ANY_VALUE(city_code) AS city_code,
+        SUM(population)::BIGINT AS population_2020
+    FROM {{ ref('stg_small_area') }}
+    GROUP BY key_code
+),
+
+-- 0〜4 の値
+estimated AS (
+    SELECT * FROM {{ ref('int_small_area_current_cohort') }}
+),
+
+-- 5. 町丁別の住基がある地域は、町丁・字等の合計を住基の増減で置き換える
+cohort_total AS (
+    SELECT e.key_code, a.city_code, e.year, SUM(e.population) AS population
+    FROM estimated AS e
+    INNER JOIN area AS a ON a.key_code = e.key_code
+    GROUP BY ALL
+),
+
+-- 2020 年の人口に、住基の町丁の 2021 年からの増減を足した値
+registry_total AS (
+    SELECT
+        t.key_code, t.year,
+        {{ carried_population('a.population_2020', 't.population_2021', 't.population') }} AS population
+    FROM {{ ref('int_town_registry_change') }} AS t
+    INNER JOIN area AS a ON a.key_code = t.key_code
+),
+
+-- その年までで最後に照合できた年の値と、その年の 0〜4 の値
+last_matched AS (
+    SELECT
+        c.key_code, c.city_code, c.year, c.population AS cohort_population, r.population AS registry_population,
+        LAST_VALUE(r.population IGNORE NULLS) OVER w AS last_registry_population,
+        LAST_VALUE(CASE WHEN r.population IS NOT NULL THEN c.population END IGNORE NULLS) OVER w AS last_cohort_population
+    FROM cohort_total AS c
+    LEFT JOIN registry_total AS r ON r.key_code = c.key_code AND r.year = c.year
+    WINDOW w AS (PARTITION BY c.key_code ORDER BY c.year ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)
+),
+
+town_raw AS (
+    SELECT
+        m.key_code, m.city_code, m.year, m.cohort_population,
+        CASE
+            WHEN m.registry_population IS NOT NULL THEN 'town_registry'
+            WHEN m.last_registry_population IS NOT NULL THEN 'town_registry_extended'
+            ELSE 'cohort'
+        END AS estimation_method,
+        CASE
+            WHEN m.registry_population IS NOT NULL THEN m.registry_population
+            WHEN m.last_registry_population IS NOT NULL
+                THEN m.last_registry_population * COALESCE(m.cohort_population / NULLIF(m.last_cohort_population, 0), 1)
+            ELSE m.cohort_population
+        END AS population
+    FROM last_matched AS m
+),
+
+town_total AS (
+    SELECT
+        *,
+        population * SUM(cohort_population) OVER w / NULLIF(SUM(population) OVER w, 0) AS total
+    FROM town_raw
+    WINDOW w AS (PARTITION BY city_code, year)
+)
+
+SELECT
+    e.key_code, t.city_code, e.year, e.band, t.estimation_method,
+    e.population * COALESCE(t.total / NULLIF(t.cohort_population, 0), 0) AS population
+FROM estimated AS e
+INNER JOIN town_total AS t ON t.key_code = e.key_code AND t.year = e.year

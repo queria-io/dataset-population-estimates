@@ -35,8 +35,11 @@ models:
     household_savings:
       stg:
         +materialized: ephemeral
+<<<<<<< HEAD
       intermediate:
         +materialized: ephemeral
+=======
+>>>>>>> origin/main
       mart:
         +materialized: table
     household_spending:

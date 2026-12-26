@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 町丁・字等別・5歳階級別の各年1月1日の人口のうち、2020 年の国勢調査を起点に進めた値
+hidden: true
