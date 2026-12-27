@@ -38,6 +38,7 @@ columns:
     ja: 1 次メッシュコード
     en: 1st-level mesh code
   description: mesh_code の上 4 桁。範囲を絞ると速く読める
+  entity: jp.mesh
 - name: year
   title:
     ja: 年
