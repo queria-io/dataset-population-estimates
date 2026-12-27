@@ -42,3 +42,7 @@ uv sync
 git clone https://github.com/queria-io/dataset-shared.git shared   # 初回のみ
 scripts/build.sh   # dbt build → Queria へ公開
 ```
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [FSL-1.1-MIT](LICENSE.md) です。自分や自社のために使う・動かす・直すのは自由で、同じものを他社向けのサービスとして提供することを禁じます。各バージョンは公開から 2 年たつと MIT License になります。データには適用されません。データの利用条件は、出典の説明を確認してください。
