@@ -25,5 +25,8 @@ jobs:
       # 建物ごとの道路距離 (facility_distance) を都道府県ごとに計算するので、既定の 90 分では終わらない。
       # それ以外のモデルが約 70 分、道路距離が約 1.5 時間の見込み
       timeout_minutes: 240
+      # 推計人口 10 人未満の建物の人数を NULL にした (#61) ので、この表の値は意図して減る。
+      # 公開できたら消す
+      allow_shrink: buildings.population_by_building
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
