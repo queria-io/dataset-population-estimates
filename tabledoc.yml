@@ -17,29 +17,54 @@ description:
 
     Source: "2020 Population Census" (Statistics Bureau, Ministry of Internal Affairs and Communications; regional mesh statistics, small area tabulations and boundary data), "2025 Population Census" (Statistics Bureau, Ministry of Internal Affairs and Communications; small area tabulations), "Report on Long-Term Care Insurance Operation (Annual)" and "Long-Term Care Service Information Publication System" (Ministry of Health, Labour and Welfare), "School Basic Survey" (Ministry of Education, Culture, Sports, Science and Technology), "2016 Economic Census for Business Activity" (Ministry of Internal Affairs and Communications and Ministry of Economy, Trade and Industry; regional mesh statistics), "Economic Census" (Ministry of Internal Affairs and Communications and Ministry of Economy, Trade and Industry; 2012 to 2024), "System of Social and Demographic Statistics" (Statistics Bureau, Ministry of Internal Affairs and Communications), "2023 Housing and Land Survey" (Statistics Bureau, Ministry of Internal Affairs and Communications), "Family Income and Expenditure Survey" (Statistics Bureau, Ministry of Internal Affairs and Communications), "2019 National Survey of Family Income, Consumption and Wealth" and "2024 National Survey of Family Income, Consumption and Wealth" (Statistics Bureau, Ministry of Internal Affairs and Communications), "Regional Population Projections for Japan (2023 projections)" (National Institute of Population and Social Security Research), "Survey of Population, Demographic Changes and Number of Households based on the Basic Resident Register" (Ministry of Internal Affairs and Communications), "Households and Population of Tokyo by the Basic Resident Register (by town and by age)" (Statistics Division, Bureau of General Affairs, Tokyo Metropolitan Government; CC BY 4.0), the population and households by town of Sapporo City (DATA-SMART CITY SAPPORO; CC BY 4.0), of Sendai City (CC BY 4.0), of Saitama City (Saitama Prefecture Open Data Portal; Public Data License version 1.0), of Chiba City (CC BY 4.0), of Yokohama City (CC BY 4.0), of Kawasaki City (CC BY 4.0), of Nagoya City (CC BY 4.0), of Sakai City (CC BY 4.0), of Kobe City (Kobe City website terms of use), of Hiroshima City (Hiroshima City open data terms of use), of Kitakyushu City (Kitakyushu City open data; CC BY), of Fukuoka City (CC BY), of Toyama City (CC BY 4.0), of Toyota City (CC BY 4.0), of Suita City (CC BY 4.0), of Amagasaki City (CC BY 4.0), of Hakodate City (CC BY 2.1 JP), of Mito City (CC BY 2.1 JP), of Utsunomiya City (CC BY), of Kawagoe City (Saitama Prefecture Open Data Portal; Public Data License version 1.0), of Kashiwa City (CC BY 4.0), of Fukui City (CC BY 2.1 JP), of Gifu City (Public Data License version 1.0), of Toyonaka City (CC BY 4.0), of Kurume City (CC BY 2.1 JP) and of Otsu City (CC BY 4.0), "2015 Population Census" (Statistics Bureau, small area tabulations, used to check accuracy), "3D City Models (Project PLATEAU)" (Ministry of Land, Infrastructure, Transport and Tourism, and local governments), "GSI Optimized Vector Tiles" (Geospatial Information Authority of Japan), and "National Land Numerical Information (flood inundation areas, tsunami inundation, storm surge inundation areas, sediment disaster warning zones)" (Ministry of Land, Infrastructure, Transport and Tourism), "Lists of designated insurance medical institutions and pharmacies" (Regional Bureaus of Health and Welfare), "National Cancer Registry: Incidence and Rates" (Ministry of Health, Labour and Welfare), and the Queria places dataset (poi). Processed by Queria. This service uses the API function of the Official Statistics of Japan (e-Stat), but the content of the service is not guaranteed by the government.
 topics:
-  - 推計
-  - 昼間人口
-  - 夜間人口
-  - 従業者数
-  - 町丁目
-  - 小地域
-  - メッシュ
-  - 年収
-  - 貯蓄
-  - 消費支出
-  - 将来推計人口
-  - 建物
-  - PLATEAU
-  - 住民基本台帳
-  - 防災
-  - 浸水想定区域
-  - 買い物
-  - 医療
-  - がん
-  - 介護
-  - 生徒数
-  - 商圏分析
-  - GIS
+  ja:
+    - 推計
+    - 昼間人口
+    - 夜間人口
+    - 従業者数
+    - 町丁目
+    - 小地域
+    - メッシュ
+    - 年収
+    - 貯蓄
+    - 消費支出
+    - 将来推計人口
+    - 建物
+    - PLATEAU
+    - 住民基本台帳
+    - 防災
+    - 浸水想定区域
+    - 買い物
+    - 医療
+    - がん
+    - 介護
+    - 生徒数
+    - 商圏分析
+    - GIS
+  en:
+    - estimates
+    - daytime population
+    - nighttime population
+    - number of employees
+    - neighborhoods
+    - small areas
+    - grid squares
+    - annual income
+    - savings
+    - consumption expenditure
+    - population projections
+    - buildings
+    - PLATEAU
+    - Basic Resident Register
+    - disaster prevention
+    - flood inundation areas
+    - shopping
+    - health care
+    - cancer
+    - long-term care
+    - number of students
+    - trade area analysis
+    - GIS
 language: ja
 licenses:
   - JP-GOV-STD-2.0
