@@ -132,6 +132,11 @@ models:
         +materialized: ephemeral
       mart:
         +materialized: table
+    leisure_participation:
+      stg:
+        +materialized: ephemeral
+      mart:
+        +materialized: table
     students:
       stg:
         +materialized: ephemeral

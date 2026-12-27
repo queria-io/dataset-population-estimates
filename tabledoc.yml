@@ -420,6 +420,10 @@ schemas:
     title:
       ja: 児童生徒数
       en: Elementary and junior high school students
+  - name: leisure_participation
+    title:
+      ja: 趣味・スポーツなどをする人
+      en: Participation in hobbies, sports, and other activities
   - name: employment
     title:
       ja: 従業者数・有業者の所得
