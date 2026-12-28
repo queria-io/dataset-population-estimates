@@ -145,8 +145,6 @@ models:
     cancer_incidence:
       stg:
         +materialized: ephemeral
-        stg_city_population_by_age:
-          +materialized: table
       # 丸める前の人数を持つので、scratch に作って公開しない
       intermediate:
         +materialized: table
