@@ -10,7 +10,7 @@ WITH area AS (
         ANY_VALUE(prefecture) AS prefecture,
         ANY_VALUE(city_and_county) AS city_and_county,
         ANY_VALUE(area_name) AS area_name,
-        SUM(population) AS nighttime_population,
+        CAST(SUM(population) AS BIGINT) AS nighttime_population,
         ST_Union_Agg(geometry) AS geometry
     FROM {{ ref('stg_small_area') }}
     GROUP BY key_code

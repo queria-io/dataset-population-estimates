@@ -2,8 +2,8 @@
 SELECT
     key_code,
     ANY_VALUE(prefecture_code) AS prefecture_code,
-    SUM(population) AS population,
-    SUM(households) AS households,
+    CAST(SUM(population) AS BIGINT) AS population,
+    CAST(SUM(households) AS BIGINT) AS households,
     ST_Union_Agg(ST_MakeValid(geometry)) AS geometry
 FROM e_stat.boundary.small_area_boundary_parts_2015
 GROUP BY key_code
