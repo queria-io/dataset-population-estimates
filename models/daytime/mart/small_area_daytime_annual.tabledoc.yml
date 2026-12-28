@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 町丁・字等別の各年1月1日の昼間人口を、日中も残る人と集まる人に分けた値 (丸める前)
+hidden: true

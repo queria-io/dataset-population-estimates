@@ -29,6 +29,21 @@ models:
         +materialized: table
       mart:
         +materialized: table
+        # current_population_population_by_mesh_250m と同じ分け方
+        daytime_population_by_mesh_250m_annual:
+          +partitioned_by: [year, mesh_80km_code]
+          +pre-hook:
+            - sql: "CREATE SCHEMA IF NOT EXISTS population_estimates.daytime"
+              transaction: false
+            - sql: "CALL population_estimates.set_option('parquet_row_group_size', 2048, schema => 'daytime')"
+              transaction: false
+            - "SET threads = 1"
+            - "SET partitioned_write_flush_threshold = 491520"
+          +post-hook:
+            - "RESET threads"
+            - "RESET partitioned_write_flush_threshold"
+            - sql: "CALL population_estimates.set_option('parquet_row_group_size', 122880, schema => 'daytime')"
+              transaction: false
     household_income:
       stg:
         +materialized: ephemeral
