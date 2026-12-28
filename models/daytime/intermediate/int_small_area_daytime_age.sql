@@ -5,7 +5,8 @@
      それ以外の人     → 町丁・字等の男女・年齢階級別の夜間人口で按分
 
    産業の従業者がいない市区町村では、全産業の従業者数、夜間人口の総数の順に代わりに使う。
-   年齢の分からない人は、市区町村 × 男女ごとに、年齢の分かる人の構成で分ける。 #}
+   年齢の分からない人は、市区町村 × 男女ごとに、年齢の分かる人の構成で分ける。
+   staying は population のうち、15歳未満と「それ以外の人」(夜間人口で按分した分)。 #}
 WITH night AS (
     SELECT
         a.key_code,
@@ -69,7 +70,7 @@ routed AS (
 ),
 
 allocated AS (
-    SELECT s.key_code, r.city_code, r.sex_code, r.age_class_code, SUM(r.persons * s.share) AS population
+    SELECT s.key_code, r.city_code, r.sex_code, r.age_class_code, SUM(r.persons * s.share) AS population, FALSE AS is_staying
     FROM routed AS r
     INNER JOIN share AS s ON s.city_code = r.city_code AND s.industry_code = r.industry_code
     GROUP BY ALL
@@ -79,7 +80,8 @@ allocated AS (
         n.city_code,
         n.sex_code,
         n.age_class_code,
-        SUM((c.others + CASE WHEN c.age_band = '01' THEN c.students ELSE 0 END) * n.population / n.city_population)
+        SUM((c.others + CASE WHEN c.age_band = '01' THEN c.students ELSE 0 END) * n.population / n.city_population) AS population,
+        TRUE
     FROM night AS n
     INNER JOIN city AS c ON c.city_code = n.city_code AND c.sex_code = n.sex_code AND c.age_band = n.age_band
     WHERE n.population > 0
@@ -87,7 +89,7 @@ allocated AS (
 ),
 
 known AS (
-    SELECT key_code, city_code, sex_code, age_class_code, SUM(population) AS population
+    SELECT key_code, city_code, sex_code, age_class_code, SUM(population) AS population, COALESCE(SUM(population) FILTER (is_staying), 0) AS staying
     FROM allocated
     GROUP BY ALL
 ),
@@ -103,6 +105,7 @@ SELECT
     k.city_code,
     k.sex_code,
     k.age_class_code,
-    k.population * t.population / SUM(k.population) OVER (PARTITION BY k.city_code, k.sex_code) AS population
+    k.population * t.population / SUM(k.population) OVER (PARTITION BY k.city_code, k.sex_code) AS population,
+    k.staying * t.population / SUM(k.population) OVER (PARTITION BY k.city_code, k.sex_code) AS staying
 FROM known AS k
 INNER JOIN total AS t USING (city_code, sex_code)

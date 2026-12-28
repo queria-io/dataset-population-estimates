@@ -1,0 +1,3 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 市区町村別の各年1月1日の昼間人口と流出入 (丸める前)
+hidden: true
