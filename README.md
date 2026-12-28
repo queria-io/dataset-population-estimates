@@ -12,6 +12,7 @@
 - `daytime.population_by_small_area`: 町丁・字等別の昼間人口と従業者数
 - `daytime.population_by_age_and_small_area`: 町丁・字等 × 男女 × 年齢 5 区分の昼間人口と夜間人口
 - `daytime.population_by_city_annual`・`population_by_small_area_annual`: 市区町村別・町丁・字等別の各年1月1日の昼間人口（2021 年から）。2020 年の国勢調査の昼間人口を、夜間人口の増減で進める
+- `daytime.population_by_mesh_250m_annual`: 250m メッシュ別の各年1月1日の昼間人口と夜間人口（2021 年から）。町丁・字等の値を、建物ごとの推計人口と住宅以外の建物の床面積の割合で分ける
 - `household_income.households_by_small_area`: 町丁・字等別・世帯の年間収入階級別の世帯数
 - `household_savings.households_by_city`: 市区町村別・世帯の貯蓄現在高の階級別の世帯数
 - `household_savings.households_by_small_area`: 町丁・字等別・世帯の貯蓄現在高の階級別の世帯数。市区町村の中の差は、住宅の所有の関係の違いだけから計算した目安
