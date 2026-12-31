@@ -14,9 +14,11 @@
 - `daytime.population_by_city_annual`・`population_by_small_area_annual`: 市区町村別・町丁・字等別の各年1月1日の昼間人口（2021 年から）。2020 年の国勢調査の昼間人口を、夜間人口の増減で進める
 - `daytime.population_by_mesh_250m_annual`: 250m メッシュ別の各年1月1日の昼間人口と夜間人口（2021 年から）。町丁・字等の値を、建物ごとの推計人口と住宅以外の建物の床面積の割合で分ける
 - `household_income.households_by_small_area`: 町丁・字等別・世帯の年間収入階級別の世帯数
+- `household_income.households_by_mesh_250m`: 250m メッシュ別・世帯の年間収入階級別の世帯数
 - `household_savings.households_by_city`: 市区町村別・世帯の貯蓄現在高の階級別の世帯数
 - `household_savings.households_by_small_area`: 町丁・字等別・世帯の貯蓄現在高の階級別の世帯数。市区町村の中の差は、住宅の所有の関係の違いだけから計算した目安
 - `household_spending.expenditure_by_small_area`: 町丁・字等別の1か月間の消費支出（合計と10大費目）
+- `household_spending.expenditure_by_mesh_250m`: 250m メッシュ別の1か月間の消費支出（合計と10大費目）
 - `household_spending.expenditure_by_city_and_item`: 市区町村 × 家計調査の 677 項目別の、二人以上の世帯の 1 世帯当たりの年間の支出（2021〜2025 年の平均）。家計調査の 52 都市の値を、距離・所得・65 歳以上の割合の近さで重み付けして推計する
 - `future_population.population_by_small_area`: 町丁・字等別の男女・年齢別の将来推計人口（2025〜2050年）
 - `buildings.population_by_building`: 全国の建物 1 棟ごとの世帯数と人口（PLATEAU の建物と、PLATEAU に無い所は地理院の建物）。年齢 4 区分の人口、1 人世帯と 65 歳以上のいる世帯の数つき

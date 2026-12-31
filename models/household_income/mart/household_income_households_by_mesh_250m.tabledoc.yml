@@ -1,0 +1,96 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 250m メッシュ別 世帯の年間収入階級別世帯数（推計）
+  en: Estimated households by annual household income class and 250 m mesh
+description:
+  ja: |-
+    250m メッシュごとの、世帯の年間収入階級（10 区分）別の世帯数の推計です。縦持ちで、1 つのメッシュが年収階級の 10 行になります。
+
+    - 町丁・字等別の推計（households_by_small_area）と同じ年収の分布を使い、持ち家・民営借家・その他の借家の世帯を、建物の種類と世帯数からメッシュに分けます
+    - 同じ市区町村で所有の関係が同じなら、どのメッシュでも年収の分布は同じと仮定します。1 つのメッシュの値は目安とし、いくつかのメッシュを足して使ってください
+    - 世帯数は 2020 年、年収の分布は 2023 年の調査で、年をまたいで組み合わせています
+
+    推計の手順、精度、限界の全文は、このテーブルのガイドにあります。
+  en: |-
+    Estimated number of households in each 250 m mesh by annual household income class (10 classes). The table is in long format: one mesh has 10 rows, one per income class.
+
+    - The income distributions are the same as in the estimates by town and block area (households_by_small_area). Households in owned, privately rented and other rented dwellings are divided among meshes using the types of buildings and the number of households
+    - Within a municipality, the income distribution is assumed to be the same in every mesh for the same tenure. Treat the value of a single mesh as a rough guide and add up several meshes
+    - The number of households is from 2020 and the income distribution from the 2023 survey, so data from different years are combined
+
+    The full method, accuracy and limits are in the guide for this table.
+primary_key: [mesh_code, income_class_code]
+topics:
+- 年収
+- 世帯の年間収入
+- 所得
+- メッシュ
+- 推計
+- 商圏分析
+- GIS
+columns:
+- name: mesh_code
+  title:
+    ja: 250m メッシュコード
+    en: 250 m mesh code
+  description:
+    ja: 4 分の 1 地域メッシュ（10 桁）。一般世帯数を丸めて 0 になるメッシュは行が無い
+    en: Quarter grid square (10 digits). Meshes whose private households round to 0 have no row
+  entity: mesh
+- name: mesh_80km_code
+  title:
+    ja: 1 次メッシュコード
+    en: 1st-level mesh code
+  description:
+    ja: mesh_code の上 4 桁。範囲を絞ると速く読める
+    en: First four digits of mesh_code. Filtering by it makes reads faster
+- name: income_class_code
+  title:
+    ja: 世帯の年間収入階級コード
+    en: Annual household income class code
+  description:
+    ja: 01 100万円未満 〜 11 1500万円以上の10区分（04 は欠番）。e_stat の housing_survey.households_by_income_class_and_tenure_and_city と同じコード
+    en: 01 under 1 million yen to 11 15 million yen or more in 10 classes (04 is a missing number). Same codes as e_stat's housing_survey.households_by_income_class_and_tenure_and_city
+- name: income_class
+  title:
+    ja: 世帯の年間収入階級
+    en: Annual household income class
+- name: income_lower
+  title:
+    ja: 年収階級の下限（万円）
+    en: Lower limit of annual income class (ten thousand yen)
+  description:
+    ja: この金額以上
+    en: This amount or more
+- name: income_upper
+  title:
+    ja: 年収階級の上限（万円）
+    en: Upper limit of annual income class (ten thousand yen)
+  description:
+    ja: この金額未満。1500万円以上の行は NULL
+    en: Less than this amount. NULL for the "1500万円以上" (15 million yen or more) row
+- name: households
+  title:
+    ja: 世帯数（推計）
+    en: Number of households (estimate)
+  description:
+    ja: 小数第3位に丸めた値
+    en: Value rounded to 3 decimal places
+- name: general_households
+  title:
+    ja: 一般世帯数（推計）
+    en: Number of private households (estimate)
+  description:
+    ja: 住宅に住む一般世帯数。小数第1位に丸めた値。年収階級の 10 行に同じ値が入る
+    en: Number of private households living in dwellings, rounded to 1 decimal place. The same value appears in the 10 rows of income classes
+- name: households_share
+  title:
+    ja: 世帯の割合
+    en: Share of households
+  description:
+    ja: そのメッシュの一般世帯数に対する割合（0〜1）
+    en: Share of the private households in the mesh (0-1)
+metrics:
+- name: households
+  agg: sum
+  expr: households

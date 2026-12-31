@@ -28,3 +28,15 @@ models:
       - name: annual_expenditure_yen
         data_tests:
           - not_null
+  - name: household_spending_expenditure_by_mesh_250m
+    access: public
+    columns:
+      - name: mesh_code
+        data_tests:
+          - not_null
+      - name: item_code
+        data_tests:
+          - not_null
+      - name: monthly_expenditure_yen
+        data_tests:
+          - not_null
