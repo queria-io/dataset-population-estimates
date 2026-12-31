@@ -13,3 +13,15 @@ models:
       - name: households
         data_tests:
           - not_null
+  - name: household_income_households_by_mesh_250m
+    access: public
+    columns:
+      - name: mesh_code
+        data_tests:
+          - not_null
+      - name: income_class_code
+        data_tests:
+          - not_null
+      - name: households
+        data_tests:
+          - not_null

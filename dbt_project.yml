@@ -47,8 +47,25 @@ models:
     household_income:
       stg:
         +materialized: ephemeral
+      intermediate:
+        +materialized: table
       mart:
         +materialized: table
+        # current_population_population_by_mesh_250m と同じ分け方 (年は 1 つ)
+        household_income_households_by_mesh_250m:
+          +partitioned_by: [mesh_80km_code]
+          +pre-hook:
+            - sql: "CREATE SCHEMA IF NOT EXISTS population_estimates.household_income"
+              transaction: false
+            - sql: "CALL population_estimates.set_option('parquet_row_group_size', 2048, schema => 'household_income')"
+              transaction: false
+            - "SET threads = 1"
+            - "SET partitioned_write_flush_threshold = 491520"
+          +post-hook:
+            - "RESET threads"
+            - "RESET partitioned_write_flush_threshold"
+            - sql: "CALL population_estimates.set_option('parquet_row_group_size', 122880, schema => 'household_income')"
+              transaction: false
     household_savings:
       stg:
         +materialized: ephemeral
@@ -66,6 +83,21 @@ models:
         +materialized: table
       mart:
         +materialized: table
+        # current_population_population_by_mesh_250m と同じ分け方 (年は 1 つ)
+        household_spending_expenditure_by_mesh_250m:
+          +partitioned_by: [mesh_80km_code]
+          +pre-hook:
+            - sql: "CREATE SCHEMA IF NOT EXISTS population_estimates.household_spending"
+              transaction: false
+            - sql: "CALL population_estimates.set_option('parquet_row_group_size', 2048, schema => 'household_spending')"
+              transaction: false
+            - "SET threads = 1"
+            - "SET partitioned_write_flush_threshold = 491520"
+          +post-hook:
+            - "RESET threads"
+            - "RESET partitioned_write_flush_threshold"
+            - sql: "CALL population_estimates.set_option('parquet_row_group_size', 122880, schema => 'household_spending')"
+              transaction: false
     future_population:
       stg:
         +materialized: ephemeral
@@ -183,6 +215,9 @@ vars:
   # 住宅・土地統計調査は標本調査で、小さい市区町村の借家などは標本が少なく分布が荒れる。
   # これを下回るときは都道府県の分布を使う
   household_income_min_households: 1000
+  # 250m メッシュ別の推計で、世帯の置き場所と所有の関係を合わせる回数
+  household_income_mesh_iterations: 10
+  household_income_tenure_iterations: 6
   # 市区町村の 1 世帯あたりの課税対象所得で、貯蓄の多い階級の割合を増やす強さ。
   # 2019年全国家計構造調査の人口15万以上の市の公表値に最も合う値
   household_savings_income_elasticity: 0.169
