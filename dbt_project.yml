@@ -216,7 +216,7 @@ vars:
   # これを下回るときは都道府県の分布を使う
   household_income_min_households: 1000
   # 250m メッシュ別の推計で、世帯の置き場所と所有の関係を合わせる回数
-  household_income_mesh_iterations: 10
+  household_income_mesh_iterations: 4
   household_income_tenure_iterations: 6
   # 市区町村の 1 世帯あたりの課税対象所得で、貯蓄の多い階級の割合を増やす強さ。
   # 2019年全国家計構造調査の人口15万以上の市の公表値に最も合う値
