@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: current_population.int_small_area_current_cohort
+description: 町丁・字等別・5歳階級別の各年1月1日の人口のうち、町丁別の住民基本台帳を使う前の値
+hidden: true

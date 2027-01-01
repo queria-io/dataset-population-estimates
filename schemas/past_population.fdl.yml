@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: past_population
+title:
+  ja: 過去の国勢調査の人口（2020年の境界）
+  en: Past census population on 2020 boundaries

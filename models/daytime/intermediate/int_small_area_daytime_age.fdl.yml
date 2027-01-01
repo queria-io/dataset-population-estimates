@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: daytime.int_small_area_daytime_age
+description: 町丁・字等 × 男女 × 年齢 5 区分の昼間人口 (丸める前)
+hidden: true

@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: future_population.int_small_area_cohort
+description: 町丁・字等別・男女・5歳階級別の 2020 年と将来推計の年の人口 (コーホートの比で進めた値)
+hidden: true

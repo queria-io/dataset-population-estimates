@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: household_spending.int_city_spending_features
+description: 市区町村の品目別の支出の推計に使う、所得・65歳以上の割合・位置
+hidden: true

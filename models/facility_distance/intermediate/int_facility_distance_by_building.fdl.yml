@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: facility_distance.int_facility_distance_by_building
+description: 建物ごとの最寄りの食料品店と医療機関までの道路距離
+hidden: true

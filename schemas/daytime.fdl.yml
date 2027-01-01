@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: daytime
+title:
+  ja: 昼間人口
+  en: Daytime population

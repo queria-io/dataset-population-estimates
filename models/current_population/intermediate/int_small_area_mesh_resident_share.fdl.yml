@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: current_population.int_small_area_mesh_resident_share
+description: 町丁・字等の人口を 250m メッシュに分ける割合 (年齢区分別、2020 年の建物ごとの推計人口から)
+hidden: true

@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: current_population
+title:
+  ja: 各年1月1日の人口
+  en: Population as of January 1 of each year

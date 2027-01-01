@@ -1,3 +1,0 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 町丁・字等別の、1km メッシュの従業者数を重なる面積で配った値と夜間人口・境界
-hidden: true

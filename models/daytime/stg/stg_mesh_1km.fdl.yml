@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: daytime.stg_mesh_1km
+description: 1km メッシュのポリゴン（e_stat の境界データ）
+hidden: true

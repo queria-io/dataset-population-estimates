@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: hazard_areas.int_hazard_point_zones
+description: 建物 × 区域の種類ごとの、建物の代表点が入る区域の最も大きい区分の順位
+hidden: true

@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: buildings.stg_plateau_buildings
+description: PLATEAU の建物と、建て方の区分・延床面積の目安
+hidden: true

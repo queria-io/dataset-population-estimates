@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: household_savings
+title:
+  ja: 貯蓄現在高の階級別世帯数
+  en: Households by savings class
