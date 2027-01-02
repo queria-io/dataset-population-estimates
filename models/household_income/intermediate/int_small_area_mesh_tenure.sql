@@ -2,8 +2,7 @@
 {# 町丁・字等 × 250m メッシュ × 住宅の所有の関係 (tenure_group) ごとの一般世帯数 (2020 年)。
    町丁・字等 × 所有の関係で足すと int_small_area_tenure_households に一致する。
 
-   1. 世帯の置き場所: 建物ごとの推計世帯数を、町丁・字等 × メッシュ × 建物の種類 (building_type) で足し、
-      250m メッシュの一般世帯数 (国勢調査。公表に無いメッシュは 0) と町丁・字等の建物の種類ごとの世帯数に、交互に合わせる (最後は町丁・字等)。
+   1. 世帯の置き場所: 町丁・字等 × メッシュ × 建物の種類ごとの世帯数 (int_small_area_mesh_households)。
    2. 所有の関係: 町丁・字等の所有の関係別の世帯数を、建物の種類ごとの世帯数に反復比例調整で分ける。
       目安は、主世帯の 9 割以上が同じ建物の種類の町丁・字等 (全国) の所有の関係の割合。種類の分からない建物 (other) は全国の割合。
    3. 町丁・字等の中で同じ種類の建物は、どのメッシュでも所有の関係の割合が同じとみなし、1 と 2 を掛けて町丁・字等の世帯数に合わせる。
@@ -15,44 +14,11 @@ WITH tenure AS (
     WHERE households > 0
 ),
 
-mesh_census AS (
-    SELECT mesh_code, households FROM {{ ref('stg_mesh_250m_households') }}
-),
-
-place_0 AS (
-    SELECT
-        key_code,
-        mesh_code,
-        CASE WHEN building_group LIKE 'detached%' THEN 'detached' ELSE building_group END AS building_type,
-        SUM(households_exact) AS households
-    FROM {{ ref('int_building_estimate') }}
-    WHERE year = {{ year }} AND households_exact > 0
+type_total AS (
+    SELECT key_code, building_type, SUM(households) AS households
+    FROM {{ ref('int_small_area_mesh_households') }}
     GROUP BY ALL
 ),
-
-type_total AS (
-    SELECT key_code, building_type, SUM(households) AS households FROM place_0 GROUP BY ALL
-),
-
-{% for i in range(var('household_income_mesh_iterations')) %}
-place_{{ i }}_mesh AS (
-    SELECT p.* REPLACE (
-        p.households * LEAST(GREATEST(
-            COALESCE(m.households, 0) / SUM(p.households) OVER (PARTITION BY p.mesh_code),
-        0.25), 4.0) AS households
-    )
-    FROM place_{{ i }} AS p
-    LEFT JOIN mesh_census AS m USING (mesh_code)
-),
-
-place_{{ i + 1 }} AS MATERIALIZED (
-    SELECT p.* REPLACE (
-        p.households * t.households / SUM(p.households) OVER (PARTITION BY p.key_code, p.building_type) AS households
-    )
-    FROM place_{{ i }}_mesh AS p
-    INNER JOIN type_total AS t USING (key_code, building_type)
-),
-{% endfor %}
 
 census_type AS (
     SELECT
@@ -100,7 +66,7 @@ fit_{{ i }}_tenure AS (
     FROM fit_{{ i }}
 ),
 
-fit_{{ i + 1 }} AS MATERIALIZED (
+fit_{{ i + 1 }} AS (
     SELECT * REPLACE (value * type_households / SUM(value) OVER (PARTITION BY key_code, building_type) AS value)
     FROM fit_{{ i }}_tenure
 ),
@@ -108,7 +74,7 @@ fit_{{ i + 1 }} AS MATERIALIZED (
 
 placed AS (
     SELECT p.key_code, p.mesh_code, f.tenure_group, SUM(p.households * f.value / f.type_households) AS weight
-    FROM place_{{ var('household_income_mesh_iterations') }} AS p
+    FROM {{ ref('int_small_area_mesh_households') }} AS p
     INNER JOIN fit_{{ var('household_income_tenure_iterations') }} AS f USING (key_code, building_type)
     GROUP BY ALL
     UNION ALL
