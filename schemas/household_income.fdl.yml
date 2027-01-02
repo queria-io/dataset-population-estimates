@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: household_income
+title:
+  ja: 年収階級別世帯数
+  en: Households by annual income class

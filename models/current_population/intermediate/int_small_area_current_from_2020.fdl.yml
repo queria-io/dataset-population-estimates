@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: current_population.int_small_area_current_from_2020
+description: 町丁・字等別・5歳階級別の各年1月1日の人口のうち、2020 年の国勢調査を起点に進めた値
+hidden: true

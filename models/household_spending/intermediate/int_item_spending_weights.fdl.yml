@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: household_spending.int_item_spending_weights
+description: 市区町村の品目別の支出を家計調査の 52 都市から求めるときの重み
+hidden: true

@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: daytime.int_small_area_employees
+description: 町丁・字等 × 産業大分類の従業者数 (経済センサスの町丁・大字と名前でつないだもの)
+hidden: true

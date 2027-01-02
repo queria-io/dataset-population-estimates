@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: hazard_areas.int_hazard_zones
+description: 災害の想定区域のポリゴンを 256 頂点以下の小片に分けたもの
+hidden: true

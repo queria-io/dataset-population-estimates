@@ -1,3 +1,0 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 町丁・字等で働く・学ぶ人を 250m メッシュに分ける割合 (建物の用途・床面積と 1km メッシュの従業者数から)
-hidden: true

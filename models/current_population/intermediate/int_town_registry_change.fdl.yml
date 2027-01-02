@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: current_population.int_town_registry_change
+description: 町丁別の住民基本台帳がある地域の、町丁・字等ごとの住基の人口 (その年と 2021 年)
+hidden: true

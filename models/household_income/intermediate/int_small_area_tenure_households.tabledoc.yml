@@ -1,3 +1,0 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 町丁・字等の、住宅の所有の関係別の一般世帯数 (秘匿の合算先の世帯を丁目に配った値)
-hidden: true

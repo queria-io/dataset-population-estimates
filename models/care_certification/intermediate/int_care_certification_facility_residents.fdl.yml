@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: care_certification.int_care_certification_facility_residents
+description: 町丁・字等ごとの、介護保険施設に住む人の数 (定員から推計)
+hidden: true

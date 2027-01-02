@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: daytime.municipal_daytime_annual
+description: 市区町村別の各年1月1日の昼間人口と流出入 (丸める前)
+hidden: true

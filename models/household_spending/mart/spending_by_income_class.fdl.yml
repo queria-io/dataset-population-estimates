@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: household_spending.spending_by_income_class
+description: 住宅・土地統計調査の年収10階級ごとの、1世帯当たり1か月間の消費支出 (全国)。
+hidden: true

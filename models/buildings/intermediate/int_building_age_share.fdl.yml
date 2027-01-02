@@ -1,0 +1,4 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: buildings.int_building_age_share
+description: 町丁・字等 × 建物の区分ごとの男女・5 歳階級の人口の割合
+hidden: true
